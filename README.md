@@ -51,12 +51,12 @@ O TypeScript está mantido na série 6 para compatibilidade com a versão de `@a
 
 ### Identidade e domínio
 
-| Arquivo                                                            | O que configurar                                                                        |
-| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
-| [`src/consts.ts`](src/consts.ts)                                   | `SITE_TITLE`, `SITE_DESCRIPTION` e `SITE_IMAGE`.                                        |
-| [`astro.config.mjs`](astro.config.mjs)                             | `site`, com a URL pública usada em canonical, `robots.txt`, sitemap, RSS e `llms.txt`.  |
-| [`public/favicon.png`](public/favicon.png)                         | Ícone do site e logo usada pelo CMS.                                                    |
-| [`src/assets/images/og-image.png`](src/assets/images/og-image.png) | Imagem padrão de compartilhamento.                                                      |
+| Arquivo                                                            | O que configurar                                                                       |
+| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| [`src/consts.ts`](src/consts.ts)                                   | `SITE_TITLE`, `SITE_DESCRIPTION` e `SITE_IMAGE`.                                       |
+| [`astro.config.mjs`](astro.config.mjs)                             | `site`, com a URL pública usada em canonical, `robots.txt`, sitemap, RSS e `llms.txt`. |
+| [`public/favicon.png`](public/favicon.png)                         | Ícone do site e logo usada pelo CMS.                                                   |
+| [`src/assets/images/og-image.png`](src/assets/images/og-image.png) | Imagem padrão de compartilhamento.                                                     |
 
 Em `astro.config.mjs`, substitua o domínio de exemplo:
 
@@ -230,12 +230,12 @@ O adapter gera descrição, canonical, Open Graph e cartão do Twitter/X. A pág
 
 ### Sitemap, robots.txt, RSS e arquivos para agentes
 
-| Recurso             | Implementação                                                     | Saída                                                      |
-| ------------------- | ----------------------------------------------------------------- | ---------------------------------------------------------- |
-| Sitemap             | `@astrojs/sitemap`                                                | `/sitemap-index.xml` e mapas referenciados.                |
-| Robots              | Endpoint em [`robots.txt.ts`](src/pages/robots.txt.ts)            | `/robots.txt`, com referência automática ao sitemap.       |
-| RSS                 | `@astrojs/rss`, em [`rss.xml.js`](src/pages/rss.xml.js)           | `/rss.xml`, com resumos e datas dos posts publicados.      |
-| Índice para agentes | `astro-llms-md`                                                   | `/llms.txt`, `/llms-full.txt` e versões `.md` das páginas. |
+| Recurso             | Implementação                                           | Saída                                                      |
+| ------------------- | ------------------------------------------------------- | ---------------------------------------------------------- |
+| Sitemap             | `@astrojs/sitemap`                                      | `/sitemap-index.xml` e mapas referenciados.                |
+| Robots              | Endpoint em [`robots.txt.ts`](src/pages/robots.txt.ts)  | `/robots.txt`, com referência automática ao sitemap.       |
+| RSS                 | `@astrojs/rss`, em [`rss.xml.js`](src/pages/rss.xml.js) | `/rss.xml`, com resumos e datas dos posts publicados.      |
+| Índice para agentes | `astro-llms-md`                                         | `/llms.txt`, `/llms-full.txt` e versões `.md` das páginas. |
 
 O `llms.txt` agrupa os links pelo primeiro segmento da URL e aponta para os arquivos Markdown. Os títulos vêm dos headings, com fallback para `<title>`; as descrições vêm de `meta[name="description"]`. O conteúdo de `<main>` é convertido com a limpeza padrão da biblioteca. Use `data-llms-ignore` para omitir trechos específicos.
 
@@ -271,17 +271,18 @@ public/
 
 O build produz arquivos estáticos em `dist/`, que podem ser servidos por uma hospedagem estática.
 
-O workflow [`ci-cd-static-pipeline.yml`](.github/workflows/ci-cd-static-pipeline.yml) executa em pushes para `main` ou manualmente pelo GitHub Actions. Ele instala as dependências, executa scripts opcionais de lint e teste, gera o build e envia os arquivos por SSH/SCP.
+O workflow [`astro-ssg.yml`](.github/workflows/astro-ssg.yml) gera o build e publica por SSH/SCP em uma aplicação HTML da Configr. Executa em pushes para `main` ou manualmente pelo GitHub Actions.
 
-Configure os seguintes **repository secrets** no GitHub:
+Configure os seguintes **repository secrets** no GitHub, em **Settings → Secrets and variables → Actions**:
 
-| Secret           | Valor                                                                |
-| ---------------- | -------------------------------------------------------------------- |
-| `SERVER_HOST`    | Endereço do servidor.                                                |
-| `SERVER_USER`    | Usuário com acesso SSH e permissão para publicar.                    |
-| `SERVER_SSH_KEY` | Chave privada correspondente à chave pública autorizada no servidor. |
+| Secret               | Valor                                                                 |
+| -------------------- | --------------------------------------------------------------------- |
+| `SERVER_HOST`        | IP ou hostname do servidor, sem usuário, protocolo ou porta.           |
+| `SERVER_USER`        | Usuário SSH da aplicação com permissão para publicar.                 |
+| `SERVER_SSH_KEY`     | Chave privada completa, sem passphrase, da chave pública autorizada no servidor. |
+| `SERVER_KNOWN_HOSTS` | Entradas completas das chaves do servidor, verificadas com a hospedagem e correspondentes a `SERVER_HOST`. |
 
-O workflow atual procura uma aplicação em `~/*.configr.cloud/www` e usa o primeiro destino encontrado. Para outra hospedagem ou para selecionar um destino específico, adapte a etapa **Resolve target directory on server** antes de habilitar o deploy. Ele também permite carregar variáveis de build de um arquivo `~/.env` no servidor.
+Consulte as instruções completas de configuração na [documentação do workflow](https://github.com/criativiarte/workflows/blob/main/astro/astro-ssg.md).
 
 Antes de publicar, execute localmente:
 
