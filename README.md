@@ -22,7 +22,7 @@ O conteúdo dos posts fica em Markdown no repositório. As edições feitas no C
 - Painel em `/admin/`, com autenticação por token do GitHub e edição de posts.
 - Metadados de SEO, Open Graph, cartão do Twitter/X e JSON-LD para artigos.
 - Fontes servidas pelo próprio site, ícones SVG e otimização de imagens de capa.
-- Sitemap, `robots.txt`, RSS, `llms.txt` e versões Markdown gerados no build.
+- Sitemap, `robots.txt`, `llms.txt` e versões Markdown gerados no build.
 - Workflow de publicação por SSH/SCP.
 
 ## Início rápido
@@ -54,7 +54,7 @@ O TypeScript está mantido na série 6 para compatibilidade com a versão de `@a
 | Arquivo                                                            | O que configurar                                                                       |
 | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
 | [`src/consts.ts`](src/consts.ts)                                   | `SITE_TITLE`, `SITE_DESCRIPTION` e `SITE_IMAGE`.                                       |
-| [`astro.config.mjs`](astro.config.mjs)                             | `site`, com a URL pública usada em canonical, `robots.txt`, sitemap, RSS e `llms.txt`. |
+| [`astro.config.mjs`](astro.config.mjs)                             | `site`, com a URL pública usada em canonical, `robots.txt`, sitemap e `llms.txt`. |
 | [`public/favicon.png`](public/favicon.png)                         | Ícone do site e logo usada pelo CMS.                                                   |
 | [`src/assets/images/og-image.png`](src/assets/images/og-image.png) | Imagem padrão de compartilhamento.                                                     |
 
@@ -134,7 +134,7 @@ tags:
 | `coverImage` e `author` | Opcionais.                                                               |
 | `tags`                  | Lista opcional; assume uma lista vazia quando não informada.             |
 
-O schema em [`src/content.config.ts`](src/content.config.ts) valida os dados. Rascunhos ficam fora das páginas públicas, das listagens e do RSS.
+O schema em [`src/content.config.ts`](src/content.config.ts) valida os dados. Rascunhos ficam fora das páginas públicas e das listagens.
 
 ### URLs e imagens
 
@@ -228,13 +228,12 @@ import Layout from "@/layouts/Layout.astro";
 
 O adapter gera descrição, canonical, Open Graph e cartão do Twitter/X. A página de post já fornece seus metadados de artigo.
 
-### Sitemap, robots.txt, RSS e arquivos para agentes
+### Sitemap, robots.txt e arquivos para agentes
 
 | Recurso             | Implementação                                           | Saída                                                      |
 | ------------------- | ------------------------------------------------------- | ---------------------------------------------------------- |
 | Sitemap             | `@astrojs/sitemap`                                      | `/sitemap-index.xml` e mapas referenciados.                |
 | Robots              | Endpoint em [`robots.txt.ts`](src/pages/robots.txt.ts)  | `/robots.txt`, com referência automática ao sitemap.       |
-| RSS                 | `@astrojs/rss`, em [`rss.xml.js`](src/pages/rss.xml.js) | `/rss.xml`, com resumos e datas dos posts publicados.      |
 | Índice para agentes | `astro-llms-md`                                         | `/llms.txt`, `/llms-full.txt` e versões `.md` das páginas. |
 
 O `llms.txt` agrupa os links pelo primeiro segmento da URL e aponta para os arquivos Markdown. Os títulos vêm dos headings, com fallback para `<title>`; as descrições vêm de `meta[name="description"]`. O conteúdo de `<main>` é convertido com a limpeza padrão da biblioteca. Use `data-llms-ignore` para omitir trechos específicos.
@@ -257,7 +256,7 @@ src/
 ├── components/        # Componentes de layout, blog e SEO
 ├── content/blog/      # Posts
 ├── layouts/           # Estrutura compartilhada das páginas
-├── pages/             # Home, admin, blog, privacidade, robots.txt e RSS
+├── pages/             # Home, admin, blog, privacidade e robots.txt
 ├── styles/            # Tailwind e estilos dos posts
 ├── utils/             # Consulta e organização do conteúdo
 ├── consts.ts          # Identidade e metadados padrão
