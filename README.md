@@ -2,6 +2,9 @@
 
 Template de site estático com Astro, Tailwind CSS e Sveltia CMS. Inclui posts, páginas por tag, SEO, fontes locais e publicação pelo GitHub.
 
+> [!IMPORTANT]
+> Antes de publicar, adapte domínio, identidade e metadados, imagens, telefone do WhatsApp, repositório do CMS e configurações de deploy ao projeto. Revise os conteúdos de exemplo e a política de privacidade; não mantenha os valores demonstrativos em produção sem revisão. Para organização, recomenda-se também personalizar o nome no `package.json`.
+
 O conteúdo dos posts fica em Markdown no repositório. As edições feitas no CMS geram commits; o workflow executa o build e publica os arquivos estáticos no servidor, após a configuração do deploy.
 
 ## Sumário
