@@ -1,7 +1,7 @@
 ---
-import type { TagArchive } from "@/utils/blog";
-import PostListingPage from "@/components/blog/PostListingPage.astro";
-import { getPublishedPosts, getTagArchives } from "@/utils/blog";
+import type { TagArchive } from "@/utils/posts";
+import PostListingPage from "@/components/posts/PostListingPage.astro";
+import { getPublishedPosts, getTagArchives } from "@/utils/posts";
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();

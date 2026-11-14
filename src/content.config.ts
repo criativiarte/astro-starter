@@ -15,15 +15,15 @@ const repoAssetPathToRelative = (value: unknown) => {
   return normalizedValue.replace(/^\/?src\/assets\//, "../../assets/");
 };
 
-const blog = defineCollection({
+const posts = defineCollection({
   loader: glob({
-    base: "./src/content/blog",
+    base: "./src/content/posts",
     pattern: "**/*.{md,mdx}",
   }),
   schema: ({ image }) =>
     z.object({
-      title: z.string().trim().min(1, "O título não pode ficar vazio."),
-      description: z.string().trim().min(1, "A descrição não pode ficar vazia."),
+      title: z.string().trim().min(1, "O título não pode ficar vazio.").max(100),
+      description: z.string().trim().min(1, "A descrição não pode ficar vazia.").max(160),
       status: z.preprocess(
         emptyToUndefined,
         z.enum(["Publicado", "Rascunho"]).default("Publicado"),
@@ -31,7 +31,7 @@ const blog = defineCollection({
       pubDate: z.coerce.date(),
       updatedDate: z.preprocess(emptyToUndefined, z.coerce.date().optional()),
       coverImage: z.preprocess(repoAssetPathToRelative, image().optional()),
-      author: z.string().optional(),
+      author: z.preprocess(emptyToUndefined, z.string().optional()),
       tags: z.preprocess(
         (value) => (Array.isArray(value) ? value : []),
         z.array(z.string()).default([]),
@@ -40,5 +40,5 @@ const blog = defineCollection({
 });
 
 export const collections = {
-  blog,
+  posts,
 };

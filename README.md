@@ -1,6 +1,6 @@
 # Astro + CMS Template
 
-Template de site estático com Astro, Tailwind CSS e Sveltia CMS. Inclui blog, páginas por tag, SEO, fontes locais e publicação pelo GitHub.
+Template de site estático com Astro, Tailwind CSS e Sveltia CMS. Inclui posts, páginas por tag, SEO, fontes locais e publicação pelo GitHub.
 
 O conteúdo dos posts fica em Markdown no repositório. As edições feitas no CMS geram commits; o workflow executa o build e publica os arquivos estáticos no servidor, após a configuração do deploy.
 
@@ -10,7 +10,7 @@ O conteúdo dos posts fica em Markdown no repositório. As edições feitas no C
 - [Início rápido](#início-rápido)
 - [Configuração do site](#configuração-do-site)
 - [Acesso ao CMS](#acesso-ao-cms)
-- [Conteúdo do blog](#conteúdo-do-blog)
+- [Conteúdo dos posts](#conteúdo-dos-posts)
 - [Integrações](#integrações)
 - [Estrutura do projeto](#estrutura-do-projeto)
 - [Deploy](#deploy)
@@ -18,7 +18,7 @@ O conteúdo dos posts fica em Markdown no repositório. As edições feitas no C
 ## Recursos
 
 - Home e política de privacidade editadas diretamente em Astro.
-- Blog com Content Collections, validação de campos, ordenação por data e páginas por tag.
+- Posts com Content Collections, validação de campos, ordenação por data e páginas por tag.
 - Painel em `/admin/`, com autenticação por token do GitHub e edição de posts.
 - Metadados de SEO, Open Graph, cartão do Twitter/X e JSON-LD para artigos.
 - Fontes servidas pelo próprio site, ícones SVG e otimização de imagens de capa.
@@ -104,11 +104,11 @@ Esta configuração usa um **fine-grained personal access token** do GitHub. Nã
 
 As edições são gravadas no GitHub. Para refletirem no site publicado, a branch configurada deve acionar um deploy funcional.
 
-## Conteúdo do blog
+## Conteúdo dos posts
 
 ### Campos dos posts
 
-Os posts ficam em [`src/content/blog/`](src/content/blog/). Exemplo de frontmatter:
+Os posts ficam em [`src/content/posts/`](src/content/posts/). Exemplo de frontmatter:
 
 ```yaml
 ---
@@ -117,8 +117,8 @@ description: "Resumo usado no SEO e nas listagens."
 status: "Publicado"
 pubDate: "2026-01-01T00:00:00.000Z"
 updatedDate: "2026-01-02T00:00:00.000Z"
-coverImage: "/src/assets/images/blog/capa.png"
-author: "Equipe"
+coverImage: "/src/assets/images/posts/capa.png"
+author: "Template"
 tags:
   - Astro
   - CMS
@@ -127,7 +127,7 @@ tags:
 
 | Campo                   | Regra                                                                    |
 | ----------------------- | ------------------------------------------------------------------------ |
-| `title` e `description` | Obrigatórios, sem valores vazios ou apenas espaços.                      |
+| `title` e `description` | Obrigatórios, sem valores vazios ou apenas espaços; até 100 e 160 caracteres, respectivamente. |
 | `pubDate`               | Data obrigatória, preenchida pelo CMS na criação.                        |
 | `status`                | `Publicado` ou `Rascunho`; assume `Publicado` se ausente, vazio ou nulo. |
 | `updatedDate`           | Opcional e manual; não recebe atualização automática.                    |
@@ -136,11 +136,25 @@ tags:
 
 O schema em [`src/content.config.ts`](src/content.config.ts) valida os dados. Rascunhos ficam fora das páginas públicas e das listagens.
 
+### Coleções do CMS
+
+Posts, Tags e Autores têm ícones próprios no painel. A coleção Posts configura colunas de título, status, publicação, atualização, autor e tags, ordenação inicial pela publicação mais recente e filtros para publicados e rascunhos. A [tabela é o padrão do Sveltia em telas grandes](https://sveltiacms.app/en/docs/collections/entries/views); se o navegador já guardou outra visualização, selecione a tabela na barra de ferramentas.
+
+As colunas de publicação e atualização usam a [transformação nativa de datas](https://sveltiacms.app/en/docs/string-transformations#date) para mostrar `DD/MM/AA HH:mm` (por exemplo, `31/12/25 15:30`), no fuso local do navegador. Os valores no Markdown continuam em ISO. Para trocar a ordenação por data, use o menu de ordenação do painel; colunas com transformação não oferecem ordenação pelo clique no cabeçalho.
+
+A [edição em lote](https://sveltiacms.app/en/docs/collections/entries/operations#bulk-editing-entries) está habilitada nas três coleções. Em Posts, permite alterar apenas título, status e autor; tags ficam no editor individual porque o Sveltia não permite editar campos com `multiple: true` em lote. Em Tags e Autores, permite editar os nomes. O botão de edição em lote aparece em telas grandes.
+
+Tags e Autores são [single-file collections](https://sveltiacms.app/en/docs/collections/entries/single-file), salvas em [`src/content/tags.json`](src/content/tags.json) e [`src/content/authors.json`](src/content/authors.json). Cada arquivo contém um array de objetos com o campo `name`; cada tag ou autor aparece como uma entrada individual no painel, com criação, edição e exclusão próprias. Cadastre os nomes nessas coleções para selecioná-los nos [campos de relação](https://sveltiacms.app/en/docs/fields/relation) do Post: um autor opcional e múltiplas tags opcionais. Os valores continuam sendo nomes no frontmatter. Ao renomear ou remover um nome cadastrado, revise os posts que o utilizam.
+
+Os limites editoriais de título (100 caracteres) e descrição (160) habilitam os contadores nativos e também são validados pelo Astro. Os demais campos não têm limites de caracteres artificiais.
+
 ### URLs e imagens
 
-O CMS gera o nome do arquivo a partir do título na criação e permite ajustar o slug antes do primeiro salvamento. O Astro usa `post.id` na URL `/blog/<slug>/`: alterar o título preserva o endereço; renomear o arquivo altera a URL. As tags usam slugs gerados por `slugify` e têm arquivos em `/blog/tags/<tag>/`.
+O CMS gera o nome do arquivo a partir do título na criação e permite ajustar o slug antes do primeiro salvamento. O Astro usa `post.id` na URL `/posts/<slug>/`: alterar o título preserva o endereço; renomear o arquivo altera a URL. As tags usam slugs gerados por `slugify` e têm arquivos em `/posts/tags/<tag>/`.
 
-As capas enviadas pelo CMS são salvas em `src/assets/images/blog/`. O schema converte o caminho gravado no frontmatter para um asset local, permitindo o processamento das imagens pelo Astro.
+As capas enviadas pelo CMS são salvas em `src/assets/images/posts/`. O schema converte o caminho gravado no frontmatter para um asset local, permitindo o processamento das imagens pelo Astro.
+
+O campo de capa usa [`choose_url: false`](https://sveltiacms.app/en/docs/fields/file), removendo a opção de escolher uma imagem por URL. Essa opção se aplica ao campo de imagem; o editor Markdown continua permitindo escrever URLs diretamente no conteúdo e não possui uma opção documentada equivalente para impedir isso.
 
 ## Integrações
 
@@ -170,7 +184,7 @@ O `astro-icon` usa a coleção `@iconify-json/lucide` e renderiza SVG diretament
 import { Icon } from "astro-icon/components";
 ---
 
-<a class="button button-primary gap-2" href="/blog/">
+<a class="button button-primary gap-2" href="/posts/">
   <Icon name="lucide:book-open" size={20} aria-hidden="true" />
   Ver posts
 </a>
@@ -223,7 +237,7 @@ import Layout from "@/layouts/Layout.astro";
 | `canonicalURL`         | Usa o caminho atual por padrão; `false` omite o canonical.                         |
 | `noindex` e `nofollow` | Independentes, ambos `false` por padrão.                                           |
 | `openGraphType`        | Aceita `website` ou `article`; a biblioteca infere o tipo quando recebe `article`. |
-| `article`              | Datas, autor e tags; também habilita o JSON-LD `BlogPosting`.                      |
+| `article`              | Datas, autor e tags; também habilita o JSON-LD `Article`.                      |
 | `jsonLd`               | Dados estruturados adicionais.                                                     |
 
 O adapter gera descrição, canonical, Open Graph e cartão do Twitter/X. A página de post já fornece seus metadados de artigo.
@@ -249,14 +263,14 @@ Sitemap e arquivos para agentes são gerados no build; confira-os com `npm run b
 src/
 ├── assets/
 │   ├── images/
-│   │   ├── blog/      # Capas enviadas pelo CMS
+│   │   ├── posts/      # Capas enviadas pelo CMS
 │   │   ├── og-image.png
 │   │   └── post-placeholder.png
 │   └── icons/         # SVGs próprios para astro-icon
-├── components/        # Componentes de layout, blog e SEO
-├── content/blog/      # Posts
+├── components/        # Componentes de layout, posts e SEO
+├── content/posts/      # Posts
 ├── layouts/           # Estrutura compartilhada das páginas
-├── pages/             # Home, admin, blog, privacidade e robots.txt
+├── pages/             # Home, admin, posts, privacidade e robots.txt
 ├── styles/            # Tailwind e estilos dos posts
 ├── utils/             # Consulta e organização do conteúdo
 ├── consts.ts          # Identidade e metadados padrão

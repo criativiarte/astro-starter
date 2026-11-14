@@ -1,0 +1,13 @@
+---
+import PostListingPage from "@/components/posts/PostListingPage.astro";
+import { getPublishedPosts } from "@/utils/posts";
+
+const posts = await getPublishedPosts();
+---
+
+<PostListingPage
+  title="Posts"
+  description="Posts publicados pelo CMS."
+  heading="Posts"
+  posts={posts}
+/>

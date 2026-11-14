@@ -6,18 +6,18 @@ backend:
   # Troque pela branch usada para publicar o site, exemplo:
   branch: "main"
 
-# URL local de desenvolvimento. Troque pela URL pública do site antes do deploy, exemplo:
+# Troque pela URL pública do site antes do deploy:
 site_url: "https://seu-dominio.com"
 
-# Título do CMS no login e na aba do navegador após o carregamento.Troque pelo título do site antes do deploy, exemplo:
+# Título do CMS no login e na aba do navegador após o carregamento. Troque pelo título do site antes do deploy:
 app_title: "Painel | Título do Site"
 
 logo:
   src: /favicon.png
   show_in_header: true
 
-media_folder: /src/assets/images/blog
-public_folder: /src/assets/images/blog
+media_folder: /src/assets/images/posts
+public_folder: /src/assets/images/posts
 
 slug:
   encoding: ascii
@@ -25,10 +25,11 @@ slug:
   sanitize_replacement: "-"
 
 collections:
-  - name: blog
-    label: Blog
+  - name: posts
+    label: Posts
     label_singular: Post
-    folder: src/content/blog
+    icon: article
+    folder: src/content/posts
     create: true
     delete: true
     slug:
@@ -37,21 +38,87 @@ collections:
     extension: md
     format: frontmatter
     summary: "{{title}}"
+    preview_path: "posts/{{slug}}/"
+    # Relações múltiplas (tags) não são compatíveis com a edição em lote.
+    bulk_edit:
+      fields: [title, status, author]
+    # A tabela é o padrão em telas grandes; o CMS lembra a escolha do usuário.
+    table_columns:
+      - title
+      - status
+      - field: "{{pubDate | date('DD/MM/YY HH:mm')}}"
+        label: Publicação
+      - field: "{{updatedDate | date('DD/MM/YY HH:mm')}}"
+        label: Atualização
+      - author
+      - tags
+    sortable_fields:
+      fields: [pubDate, title, status, updatedDate, author]
+      default:
+        field: pubDate
+        direction: descending
+    view_filters:
+      - label: Publicados
+        field: status
+        pattern: Publicado
+      - label: Rascunhos
+        field: status
+        pattern: Rascunho
     fields:
+      - label: Título
+        name: title
+        widget: string
+        required: true
+        maxlength: 100
+        pattern: ['.*\S.*', "Informe um título para o post."]
+        hint: "Título do post, com até 100 caracteres."
+
+      - label: Descrição
+        name: description
+        widget: text
+        required: true
+        maxlength: 160
+        pattern: ['[\s\S]*\S[\s\S]*', "Informe uma descrição para o post."]
+        hint: "Resumo para as listagens e a descrição de SEO, com até 160 caracteres."
+
+      - label: Imagem de Capa
+        name: coverImage
+        widget: image
+        required: false
+        choose_url: false
+        hint: "Envie ou selecione uma imagem do repositório para processamento pelo Astro."
+
+      - label: Autor
+        name: author
+        widget: relation
+        dropdown_threshold: 0
+        required: false
+        collection: authors
+        value_field: name
+        display_fields: [name]
+        search_fields: [name]
+
+      - label: Tags
+        name: tags
+        widget: relation
+        dropdown_threshold: 0
+        required: false
+        collection: tags
+        multiple: true
+        value_field: name
+        display_fields: [name]
+        search_fields: [name]
+
       - label: Status
         name: status
         widget: select
+        dropdown_threshold: 0
         default: Publicado
         options:
           - Publicado
           - Rascunho
 
-      - label: Titulo
-        name: title
-        widget: string
-        required: true
-
-      - label: Data de Publicacao
+      - label: Data de Publicação
         name: pubDate
         widget: datetime
         required: true
@@ -60,7 +127,7 @@ collections:
         time_format: "HH:mm"
         format: "YYYY-MM-DDTHH:mm:ss.SSSZ"
 
-      - label: Data de Atualizacao
+      - label: Data de Atualização
         name: updatedDate
         widget: datetime
         required: false
@@ -68,31 +135,43 @@ collections:
         time_format: "HH:mm"
         format: "YYYY-MM-DDTHH:mm:ss.SSSZ"
 
-      - label: Descricao
-        name: description
-        widget: text
-        required: true
-
-      - label: Imagem de Capa
-        name: coverImage
-        widget: image
-        required: false
-
-      - label: Autor
-        name: author
-        widget: string
-        required: false
-
-      - label: Tags
-        name: tags
-        widget: list
-        required: false
-        field:
-          label: Tag
-          name: tag
-          widget: string
-
       - label: Corpo do texto
         name: body
         widget: markdown
         required: true
+
+  - name: tags
+    label: Tags
+    label_singular: Tag
+    icon: sell
+    file: src/content/tags.json
+    bulk_edit: true
+    identifier_field: name
+    create: true
+    delete: true
+    summary: "{{name}}"
+    editor:
+      preview: false
+    fields:
+      - name: name
+        label: Nome
+        widget: string
+        pattern: ['.*\S.*', "Informe um nome."]
+
+  - name: authors
+    label: Autores
+    label_singular: Autor
+    icon: person
+    file: src/content/authors.json
+    bulk_edit: true
+    identifier_field: name
+    create: true
+    delete: true
+    summary: "{{name}}"
+    editor:
+      preview: false
+    fields:
+      - name: name
+        label: Nome
+        widget: string
+        pattern: ['.*\S.*', "Informe um nome."]

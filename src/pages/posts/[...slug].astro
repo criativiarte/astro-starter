@@ -1,9 +1,9 @@
 ---
 import { render } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
-import PostContent from "@/components/blog/PostContent.astro";
+import PostContent from "@/components/posts/PostContent.astro";
 import placeholder from "@/assets/images/post-placeholder.png";
-import { getPostData, getPublishedPosts, type Post } from "@/utils/blog";
+import { getPostData, getPublishedPosts, type Post } from "@/utils/posts";
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
@@ -24,7 +24,7 @@ const { Content } = await render(post);
   description={postData.description}
   image={postData.coverImage ?? placeholder}
   imageAlt={postData.title}
-  canonicalURL={`/blog/${postData.slug}/`}
+  canonicalURL={`/posts/${postData.slug}/`}
   article={{
     publishedTime: postData.pubDate,
     modifiedTime: postData.updatedDate,

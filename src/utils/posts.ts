@@ -2,7 +2,7 @@ import { getCollection } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 import slugify from "slugify";
 
-export type Post = CollectionEntry<"blog">;
+export type Post = CollectionEntry<"posts">;
 
 export interface PostData {
   title: string;
@@ -63,7 +63,7 @@ export function sortPostsByDate(posts: Post[]) {
 }
 
 export async function getPublishedPosts() {
-  const posts = await getCollection("blog");
+  const posts = await getCollection("posts");
 
   return sortPostsByDate(posts.filter(isPublishedPost));
 }
@@ -73,7 +73,7 @@ export function getTagSlug(tag: string) {
 }
 
 export function getTagPath(tag: string) {
-  return `/blog/tags/${getTagSlug(tag)}/`;
+  return `/posts/tags/${getTagSlug(tag)}/`;
 }
 
 export function getTagArchives(posts: Post[]) {

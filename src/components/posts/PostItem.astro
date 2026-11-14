@@ -1,9 +1,9 @@
 ---
-import FormattedDate from "@/components/blog/FormattedDate.astro";
+import FormattedDate from "@/components/posts/FormattedDate.astro";
 import placeholder from "@/assets/images/post-placeholder.png";
 import { Image } from "astro:assets";
-import { getPostData, type Post } from "@/utils/blog";
-import Tags from "@/components/blog/Tags.astro";
+import { getPostData, type Post } from "@/utils/posts";
+import Tags from "@/components/posts/Tags.astro";
 
 interface Props {
   post: Post;
@@ -16,7 +16,7 @@ const { title, slug, pubDate, coverImage, tags } = getPostData(post);
 ---
 
 <article class="bg-white border border-zinc-200 rounded-lg overflow-hidden">
-  <a href={`/blog/${slug}/`} data-astro-prefetch="hover" class="block">
+  <a href={`/posts/${slug}/`} data-astro-prefetch="hover" class="block">
     <div class="relative border-zinc-200 border-b overflow-hidden">
       <Image
         width={670}
@@ -38,7 +38,7 @@ const { title, slug, pubDate, coverImage, tags } = getPostData(post);
   </a>
 
   <div class="space-y-1 p-5">
-    <a href={`/blog/${slug}/`} data-astro-prefetch="hover" class="block">
+    <a href={`/posts/${slug}/`} data-astro-prefetch="hover" class="block">
       <h2 class="hover:text-zinc-600 heading-3">{title}</h2>
     </a>
     {
