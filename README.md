@@ -107,6 +107,8 @@ Esta configuração usa um **fine-grained personal access token** do GitHub. Nã
 
 As edições são gravadas no GitHub. Para refletirem no site publicado, a branch configurada deve acionar um deploy funcional.
 
+Os templates de commit do CMS usam Conventional Commits com o prefixo `chore(cms):`, por exemplo, `chore(cms): atualiza src/content/whatsapp.json`. Personalize as mensagens em `backend.commit_messages` no `public/admin/config.yml`.
+
 ## Conteúdo dos posts
 
 ### Campos dos posts

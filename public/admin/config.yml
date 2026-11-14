@@ -5,6 +5,12 @@ backend:
   repo: "usuario-ou-org/nome-do-repositorio"
   # Troque pela branch usada para publicar o site, exemplo:
   branch: "main"
+  commit_messages:
+    create: "chore(cms): cria {{path}}"
+    update: "chore(cms): atualiza {{path}}"
+    delete: "chore(cms): remove {{path}}"
+    uploadMedia: "chore(cms): adiciona mídia {{path}}"
+    deleteMedia: "chore(cms): remove mídia {{path}}"
 
 # Troque pela URL pública do site antes do deploy:
 site_url: "https://seu-dominio.com"
