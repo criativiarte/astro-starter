@@ -14,8 +14,8 @@ import { Icon } from "astro-icon/components";
         Um template simples para publicar conteúdo com Astro.
       </h1>
       <p class="text-zinc-600 text-lg md:text-xl">
-        Use esta base como ponto de partida para sites pequenos e páginas de posts
-        gerenciados por um CMS Git-backed.
+        Uma base para sites pequenos, com posts gerenciados pelo Sveltia CMS
+        e contato pelo WhatsApp.
       </p>
       <div class="flex sm:flex-row flex-col gap-3">
         <a class="gap-2 button button-primary" href="/posts/">
@@ -28,7 +28,7 @@ import { Icon } from "astro-icon/components";
           target="_blank"
           rel="nofollow"
         >
-          Abrir admin
+          Abrir painel
           <Icon name="lucide:arrow-right" size={20} aria-hidden="true" />
         </a>
       </div>
@@ -38,8 +38,8 @@ import { Icon } from "astro-icon/components";
       <article class="bg-white p-6 border border-zinc-200 rounded-lg">
         <h2 class="heading-3">Estrutura pequena</h2>
         <p class="mt-3 text-zinc-600">
-          Páginas, layouts, estilos e helpers ficam separados, mas sem camadas
-          desnecessárias.
+          Páginas, componentes e conteúdo organizados para adaptar o template
+          às necessidades de cada projeto.
         </p>
       </article>
       <article class="bg-white p-6 border border-zinc-200 rounded-lg">
@@ -50,10 +50,10 @@ import { Icon } from "astro-icon/components";
         </p>
       </article>
       <article class="bg-white p-6 border border-zinc-200 rounded-lg">
-        <h2 class="heading-3">CMS embutido</h2>
+        <h2 class="heading-3">Conteúdo pelo CMS</h2>
         <p class="mt-3 text-zinc-600">
-          O painel em /admin publica Markdown em src/content/posts e dispara o
-          deploy estatico pelo GitHub.
+          Gerencie posts, autores, tags e o botão do WhatsApp pelo painel.
+          As alterações ficam no GitHub e entram no site após o build e deploy.
         </p>
       </article>
     </section>

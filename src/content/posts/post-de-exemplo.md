@@ -2,8 +2,8 @@
 status: Publicado
 title: Post de exemplo
 pubDate: 2026-01-01T00:00:00.000Z
-updatedDate: ""
-description: Um post inicial para visualizar a listagem de posts assim que o template abre.
+updatedDate: 2026-11-14T00:00:00-03:00
+description: Um exemplo dos campos de conteúdo, autoria e tags usados para publicar posts pelo CMS.
 coverImage: null
 author: Template
 tags:
@@ -11,13 +11,16 @@ tags:
   - CMS
 ---
 
-Este e um post simples para mostrar a estrutura basica dos posts.
+Este é um post simples para mostrar a estrutura básica dos posts.
 
-Use este arquivo como referencia para entender os campos esperados pelo template. Depois de configurar o CMS, o dono do site podera criar e editar posts diretamente em `/admin/`.
+Use este arquivo como referência para os campos do template. Depois de configurar o CMS, você pode criar e editar posts em `/admin/`, selecionando autores e tags cadastrados no painel.
 
 ## O que este post demonstra
 
-- Titulo, descricao e slug.
-- Status publicado para aparecer na listagem.
-- Tags para gerar paginas de arquivo.
-- Conteudo em Markdown dentro da collection `posts`.
+- Título com até 100 caracteres e descrição com até 160.
+- Status Publicado ou Rascunho para controlar a exibição no site.
+- Autor opcional e tags com páginas próprias.
+- Capa local opcional, processada pelo Astro.
+- Conteúdo em Markdown na coleção `posts`.
+
+As alterações salvas pelo CMS ficam no GitHub e aparecem no site após o build e deploy. Substitua este conteúdo pelo primeiro post do seu projeto.
