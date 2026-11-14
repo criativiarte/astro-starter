@@ -160,6 +160,27 @@ O campo de capa usa [`choose_url: false`](https://sveltiacms.app/en/docs/fields/
 
 As integrações são configuradas em [`astro.config.mjs`](astro.config.mjs).
 
+### Botão flutuante de WhatsApp
+
+O componente independente [`WhatsAppButton.astro`](src/components/WhatsAppButton.astro) usa HTML, SVG inline e CSS para o visual e as animações, sem fontes de ícones ou chamadas externas para carregar o símbolo. Um pequeno script encerra a apresentação inicial ao interagir, mantendo um único tooltip. Importe-o na página ou no layout em que deseja exibi-lo:
+
+```astro
+---
+import WhatsAppButton from "@/components/WhatsAppButton.astro";
+---
+
+<!-- Substitua pelo número real, incluindo DDI e DDD. -->
+<WhatsAppButton
+  phone="5511999999999"
+  message="Olá! Gostaria de mais informações."
+  tooltip="Fale conosco!"
+  position="right"
+  animateOnLoad={true}
+/>
+```
+
+Somente `phone` é obrigatório. `message` preenche a mensagem inicial; `tooltip` assume “Fale conosco!” quando omitido ou vazio; `position` aceita `right` (padrão) ou `left`. `animateOnLoad` é `true` por padrão; use `animateOnLoad={false}` para exibir o tooltip apenas no hover ou foco, sem apresentação inicial. Quando ativado, o tooltip aparece por três segundos ao renderizar; o primeiro hover ou foco encerra a apresentação inicial e assume seu controle, sem reiniciá-la ao sair. Depois, reaparece no hover ou foco pelo teclado, com entrada e saída na direção do botão: pela direita em `right` e pela esquerda em `left`. As transições de interação usam `@starting-style` e `transition-behavior: allow-discrete`, disponíveis em navegadores modernos. O botão respeita as áreas seguras de dispositivos móveis e a preferência por movimento reduzido. O layout compartilhado inclui o componente com um telefone de exemplo; substitua-o pelo número real de atendimento em `src/layouts/Layout.astro`.
+
 ### Estilos e fontes
 
 O Tailwind CSS v4 usa `@tailwindcss/vite`. Estilos globais e classes compartilhadas, como `button` e `heading-1`, ficam em [`src/styles/global.css`](src/styles/global.css); a formatação dos posts fica em [`src/styles/post.css`](src/styles/post.css).
