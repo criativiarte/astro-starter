@@ -24,6 +24,53 @@ slug:
   clean_accents: true
   sanitize_replacement: "-"
 
+singletons:
+  - name: whatsapp
+    label: WhatsApp
+    icon: chat
+    file: src/content/whatsapp.json
+    editor:
+      preview: false
+    fields:
+      - name: enabled
+        label: Exibir botão
+        widget: boolean
+        default: true
+
+      - name: phone
+        label: Telefone
+        widget: string
+        required: true
+        pattern: ['^[1-9][0-9]{7,14}$', "Informe de 8 a 15 dígitos, com DDI e DDD, sem espaços ou símbolos."]
+        hint: "Inclua DDI e DDD. Substitua o número de exemplo pelo telefone real de atendimento."
+
+      - name: message
+        label: Mensagem inicial
+        widget: text
+        required: false
+        hint: "Mensagem preenchida ao abrir a conversa."
+
+      - name: tooltip
+        label: Texto do tooltip
+        widget: string
+        required: false
+        hint: 'Se vazio, usa "Fale conosco!".'
+
+      - name: position
+        label: Posição
+        widget: select
+        dropdown_threshold: 0
+        default: right
+        options:
+          - { label: Direita, value: right }
+          - { label: Esquerda, value: left }
+
+      - name: animateOnLoad
+        label: Animar tooltip ao carregar
+        widget: boolean
+        default: true
+        hint: "Desative para mostrar o tooltip apenas no hover ou foco."
+
 collections:
   - name: posts
     label: Posts

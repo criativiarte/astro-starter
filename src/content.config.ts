@@ -39,6 +39,24 @@ const posts = defineCollection({
     }),
 });
 
+const optionalText = z.string().nullish().transform((value) => value ?? "");
+
+const whatsapp = defineCollection({
+  loader: glob({
+    base: "./src/content",
+    pattern: "whatsapp.json",
+  }),
+  schema: z.object({
+    enabled: z.boolean(),
+    phone: z.string().regex(/^[1-9]\d{7,14}$/),
+    message: optionalText,
+    tooltip: optionalText,
+    position: z.enum(["left", "right"]),
+    animateOnLoad: z.boolean(),
+  }),
+});
+
 export const collections = {
   posts,
+  whatsapp,
 };
