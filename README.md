@@ -23,6 +23,7 @@ O conteúdo dos posts fica em Markdown no repositório. As edições feitas no C
 - Home e política de privacidade editadas diretamente em Astro.
 - Posts com Content Collections, validação de campos, ordenação por data e páginas por tag.
 - Painel em `/admin/`, com autenticação por token do GitHub e edição de posts.
+- Componentes independentes de WhatsApp e cookies, com carregamento de scripts após o consentimento.
 - Metadados de SEO, Open Graph, cartão do Twitter/X e JSON-LD para artigos.
 - Fontes servidas pelo próprio site, ícones SVG e otimização de imagens de capa.
 - Sitemap, `robots.txt`, `llms.txt` e versões Markdown gerados no build.
@@ -89,7 +90,7 @@ Nesse mesmo arquivo, `app_title` define o título do painel e `logo` define sua 
 
 Edite [`src/pages/politica-de-privacidade.astro`](src/pages/politica-de-privacidade.astro) antes de publicar: preencha o controlador, o contato e a data de revisão, e adapte as declarações ao tratamento real dos dados.
 
-O modelo contempla Analytics, Google Ads, Meta Pixel e fontes. O texto não instala ferramentas de rastreamento nem implementa gerenciamento de consentimento.
+O modelo contempla Analytics, Google Ads, Meta Pixel e fontes. Os rastreadores precisam ser cadastrados; o banner e o controle de consentimento estão descritos em [Integrações](#integrações).
 
 ## Acesso ao CMS
 
@@ -163,23 +164,27 @@ O campo de capa usa [`choose_url: false`](https://sveltiacms.app/en/docs/fields/
 
 ## Integrações
 
-As integrações são configuradas em [`astro.config.mjs`](astro.config.mjs).
+As bibliotecas e integrações de build são configuradas em [`astro.config.mjs`](astro.config.mjs). Os componentes abaixo são incluídos pelo [`Layout.astro`](src/layouts/Layout.astro); WhatsApp e scripts também podem ser configurados pelo CMS.
 
 ### Preferências de cookies
 
-[`CookieBanner.astro`](src/components/CookieBanner.astro) é independente de Tailwind, astro-icon e estilos globais: usa CSS próprio e SVG inline. Exibe um aviso flutuante com ações de aceitar e recusar; personalize o link da política com `policyUrl="/privacidade/"` (padrão: `/politica-de-privacidade/`). Salva `accepted` ou `rejected` em `localStorage.cookieConsent`, permite reabrir as preferências e emite `cookie-consent-change` com `detail.consent` ao escolher. O componente registra a preferência; integrações de rastreamento devem consultá-la antes de carregar tags opcionais e reagir às alterações.
+[`CookieBanner.astro`](src/components/CookieBanner.astro) exibe um painel flutuante com ações de aceitar e recusar. Após a escolha, um botão permite reabrir as preferências. A prop `policyUrl` define o link da política e assume `/politica-de-privacidade/` quando omitida.
+
+O componente salva `accepted` ou `rejected` em `localStorage.cookieConsent` e emite `cookie-consent-change`, com o valor em `detail.consent`. O bloqueio dos rastreadores é feito por `ConsentScripts.astro`. O banner usa CSS próprio e SVG inline, sem depender de Tailwind ou astro-icon.
 
 ### Scripts de rastreamento
 
-Configure os rastreadores pelo singleton **Scripts** no CMS, salvo em [`src/content/scripts.json`](src/content/scripts.json). Cada item possui nome, ativação, posição (`head` ou início do `body`) e código completo com tags `<script>`. Arraste os itens para definir a ordem dentro de cada posição. A lista começa vazia; novos itens vêm desativados. As alterações entram no site após o build/deploy.
+Configure os rastreadores pela coleção de arquivo único **Scripts**, em [`src/content/scripts.json`](src/content/scripts.json). Cada entrada possui nome, ativação, posição (`head` ou início do `body`) e código completo com tags `<script>`. Novas entradas vêm desativadas; arraste os itens para definir a ordem dentro de cada posição. A tabela mostra Nome, Ativo e Posição, também disponíveis na edição em lote.
 
-O Astro valida os snippets no build: somente scripts, comentários e espaços são aceitos. Remova trechos `<noscript>`, imagens e outros elementos dos snippets fornecidos pelos serviços. No CMS, não é necessário adicionar `is:inline`. Também é possível inserir scripts diretamente nos blocos [`ConsentScripts.astro`](src/components/ConsentScripts.astro) do layout; nesse caso, use `is:inline` em cada tag, ou `enabled={false}` para desativar um bloco.
+O CMS valida os snippets antes de salvar, e o Astro repete a validação no build. São aceitos apenas scripts, comentários e espaços; remova trechos `<noscript>`, imagens e outros elementos. Essa validação verifica a estrutura HTML, não a sintaxe nem o funcionamento do JavaScript.
 
-Os scripts só executam após o aceite, uma vez por página. Scripts clássicos seguem a ordem do bloco; módulos inline mantêm a execução assíncrona do navegador. Ao retirar o consentimento após o carregamento, a página recarrega com os scripts bloqueados; isso não apaga cookies existentes nem desfaz dados já enviados.
+[`ConsentScripts.astro`](src/components/ConsentScripts.astro) libera os scripts após o aceite, uma vez por página. Scripts clássicos seguem a ordem do bloco; módulos inline são assíncronos. Ao retirar o consentimento, a página recarrega com os scripts bloqueados, sem apagar cookies existentes nem desfazer dados já enviados.
+
+No CMS, cole as tags sem `is:inline`. Ao inserir scripts diretamente nos blocos `ConsentScripts` do layout, use `is:inline` em cada tag; `enabled={false}` desativa o bloco.
 
 ### Botão flutuante de WhatsApp
 
-O componente independente [`WhatsAppButton.astro`](src/components/WhatsAppButton.astro) usa HTML, SVG inline e CSS para o visual e as animações, sem fontes de ícones ou chamadas externas para carregar o símbolo. Um pequeno script encerra a apresentação inicial ao interagir, mantendo um único tooltip. Importe-o na página ou no layout em que deseja exibi-lo:
+[`WhatsAppButton.astro`](src/components/WhatsAppButton.astro) exibe um botão flutuante à direita, com SVG inline, CSS próprio e um pequeno script para controlar a apresentação inicial do tooltip. Não depende de Tailwind ou astro-icon. Para usá-lo em outra página ou layout:
 
 ```astro
 ---
@@ -195,15 +200,15 @@ import WhatsAppButton from "@/components/WhatsAppButton.astro";
 />
 ```
 
-Somente `phone` é obrigatório. As props opcionais são `message`, `tooltip` e `showOnLoad` (padrão: `true`). O tooltip não é exibido quando omitido ou vazio.
+Somente `phone` é obrigatório, com DDI e DDD. `message` preenche a mensagem inicial, e `tooltip` define o texto ao lado do botão; omitido ou vazio, ele não aparece. `showOnLoad` é `true` por padrão: exibe o tooltip por três segundos ao carregar. Use `false` para mostrá-lo apenas no hover ou foco.
 
-No layout, configure o botão pelo singleton **WhatsApp** no CMS, salvo em [`src/content/whatsapp.json`](src/content/whatsapp.json). O Astro valida esse arquivo como uma coleção com uma entrada em `src/content.config.ts`; o layout lê os dados com `getEntry()`. Substitua o telefone de exemplo pelo número real. As alterações são aplicadas após o build/deploy.
+No layout compartilhado, configure o botão pelo singleton **WhatsApp** no CMS, salvo em [`src/content/whatsapp.json`](src/content/whatsapp.json). O Astro valida o arquivo no build. Substitua o telefone de exemplo pelo número real de atendimento.
 
 ### Estilos e fontes
 
-Os tokens definidos diretamente no `@theme` de `src/styles/global.css` alimentam as classes semânticas do Tailwind; WhatsApp e cookies usam os mesmos tokens com fallbacks próprios para continuarem independentes. Botões escuros usam borda escura, inclusive no hover.
+O Tailwind CSS v4 usa `@tailwindcss/vite`. Os tokens ficam no `@theme` de [`src/styles/global.css`](src/styles/global.css), junto dos estilos globais e classes compartilhadas, como `button` e `heading-1`. A formatação dos posts fica em [`src/styles/post.css`](src/styles/post.css).
 
-O Tailwind CSS v4 usa `@tailwindcss/vite`. Estilos globais e classes compartilhadas, como `button` e `heading-1`, ficam em [`src/styles/global.css`](src/styles/global.css); a formatação dos posts fica em [`src/styles/post.css`](src/styles/post.css).
+WhatsApp e cookies usam os tokens com fallbacks próprios para continuarem independentes. Botões escuros mantêm a borda escura, inclusive no hover.
 
 As fontes usam a API nativa do Astro com `fontProviders.google()`. Os arquivos são obtidos durante a preparação do site, armazenados em cache e servidos pela própria hospedagem.
 
@@ -308,12 +313,17 @@ src/
 │   │   ├── og-image.png
 │   │   └── post-placeholder.png
 │   └── icons/         # SVGs próprios para astro-icon
-├── components/        # Componentes de layout, posts e SEO
-├── content/posts/      # Posts
+├── components/        # Layout, posts, SEO, WhatsApp e consentimento
+├── content/
+│   ├── posts/         # Posts em Markdown
+│   ├── authors.json   # Autores
+│   ├── tags.json      # Tags
+│   ├── scripts.json   # Scripts de rastreamento
+│   └── whatsapp.json  # Configuração do WhatsApp
 ├── layouts/           # Estrutura compartilhada das páginas
 ├── pages/             # Home, admin, posts, privacidade e robots.txt
 ├── styles/            # Tailwind e estilos dos posts
-├── utils/             # Consulta e organização do conteúdo
+├── utils/             # Consulta, organização e validação do conteúdo
 ├── consts.ts          # Identidade e metadados padrão
 └── content.config.ts  # Schema das coleções
 public/

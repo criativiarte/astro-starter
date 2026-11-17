@@ -25,7 +25,37 @@
   </head>
 
   <body>
+    <script is:inline>window.CMS_MANUAL_INIT = true;</script>
     <script is:inline src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"
     ></script>
+    <script>
+      import { normalizeScriptSnippet } from "@/utils/scripts";
+
+      interface CmsEntry {
+        get(key: string): unknown;
+        getIn(keys: string[]): unknown;
+      }
+
+      const { CMS } = window as typeof window & {
+        CMS: {
+          registerEventListener(listener: {
+            name: "preSave";
+            handler: (event: { entry: CmsEntry }) => void;
+          }): void;
+          init(): Promise<void>;
+        };
+      };
+
+      CMS.registerEventListener({
+        name: "preSave",
+        handler: ({ entry }) => {
+          if (entry.get("collection") === "scripts") {
+            normalizeScriptSnippet(String(entry.getIn(["data", "code"]) ?? ""));
+          }
+        },
+      });
+
+      void CMS.init();
+    </script>
   </body>
 </html>

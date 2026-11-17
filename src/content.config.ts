@@ -1,5 +1,5 @@
 import { defineCollection } from "astro:content";
-import { glob } from "astro/loaders";
+import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { normalizeScriptSnippet } from "./utils/scripts";
 
@@ -57,9 +57,8 @@ const whatsapp = defineCollection({
 });
 
 const scripts = defineCollection({
-  loader: glob({
-    base: "./src/content",
-    pattern: "scripts.json",
+  loader: file("./src/content/scripts.json", {
+    parser: (text) => ({ scripts: { items: JSON.parse(text) } }),
   }),
   schema: z.object({
     items: z.preprocess(

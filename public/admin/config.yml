@@ -68,50 +68,6 @@ singletons:
         default: true
         hint: "Desative para mostrar o tooltip apenas no hover ou foco."
 
-  - name: scripts
-    label: Scripts
-    icon: code
-    file: src/content/scripts.json
-    editor:
-      preview: false
-    fields:
-      - name: items
-        label: Scripts
-        label_singular: Script
-        widget: list
-        required: false
-        default: []
-        collapsed: true
-        summary: "{{name}} · {{position}}"
-        hint: "Todos dependem do aceite de cookies. Arraste os itens para ordenar os scripts de cada posição. As alterações entram no site após o build/deploy."
-        fields:
-          - name: name
-            label: Nome
-            widget: string
-            hint: "Ex.: Google Analytics ou Meta Pixel."
-
-          - name: enabled
-            label: Ativo
-            widget: boolean
-            default: false
-
-          - name: position
-            label: Posição
-            widget: select
-            dropdown_threshold: 0
-            default: head
-            options:
-              - { label: Head, value: head }
-              - { label: Início do body, value: body }
-
-          - name: code
-            label: Código
-            widget: code
-            default_language: html
-            allow_language_selection: false
-            output_code_only: true
-            hint: "Cole o snippet completo, incluindo as tags <script>. Não precisa de is:inline. Remova trechos <noscript>, imagens e outros elementos HTML."
-
 collections:
   - name: posts
     label: Posts
@@ -263,3 +219,49 @@ collections:
         label: Nome
         widget: string
         pattern: ['.*\S.*', "Informe um nome."]
+
+  - divider: true
+
+  - name: scripts
+    label: Scripts
+    label_singular: Script
+    icon: code
+    file: src/content/scripts.json
+    identifier_field: name
+    create: true
+    delete: true
+    bulk_edit:
+      fields: [name, enabled, position]
+    summary: "{{name}}"
+    table_columns: [name, enabled, position]
+    editor:
+      preview: false
+    fields:
+      - name: name
+        label: Nome
+        widget: string
+        hint: "Ex.: Google Analytics ou Meta Pixel."
+
+      - name: enabled
+        label: Ativo
+        widget: boolean
+        default: false
+
+      - name: position
+        label: Posição
+        widget: select
+        dropdown_threshold: 0
+        default: head
+        options:
+          - { label: Head, value: head }
+          - { label: Início do body, value: body }
+
+      - name: code
+        label: Código
+        widget: code
+        required: true
+        pattern: ['^\s*<[\s\S]+>\s*$', "Cole o snippet completo com tags <script>, não apenas JavaScript ou texto solto."]
+        default_language: html
+        allow_language_selection: false
+        output_code_only: true
+        hint: "Cole o snippet completo, incluindo as tags `<script>`. Não precisa de `is:inline`. Remova trechos `<noscript>`, imagens e outros elementos HTML."
