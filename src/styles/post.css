@@ -1,11 +1,11 @@
 @reference "./global.css";
 
 .post-content {
-  @apply w-full min-w-0 max-w-3xl space-y-6 overflow-hidden wrap-break-word text-base leading-8 text-zinc-700 md:text-lg;
+  @apply w-full min-w-0 max-w-reading space-y-6 overflow-hidden wrap-break-word text-base leading-8 text-body md:text-lg;
 }
 
 .post-content :is(h2, h3, h4, h5, h6) {
-  @apply mt-10 font-semibold leading-tight tracking-normal text-zinc-950;
+  @apply mt-10 font-semibold leading-tight tracking-normal text-ink;
 }
 
 .post-content h2 {
@@ -17,7 +17,7 @@
 }
 
 .post-content a {
-  @apply font-medium text-zinc-950 underline decoration-zinc-300 hover:decoration-zinc-950;
+  @apply font-medium text-ink underline decoration-line-hover hover:decoration-ink;
 }
 
 .post-content :is(ul, ol) {
@@ -33,15 +33,15 @@
 }
 
 .post-content blockquote {
-  @apply border-l-4 border-zinc-300 pl-5 italic text-zinc-600;
+  @apply border-l-4 border-line pl-5 italic text-body;
 }
 
 .post-content img {
-  @apply h-auto max-w-full rounded-lg border border-zinc-200;
+  @apply h-auto max-w-full rounded-lg border border-line;
 }
 
 .post-content :not(pre) > code {
-  @apply rounded bg-zinc-200/50 px-1.5 py-0.5 font-mono text-sm text-red-500;
+  @apply rounded bg-subtle px-1.5 py-0.5 font-mono text-sm text-ink;
 }
 
 .post-content .md-code-block {
@@ -49,7 +49,7 @@
 }
 
 .post-content pre {
-  @apply relative max-w-full overflow-x-auto rounded-lg bg-zinc-950 p-5 text-zinc-50;
+  @apply relative max-w-full overflow-x-auto rounded-lg bg-ink p-5 pr-18 text-inverse;
 }
 
 .post-content pre > code {
@@ -57,21 +57,28 @@
 }
 
 .post-content table {
-  @apply block w-full max-w-full overflow-x-auto rounded-lg border border-zinc-200 bg-white;
+  @apply block w-full max-w-full overflow-x-auto rounded-lg border border-line bg-surface;
 }
 
 .post-content :is(th, td) {
-  @apply border-b border-zinc-200 px-4 py-3 text-left align-top;
+  @apply border-b border-line px-4 py-3 text-left align-top;
 }
 
 .post-content th {
-  @apply font-semibold text-zinc-950;
+  @apply font-semibold text-ink;
 }
 
 .post-content .md-copy-button {
-  @apply absolute right-3 top-3 z-10 inline-flex h-8 w-8 items-center justify-center rounded-md border border-zinc-700 bg-zinc-900 text-zinc-50 transition hover:bg-zinc-800;
+  @apply absolute right-3 top-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-md border border-ink bg-ink text-inverse transition-colors hover:bg-action-hover;
+  transition-duration: 160ms;
 }
 
 .post-content .md-copy-button svg {
   @apply h-4 w-4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-content .md-copy-button {
+    transition: none;
+  }
 }

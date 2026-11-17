@@ -21,10 +21,10 @@ const activeTagSlug = activeTag ? getTagSlug(activeTag) : null;
           data-astro-prefetch="tap"
           aria-current={activeTagSlug === getTagSlug(tag) ? "page" : undefined}
           class:list={[
-            "rounded-full border px-3 py-1 text-sm transition-colors",
+            "inline-flex min-h-8 items-center rounded-full border px-3 py-1 text-sm font-medium transition-colors duration-160 motion-reduce:transition-none",
             activeTagSlug === getTagSlug(tag)
-              ? "border-zinc-950 bg-zinc-950 text-white"
-              : "border-zinc-200 bg-zinc-50 text-zinc-600 hover:border-zinc-300 hover:text-zinc-950",
+              ? "border-ink bg-ink text-inverse hover:bg-action-hover"
+              : "border-line bg-surface text-ink hover:bg-subtle hover:border-line-hover",
           ]}
         >
           {tag}

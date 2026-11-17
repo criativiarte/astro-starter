@@ -15,9 +15,9 @@ const { post, activeTag } = Astro.props;
 const { title, slug, pubDate, coverImage, tags } = getPostData(post);
 ---
 
-<article class="bg-white border border-zinc-200 rounded-lg overflow-hidden">
-  <a href={`/posts/${slug}/`} data-astro-prefetch="hover" class="block">
-    <div class="relative border-zinc-200 border-b overflow-hidden">
+<article class="bg-surface border border-line rounded-lg overflow-hidden">
+  <div class="relative border-line border-b overflow-hidden">
+    <a href={`/posts/${slug}/`} data-astro-prefetch="hover" class="block focus-visible:-outline-offset-3">
       <Image
         width={670}
         widths={[320, 480, 670]}
@@ -29,21 +29,21 @@ const { title, slug, pubDate, coverImage, tags } = getPostData(post);
         format="webp"
         class="w-full h-full object-center object-cover aspect-video"
       />
-      <Tags
+    </a>
+    <Tags
         tags={tags}
-        class="top-0 right-0 z-50 absolute justify-end m-4"
+        class="top-0 right-0 z-10 absolute justify-end m-4"
         activeTag={activeTag}
       />
-    </div>
-  </a>
+  </div>
 
   <div class="space-y-1 p-5">
     <a href={`/posts/${slug}/`} data-astro-prefetch="hover" class="block">
-      <h2 class="hover:text-zinc-600 heading-3">{title}</h2>
+      <h2 class="hover:text-body heading-3">{title}</h2>
     </a>
     {
       pubDate && (
-        <p class="text-zinc-500 text-sm">
+        <p class="text-muted text-sm">
           <FormattedDate date={pubDate} />
         </p>
       )

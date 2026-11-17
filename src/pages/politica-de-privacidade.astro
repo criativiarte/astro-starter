@@ -7,18 +7,18 @@ import Container from "@/components/layout/Container.astro";
   title="Política de Privacidade"
   description="Saiba como os dados pessoais são tratados, quais são seus direitos e como entrar em contato com o responsável por este site."
 >
-  <Container class="py-16 md:py-24">
-    <article class="mx-auto max-w-3xl">
+  <Container class="py-16 md:py-20">
+    <article class="mx-auto max-w-reading">
       <header class="space-y-5">
-        <p class="text-sm font-semibold uppercase tracking-wide text-zinc-500">
+        <p class="text-sm font-semibold uppercase tracking-wide text-muted">
           Privacidade e proteção de dados
         </p>
         <h1 class="heading-1">Política de Privacidade</h1>
-        <p class="text-lg text-zinc-600">
+        <p class="text-lg text-body">
           Este modelo deve ser adaptado aos dados, serviços e canais de contato
           de cada projeto antes da publicação.
         </p>
-        <p class="text-sm text-zinc-500">
+        <p class="text-sm text-muted">
           Última atualização: <time datetime="2026-11-14">14 de novembro de 2026</time>
         </p>
       </header>
@@ -223,11 +223,11 @@ import Container from "@/components/layout/Container.astro";
   @reference "../styles/global.css";
 
   .policy-content {
-    @apply space-y-10 text-zinc-600;
+    @apply space-y-10 text-body;
   }
 
   .policy-content h2 {
-    @apply mb-4 scroll-mt-8 text-xl font-semibold leading-tight tracking-normal text-zinc-950 md:text-2xl;
+    @apply mb-4 scroll-mt-8 text-2xl font-semibold leading-tight tracking-normal text-ink md:text-3xl;
   }
 
   .policy-content p + p {
@@ -239,10 +239,10 @@ import Container from "@/components/layout/Container.astro";
   }
 
   .policy-content strong {
-    @apply font-semibold text-zinc-950;
+    @apply font-semibold text-ink;
   }
 
   .policy-content a {
-    @apply text-zinc-950 underline decoration-zinc-300 hover:decoration-zinc-950;
+    @apply text-ink underline decoration-line-hover hover:decoration-ink;
   }
 </style>

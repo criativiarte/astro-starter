@@ -1,5 +1,6 @@
 ---
 import HeaderLink from "@/components/layout/HeaderLink.astro";
+import Container from "@/components/layout/Container.astro";
 
 type Link = {
   name: string;
@@ -18,21 +19,23 @@ const links: Link[] = [
 ];
 ---
 
-<header class="bg-white border-zinc-200 border-b">
-  <nav class="flex justify-between items-center mx-auto px-5 py-4 max-w-5xl">
-    <a
-      href="/"
-      class="font-semibold tracking-tight"
-      data-astro-prefetch="hover"
-    >
-      ASTRO + CMS
-    </a>
-    <div class="flex items-center gap-4">
-      {
-        links.map((link) => (
-          <HeaderLink href={link.href}>{link.name}</HeaderLink>
-        ))
-      }
-    </div>
-  </nav>
+<header class="bg-surface border-line border-b">
+  <Container>
+    <nav class="flex justify-between items-center gap-4 py-4 text-lg">
+      <a
+        href="/"
+        class="inline-flex min-h-11 items-center font-semibold tracking-tight"
+        data-astro-prefetch="hover"
+      >
+        ASTRO + CMS
+      </a>
+      <div class="flex items-center gap-4">
+        {
+          links.map((link) => (
+            <HeaderLink href={link.href}>{link.name}</HeaderLink>
+          ))
+        }
+      </div>
+    </nav>
+  </Container>
 </header>

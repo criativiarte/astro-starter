@@ -28,7 +28,7 @@ const {
 ---
 
 <article class="py-16 md:py-20 space-y-6">
-  <Container class="max-w-5xl">
+  <Container class="max-w-site">
     <figure class="space-y-4">
       <Image
         width={1024}
@@ -43,7 +43,7 @@ const {
         class="aspect-video w-full rounded-lg object-cover object-center"
       />
       <figcaption
-        class="flex flex-col gap-1 text-sm text-zinc-500 md:flex-row md:justify-between"
+        class="flex flex-col gap-1 text-sm text-muted md:flex-row md:justify-between"
       >
         <div class="space-y-1 md:space-y-0">
           {
@@ -66,7 +66,7 @@ const {
     </figure>
   </Container>
   <Container class="flex flex-col items-center space-y-6">
-    <h1 class="heading-1 w-full max-w-3xl wrap-break-word text-center">{title}</h1>
+    <h1 class="heading-1 w-full max-w-reading wrap-break-word text-center">{title}</h1>
     <Tags tags={tags} class="justify-center" />
     <div class="post-content js-post-content">
       <slot />

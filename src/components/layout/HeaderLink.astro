@@ -19,9 +19,10 @@ const isActive =
   data-astro-prefetch="hover"
   class:list={[
     className,
-    "transition-colors hover:text-zinc-950",
-    isActive ? "text-zinc-950 font-bold" : "text-zinc-500 font-medium",
+    "inline-flex min-h-11 items-center transition-colors hover:text-ink",
+    isActive ? "text-ink font-semibold" : "text-muted font-medium",
   ]}
+  aria-current={isActive ? "page" : undefined}
   {...props}
 >
   <slot />

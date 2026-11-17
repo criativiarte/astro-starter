@@ -1,16 +1,17 @@
 ---
+import Container from "@/components/layout/Container.astro";
 const today = new Date();
 ---
 
-<footer class="bg-white border-zinc-200 border-t">
-  <div
-    class="flex sm:flex-row flex-col sm:justify-between sm:items-center gap-4 mx-auto px-5 py-6 max-w-5xl text-zinc-500 text-sm"
+<footer class="bg-surface border-line border-t">
+  <Container
+    class="flex sm:flex-row flex-col sm:justify-between sm:items-center gap-4 py-6 text-muted text-sm"
   >
     <span>&copy; {today.getFullYear()} ASTRO + CMS.</span>
     <nav aria-label="Links do rodapé" class="flex flex-wrap gap-x-6 gap-y-2">
-      <a class="hover:text-zinc-950" href="/politica-de-privacidade/">
+      <a class="inline-flex min-h-11 items-center hover:text-ink" href="/politica-de-privacidade/">
         Política de Privacidade
       </a>
     </nav>
-  </div>
+  </Container>
 </footer>
