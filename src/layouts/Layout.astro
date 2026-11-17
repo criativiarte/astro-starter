@@ -44,7 +44,7 @@ const scripts = scriptsEntry.data.items.filter((item) => item.enabled);
     </ConsentScripts>
     <slot name="head" />
   </head>
-  <body class="bg-canvas min-h-screen text-ink antialiased">
+  <body class="flex min-h-dvh flex-col bg-canvas text-ink antialiased">
     <ConsentScripts>
       {scripts.filter((item) => item.position === "body").map((item) => (
         <Fragment set:html={item.code} />
@@ -52,7 +52,7 @@ const scripts = scriptsEntry.data.items.filter((item) => item.enabled);
       <!-- Adicione aqui dentro os scripts de rastreamento do body com is:inline; só carregam após aceitar cookies. -->
     </ConsentScripts>
     <Header />
-    <main class="min-h-[calc(100vh-8rem)]">
+    <main class="flex-1">
       <slot />
     </main>
     <Footer />
