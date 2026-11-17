@@ -169,6 +169,10 @@ As integrações são configuradas em [`astro.config.mjs`](astro.config.mjs).
 
 [`CookieBanner.astro`](src/components/CookieBanner.astro) é independente de Tailwind, astro-icon e estilos globais: usa CSS próprio e SVG inline. Exibe um aviso flutuante com ações de aceitar e recusar; personalize o link da política com `policyUrl="/privacidade/"` (padrão: `/politica-de-privacidade/`). Salva `accepted` ou `rejected` em `localStorage.cookieConsent`, permite reabrir as preferências e emite `cookie-consent-change` com `detail.consent` ao escolher. O componente registra a preferência; integrações de rastreamento devem consultá-la antes de carregar tags opcionais e reagir às alterações.
 
+### Scripts de rastreamento
+
+Insira scripts opcionais nos blocos `ConsentScripts.astro` do head ou do início do body, usando `is:inline` em cada tag. Use `enabled={false}` para desativar um bloco. Eles só executam após o aceite, uma vez por página. Scripts clássicos seguem a ordem do bloco; módulos inline mantêm a execução assíncrona do navegador. Ao retirar o consentimento, a página recarrega com os scripts bloqueados; isso não apaga cookies existentes nem desfaz dados já enviados.
+
 ### Botão flutuante de WhatsApp
 
 O componente independente [`WhatsAppButton.astro`](src/components/WhatsAppButton.astro) usa HTML, SVG inline e CSS para o visual e as animações, sem fontes de ícones ou chamadas externas para carregar o símbolo. Um pequeno script encerra a apresentação inicial ao interagir, mantendo um único tooltip. Importe-o na página ou no layout em que deseja exibi-lo:

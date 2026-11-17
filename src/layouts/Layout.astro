@@ -8,6 +8,7 @@ import Footer from "@/components/layout/Footer.astro";
 import Header from "@/components/layout/Header.astro";
 import WhatsAppButton from "@/components/WhatsAppButton.astro";
 import CookieBanner from "@/components/CookieBanner.astro";
+import ConsentScripts from "@/components/ConsentScripts.astro";
 
 export type Props = HeadProps;
 
@@ -28,9 +29,15 @@ const { enabled, ...whatsapp } = whatsappEntry.data;
     <Head {...props} />
     <Font cssVariable="--font-atkinson" preload />
     <Font cssVariable="--font-jetbrains-mono" />
+    <ConsentScripts>
+      <!-- Adicione aqui dentro os scripts de rastreamento do head com is:inline; só carregam após aceitar cookies. -->
+    </ConsentScripts>
     <slot name="head" />
   </head>
   <body class="bg-canvas min-h-screen text-ink antialiased">
+    <ConsentScripts>
+      <!-- Adicione aqui dentro os scripts de rastreamento do body com is:inline; só carregam após aceitar cookies. -->
+    </ConsentScripts>
     <Header />
     <main class="min-h-[calc(100vh-8rem)]">
       <slot />
