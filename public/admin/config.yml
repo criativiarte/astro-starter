@@ -48,7 +48,7 @@ singletons:
         widget: string
         required: true
         pattern: ['^[1-9][0-9]{7,14}$', "Informe de 8 a 15 dígitos, com DDI e DDD, sem espaços ou símbolos."]
-        hint: "Inclua DDI e DDD. Substitua o número de exemplo pelo telefone real de atendimento."
+        hint: "Use apenas dígitos e substitua pelo telefone real de atendimento (DDI 55 + DDD 11 + numero). ex: 5511912345678"
 
       - name: message
         label: Mensagem inicial
@@ -60,19 +60,10 @@ singletons:
         label: Texto do tooltip
         widget: string
         required: false
-        hint: 'Se vazio, usa "Fale conosco!".'
+        hint: "Deixe vazio para ocultar"
 
-      - name: position
-        label: Posição
-        widget: select
-        dropdown_threshold: 0
-        default: right
-        options:
-          - { label: Direita, value: right }
-          - { label: Esquerda, value: left }
-
-      - name: animateOnLoad
-        label: Animar tooltip ao carregar
+      - name: showOnLoad
+        label: Exibir tooltip ao carregar
         widget: boolean
         default: true
         hint: "Desative para mostrar o tooltip apenas no hover ou foco."

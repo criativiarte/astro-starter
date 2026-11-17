@@ -51,8 +51,7 @@ const whatsapp = defineCollection({
     phone: z.string().regex(/^[1-9]\d{7,14}$/),
     message: optionalText,
     tooltip: optionalText,
-    position: z.enum(["left", "right"]),
-    animateOnLoad: z.boolean(),
+    showOnLoad: z.boolean(),
   }),
 });
 

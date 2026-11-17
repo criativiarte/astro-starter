@@ -3,6 +3,5 @@
   "phone": "55999999999999",
   "message": "",
   "tooltip": "Fale conosco!",
-  "position": "right",
-  "animateOnLoad": true
+  "showOnLoad": true
 }

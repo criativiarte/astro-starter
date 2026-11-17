@@ -179,12 +179,11 @@ import WhatsAppButton from "@/components/WhatsAppButton.astro";
   phone="5511999999999"
   message="Olá! Gostaria de mais informações."
   tooltip="Fale conosco!"
-  position="right"
-  animateOnLoad={true}
+  showOnLoad={true}
 />
 ```
 
-Somente `phone` é obrigatório. As props opcionais são `message`, `tooltip` (padrão: “Fale conosco!”), `position` (`right` ou `left`) e `animateOnLoad` (padrão: `true`).
+Somente `phone` é obrigatório. As props opcionais são `message`, `tooltip` e `showOnLoad` (padrão: `true`). O tooltip não é exibido quando omitido ou vazio.
 
 No layout, configure o botão pelo singleton **WhatsApp** no CMS, salvo em [`src/content/whatsapp.json`](src/content/whatsapp.json). O Astro valida esse arquivo como uma coleção com uma entrada em `src/content.config.ts`; o layout lê os dados com `getEntry()`. Substitua o telefone de exemplo pelo número real. As alterações são aplicadas após o build/deploy.
 
