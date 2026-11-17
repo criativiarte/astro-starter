@@ -165,6 +165,10 @@ O campo de capa usa [`choose_url: false`](https://sveltiacms.app/en/docs/fields/
 
 As integrações são configuradas em [`astro.config.mjs`](astro.config.mjs).
 
+### Preferências de cookies
+
+[`CookieBanner.astro`](src/components/CookieBanner.astro) é independente de Tailwind, astro-icon e estilos globais: usa CSS próprio e SVG inline. Exibe um aviso flutuante com ações de aceitar e recusar; personalize o link da política com `policyUrl="/privacidade/"` (padrão: `/politica-de-privacidade/`). Salva `accepted` ou `rejected` em `localStorage.cookieConsent`, permite reabrir as preferências e emite `cookie-consent-change` com `detail.consent` ao escolher. O componente registra a preferência; integrações de rastreamento devem consultá-la antes de carregar tags opcionais e reagir às alterações.
+
 ### Botão flutuante de WhatsApp
 
 O componente independente [`WhatsAppButton.astro`](src/components/WhatsAppButton.astro) usa HTML, SVG inline e CSS para o visual e as animações, sem fontes de ícones ou chamadas externas para carregar o símbolo. Um pequeno script encerra a apresentação inicial ao interagir, mantendo um único tooltip. Importe-o na página ou no layout em que deseja exibi-lo:
@@ -188,6 +192,8 @@ Somente `phone` é obrigatório. As props opcionais são `message`, `tooltip` e 
 No layout, configure o botão pelo singleton **WhatsApp** no CMS, salvo em [`src/content/whatsapp.json`](src/content/whatsapp.json). O Astro valida esse arquivo como uma coleção com uma entrada em `src/content.config.ts`; o layout lê os dados com `getEntry()`. Substitua o telefone de exemplo pelo número real. As alterações são aplicadas após o build/deploy.
 
 ### Estilos e fontes
+
+Os tokens definidos diretamente no `@theme` de `src/styles/global.css` alimentam as classes semânticas do Tailwind; WhatsApp e cookies usam os mesmos tokens com fallbacks próprios para continuarem independentes. Botões escuros usam borda escura, inclusive no hover.
 
 O Tailwind CSS v4 usa `@tailwindcss/vite`. Estilos globais e classes compartilhadas, como `button` e `heading-1`, ficam em [`src/styles/global.css`](src/styles/global.css); a formatação dos posts fica em [`src/styles/post.css`](src/styles/post.css).
 

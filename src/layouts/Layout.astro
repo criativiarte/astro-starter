@@ -7,6 +7,7 @@ import Head, { type Props as HeadProps } from "@/components/seo/Head.astro";
 import Footer from "@/components/layout/Footer.astro";
 import Header from "@/components/layout/Header.astro";
 import WhatsAppButton from "@/components/WhatsAppButton.astro";
+import CookieBanner from "@/components/CookieBanner.astro";
 
 export type Props = HeadProps;
 
@@ -34,7 +35,8 @@ const { enabled, ...whatsapp } = whatsappEntry.data;
     <main class="min-h-[calc(100vh-8rem)]">
       <slot />
     </main>
-    {enabled && <WhatsAppButton {...whatsapp} />}
     <Footer />
+    <CookieBanner />
+    {enabled && <WhatsAppButton {...whatsapp} />}
   </body>
 </html>
