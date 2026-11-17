@@ -171,7 +171,11 @@ As integrações são configuradas em [`astro.config.mjs`](astro.config.mjs).
 
 ### Scripts de rastreamento
 
-Insira scripts opcionais nos blocos `ConsentScripts.astro` do head ou do início do body, usando `is:inline` em cada tag. Use `enabled={false}` para desativar um bloco. Eles só executam após o aceite, uma vez por página. Scripts clássicos seguem a ordem do bloco; módulos inline mantêm a execução assíncrona do navegador. Ao retirar o consentimento, a página recarrega com os scripts bloqueados; isso não apaga cookies existentes nem desfaz dados já enviados.
+Configure os rastreadores pelo singleton **Scripts** no CMS, salvo em [`src/content/scripts.json`](src/content/scripts.json). Cada item possui nome, ativação, posição (`head` ou início do `body`) e código completo com tags `<script>`. Arraste os itens para definir a ordem dentro de cada posição. A lista começa vazia; novos itens vêm desativados. As alterações entram no site após o build/deploy.
+
+O Astro valida os snippets no build: somente scripts, comentários e espaços são aceitos. Remova trechos `<noscript>`, imagens e outros elementos dos snippets fornecidos pelos serviços. No CMS, não é necessário adicionar `is:inline`. Também é possível inserir scripts diretamente nos blocos [`ConsentScripts.astro`](src/components/ConsentScripts.astro) do layout; nesse caso, use `is:inline` em cada tag, ou `enabled={false}` para desativar um bloco.
+
+Os scripts só executam após o aceite, uma vez por página. Scripts clássicos seguem a ordem do bloco; módulos inline mantêm a execução assíncrona do navegador. Ao retirar o consentimento após o carregamento, a página recarrega com os scripts bloqueados; isso não apaga cookies existentes nem desfaz dados já enviados.
 
 ### Botão flutuante de WhatsApp
 

@@ -21,6 +21,13 @@ if (!whatsappEntry) {
 }
 
 const { enabled, ...whatsapp } = whatsappEntry.data;
+const scriptsEntry = await getEntry("scripts", "scripts");
+
+if (!scriptsEntry) {
+  throw new Error("Configuração de scripts não encontrada em src/content/scripts.json.");
+}
+
+const scripts = scriptsEntry.data.items.filter((item) => item.enabled);
 ---
 
 <!doctype html>
@@ -30,12 +37,18 @@ const { enabled, ...whatsapp } = whatsappEntry.data;
     <Font cssVariable="--font-atkinson" preload />
     <Font cssVariable="--font-jetbrains-mono" />
     <ConsentScripts>
+      {scripts.filter((item) => item.position === "head").map((item) => (
+        <Fragment set:html={item.code} />
+      ))}
       <!-- Adicione aqui dentro os scripts de rastreamento do head com is:inline; só carregam após aceitar cookies. -->
     </ConsentScripts>
     <slot name="head" />
   </head>
   <body class="bg-canvas min-h-screen text-ink antialiased">
     <ConsentScripts>
+      {scripts.filter((item) => item.position === "body").map((item) => (
+        <Fragment set:html={item.code} />
+      ))}
       <!-- Adicione aqui dentro os scripts de rastreamento do body com is:inline; só carregam após aceitar cookies. -->
     </ConsentScripts>
     <Header />

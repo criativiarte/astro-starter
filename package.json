@@ -24,6 +24,7 @@
     "@iconify-json/lucide": "^1.2.151",
     "@types/node": "^26.6.6",
     "astro-llms-md": "^3.0.3",
+    "parse5": "^8.1.1",
     "typescript": "^6.0.3"
   }
 }

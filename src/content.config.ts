@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { normalizeScriptSnippet } from "./utils/scripts";
 
 const emptyToUndefined = (value: unknown) =>
   value === "" || value === null ? undefined : value;
@@ -55,7 +56,33 @@ const whatsapp = defineCollection({
   }),
 });
 
+const scripts = defineCollection({
+  loader: glob({
+    base: "./src/content",
+    pattern: "scripts.json",
+  }),
+  schema: z.object({
+    items: z.preprocess(
+      (value) => value ?? [],
+      z.array(z.object({
+        name: z.string().trim().min(1, "Informe um nome para o script."),
+        enabled: z.boolean(),
+        position: z.enum(["head", "body"]),
+        code: z.string().trim().transform((value, context) => {
+          try {
+            return normalizeScriptSnippet(value);
+          } catch (error) {
+            context.addIssue({ code: "custom", message: (error as Error).message });
+            return z.NEVER;
+          }
+        }),
+      })),
+    ),
+  }),
+});
+
 export const collections = {
   posts,
   whatsapp,
+  scripts,
 };
