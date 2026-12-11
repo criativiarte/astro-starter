@@ -52,14 +52,14 @@ const requireConsent = policyUrl !== null;
     <Font cssVariable="--font-jetbrains-mono" />
     <ConsentScripts {requireConsent}>
       {scriptsAt("head").map((code) => <Fragment set:html={code} />)}
-      <!-- Adicione aqui os scripts do head com is:inline. -->
+      {/* Adicione aqui os scripts do head com is:inline. */}
     </ConsentScripts>
     <slot name="head" />
   </head>
   <body class="flex flex-col bg-canvas min-h-dvh text-ink antialiased">
     <ConsentScripts {requireConsent}>
       {scriptsAt("bodyStart").map((code) => <Fragment set:html={code} />)}
-      <!-- Adicione aqui os scripts do início do body com is:inline. -->
+      {/* Adicione aqui os scripts do início do body com is:inline. */}
     </ConsentScripts>
     <Header />
     <main class="flex-1">
@@ -70,7 +70,7 @@ const requireConsent = policyUrl !== null;
     {enabled && <WhatsAppButton {...whatsapp} />}
     <ConsentScripts {requireConsent}>
       {scriptsAt("bodyEnd").map((code) => <Fragment set:html={code} />)}
-      <!-- Adicione aqui os scripts do fim do body com is:inline. -->
+      {/* Adicione aqui os scripts do fim do body com is:inline. */}
     </ConsentScripts>
   </body>
 </html>

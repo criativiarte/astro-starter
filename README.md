@@ -58,6 +58,7 @@ Depois de adaptar, rode `npm run check` e `npm run build`.
 | `package.json`                                         | `name`.                                                    |
 | `wrangler.jsonc`                                       | `name`, `CONTACT_FROM`, `CONTACT_TO` e `namespace_id`.     |
 | `src/consts.ts`                                        | `SITE_TITLE`, `SITE_DESCRIPTION` e `SITE_IMAGE`.           |
+| `src/pages/index.astro`                                | O conteúdo da home, que apresenta o template.              |
 | `src/pages/posts/index.astro`                          | A descrição da listagem, se a coleção Posts for mantida.   |
 | `public/admin/config.yml`                              | `repo`, `branch` e `app_title`.                            |
 | `whatsapp.json`                                        | Telefone, mensagem e tooltip.                              |
@@ -257,7 +258,7 @@ import WhatsAppButton from "@/components/WhatsAppButton.astro";
 
 Somente `phone` é obrigatório, com DDI e DDD. `message` preenche a mensagem inicial, e `tooltip` define o texto ao lado do botão; omitido ou vazio, ele não aparece. `showOnLoad` é `true` por padrão: exibe o tooltip por três segundos ao carregar. Use `false` para mostrá-lo apenas no hover ou foco.
 
-No layout compartilhado, configure o botão pelo singleton **WhatsApp** no CMS, salvo em [`src/content/whatsapp.json`](src/content/whatsapp.json). O Astro valida o arquivo no build. Substitua o telefone de exemplo pelo número real de atendimento.
+No layout compartilhado, configure o botão pelo singleton **WhatsApp** no CMS, salvo em [`src/content/whatsapp.json`](src/content/whatsapp.json). A opção **Exibir botão** (`enabled`) oculta o botão em todo o site sem apagar os dados. O Astro valida o arquivo no build. Substitua o telefone de exemplo pelo número real de atendimento.
 
 ### Formulário de contato
 
@@ -269,7 +270,7 @@ A [home](src/pages/index.astro) exibe o componente [`ContactForm.astro`](src/com
 | [`src/utils/contact-email.ts`](src/utils/contact-email.ts) | E-mail em HTML e texto, com as cores do tema e o nome de `SITE_TITLE`. |
 | [`src/cloudflare-env.d.ts`](src/cloudflare-env.d.ts)     | Tipos dos bindings do Worker usados pela rota.                         |
 
-A rota recusa envios de outras origens, corpos acima de 16 KB, campos inválidos e o campo oculto contra robôs. Depois, aplica o limite de 5 envios por minuto por IP, valida o token do Turnstile, incluindo domínio e ação, quando ele está ativo, e envia o e-mail com o endereço do visitante como resposta. Telefones brasileiros incluem um botão para o WhatsApp.
+A rota recusa envios de outras origens, corpos acima de 16 KB, campos inválidos e o campo oculto contra robôs. Depois, aplica o limite de 5 envios por minuto por IP, valida o token do Turnstile, incluindo domínio e ação, quando ele está ativo, e envia o e-mail com o endereço do visitante como resposta. Quando o visitante informa um telefone brasileiro, o e-mail inclui um botão para conversar pelo WhatsApp.
 
 Para ativar o formulário:
 
@@ -283,8 +284,9 @@ Para testar localmente, rode `npm run build` e `npx wrangler dev`, com as [chave
 Se o projeto não usar o formulário, remova:
 
 - `ContactForm.astro`, `src/pages/api/`, `src/utils/contact.ts`, `src/utils/contact-email.ts` e `src/cloudflare-env.d.ts`;
-- a seção `#contato` da home;
-- em [`[privacyPage].astro`](src/pages/[privacyPage].astro), o import de `turnstileSiteKey` e os parágrafos sobre o Turnstile, exibidos com `usesTurnstile`;
+- a seção `#contato` e o card "Formulário de contato" da home;
+- a linha `Disallow: /api/` de [`robots.txt.ts`](src/pages/robots.txt.ts);
+- em [`[privacyPage].astro`](src/pages/%5BprivacyPage%5D.astro), o import de `turnstileSiteKey` e os parágrafos sobre o Turnstile, exibidos com `usesTurnstile`;
 - `vars`, `send_email` e `ratelimits` do `wrangler.jsonc`;
 - esta seção e as menções ao formulário neste README.
 
@@ -372,7 +374,7 @@ import Layout from "@/layouts/Layout.astro";
 | `article`              | Datas, autor e tags; também habilita o JSON-LD `Article`.                      |
 | `jsonLd`               | Dados estruturados adicionais.                                                     |
 
-O adapter gera descrição, canonical, Open Graph e cartão do Twitter/X. A página de post já fornece seus metadados de artigo.
+O componente gera descrição, canonical, Open Graph e cartão do Twitter/X. A página de post já fornece seus metadados de artigo.
 
 ### Sitemap, robots.txt e arquivos para agentes
 

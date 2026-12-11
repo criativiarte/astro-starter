@@ -1,9 +1,9 @@
 backend:
   name: github
   auth_methods: [token]
-  # Troque pelo owner/repositório real, exemplo:
+  # Troque pelo owner/repositório real.
   repo: "usuario-ou-org/nome-do-repositorio"
-  # Troque pela branch usada para publicar o site, exemplo:
+  # Branch que recebe as edições e publica o site.
   branch: "main"
   commit_messages:
     create: "chore(cms): cria {{path}}"
@@ -56,7 +56,7 @@ singletons:
             "^[1-9][0-9]{7,14}$",
             "Informe de 8 a 15 dígitos, com DDI e DDD, sem espaços ou símbolos.",
           ]
-        hint: "Use apenas dígitos e substitua pelo telefone real de atendimento (DDI 55 + DDD 11 + numero). ex: 5511912345678"
+        hint: "Use apenas dígitos e substitua pelo telefone real de atendimento (DDI 55 + DDD 11 + número). Ex.: 5511912345678."
 
       - name: message
         label: Mensagem inicial
@@ -68,7 +68,7 @@ singletons:
         label: Texto do tooltip
         widget: string
         required: false
-        hint: "Deixe vazio para ocultar"
+        hint: "Deixe vazio para ocultar."
 
       - name: showOnLoad
         label: Exibir tooltip ao carregar

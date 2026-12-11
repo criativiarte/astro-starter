@@ -36,10 +36,6 @@ const {
   jsonLd,
 } = Astro.props;
 
-if (!Astro.site) {
-  throw new Error("Astro.site precisa estar definido no astro.config.mjs.");
-}
-
 const trimmedTitle = title?.trim();
 const pageTitle =
   trimmedTitle && trimmedTitle !== SITE_TITLE ? trimmedTitle : undefined;
