@@ -5,7 +5,7 @@ pubDate: 2026-01-01T00:00:00.000-03:00
 updatedDate: 2026-11-14T00:00:00-03:00
 description: Um exemplo dos campos de conteúdo, autoria e tags usados para publicar posts pelo CMS.
 coverImage: null
-author: Template
+author: Autor de exemplo
 tags:
   - Astro
   - CMS
@@ -13,7 +13,7 @@ tags:
 
 Este é um post simples para mostrar a estrutura básica dos posts.
 
-Use este arquivo como referência para os campos do template. Depois de configurar o CMS, você pode criar e editar posts em `/admin/`, selecionando autores e tags cadastrados no painel.
+Use este arquivo como referência para os campos do starter. Depois de configurar o CMS, você pode criar e editar posts em `/admin/`, selecionando autores e tags cadastrados no painel.
 
 ## O que este post demonstra
 

@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "astro-cms-template",
+  "name": "astro-starter",
   "main": "@astrojs/cloudflare/entrypoints/server",
   "compatibility_date": "2026-12-11",
   "assets": {

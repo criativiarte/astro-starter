@@ -1,6 +1,6 @@
 import ogImage from "@/assets/images/og-image.png";
 
-export const SITE_TITLE = "Astro + CMS Template";
+export const SITE_TITLE = "Astro Starter";
 export const SITE_DESCRIPTION =
-  "Template estático com Astro, Tailwind CSS e Sveltia CMS, com posts, autores, tags e contato pelo WhatsApp.";
+  "Starter Astro com Sveltia CMS, Tailwind e deploy no Cloudflare Workers. Posts, política de privacidade (LGPD), consentimento de cookies, WhatsApp e formulário de contato.";
 export const SITE_IMAGE = ogImage;

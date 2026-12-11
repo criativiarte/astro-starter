@@ -1,15 +1,15 @@
-# Astro + CMS Template
+# Astro Starter
 
-Template de site estático com Astro, Tailwind CSS e Sveltia CMS. Inclui posts, páginas por tag, SEO, fontes locais e publicação na Cloudflare.
+Starter Astro com Sveltia CMS, Tailwind e deploy no Cloudflare Workers. Posts, política de privacidade (LGPD), consentimento de cookies, WhatsApp e formulário de contato.
 
 > [!IMPORTANT]
-> Antes de publicar, adapte domínio, identidade e metadados, imagens, telefone do WhatsApp, repositório do CMS e configurações de deploy ao projeto. Revise os conteúdos de exemplo e a política de privacidade; não mantenha os valores demonstrativos em produção sem revisão. Para organização, recomenda-se também personalizar o nome no `package.json`. Veja [Adaptar o template](#adaptar-o-template).
+> Antes de publicar, adapte domínio, identidade e metadados, imagens, telefone do WhatsApp, repositório do CMS e configurações de deploy ao projeto. Revise os conteúdos de exemplo e a política de privacidade; não mantenha os valores demonstrativos em produção sem revisão. Para organização, recomenda-se também personalizar o nome no `package.json`. Veja [Adaptar o starter](#adaptar-o-starter).
 
 O conteúdo dos posts fica em Markdown no repositório. As edições feitas no CMS geram commits; a cada push, o Workers Builds da Cloudflare executa o build e publica o site, após a configuração do deploy.
 
 ## Sumário
 
-- [Adaptar o template](#adaptar-o-template)
+- [Adaptar o starter](#adaptar-o-starter)
 - [Recursos](#recursos)
 - [Início rápido](#início-rápido)
 - [Configuração do site](#configuração-do-site)
@@ -19,7 +19,7 @@ O conteúdo dos posts fica em Markdown no repositório. As edições feitas no C
 - [Estrutura do projeto](#estrutura-do-projeto)
 - [Deploy](#deploy)
 
-## Adaptar o template
+## Adaptar o starter
 
 Este repositório é um ponto de partida. Ao criar um projeto a partir dele, adapte o CMS ao conteúdo da demanda e substitua os placeholders antes de publicar.
 
@@ -45,7 +45,7 @@ Cada coleção tem partes em vários arquivos. Ao criar, alterar ou remover uma 
 
 Os campos de imagem do CMS gravam caminhos com o alias `@/`, como `@/assets/images/foto.png`. No schema, use `image()` nesses campos para o Astro resolver e otimizar a imagem; lido como texto e usado direto em `<img src>`, o caminho não funciona.
 
-Os singletons **WhatsApp** e **Política de Privacidade** e a coleção **Scripts** fazem parte da base do template e permanecem no projeto. Configure-os pelo CMS.
+Os singletons **WhatsApp** e **Política de Privacidade** e a coleção **Scripts** fazem parte da base do starter e permanecem no projeto. Configure-os pelo CMS.
 
 O [formulário de contato](#formulário-de-contato) é opcional: se o projeto não usar, remova-o por completo.
 
@@ -58,18 +58,18 @@ Depois de adaptar, rode `npm run check` e `npm run build`.
 | `package.json`                                         | `name`.                                                    |
 | `wrangler.jsonc`                                       | `name`, `CONTACT_FROM`, `CONTACT_TO` e `namespace_id`.     |
 | `src/consts.ts`                                        | `SITE_TITLE`, `SITE_DESCRIPTION` e `SITE_IMAGE`.           |
-| `src/pages/index.astro`                                | O conteúdo da home, que apresenta o template.              |
+| `src/pages/index.astro`                                | O conteúdo da home, que apresenta o starter.               |
 | `src/pages/posts/index.astro`                          | A descrição da listagem, se a coleção Posts for mantida.   |
 | `public/admin/config.yml`                              | `repo`, `branch` e `app_title`.                            |
 | `whatsapp.json`                                        | Telefone, mensagem e tooltip.                              |
-| `authors.json`, `post-de-exemplo.md` e `scripts.json`  | O autor "Template", o post e o script de exemplo.          |
+| `authors.json`, `post-de-exemplo.md` e `scripts.json`  | O autor, o post e o script de exemplo.                     |
 | `favicon.png`, `og-image.png` e `post-placeholder.png` | As imagens.                                                |
 | `privacy-policy.json`                                  | Os dados do controlador, preenchidos pelo CMS.             |
-| `README.md`                                            | Reescreva para o projeto; este texto documenta o template. |
+| `README.md`                                            | Reescreva para o projeto; este texto documenta o starter.  |
 
 O domínio não é um placeholder: defina-o na variável `SITE_URL`, como descrito em [Identidade e domínio](#identidade-e-domínio).
 
-Para conferir, busque no projeto por `seu-dominio`, `astro-cms-template`, `Template` e `exemplo`.
+Para conferir, busque no projeto por `seu-dominio`, `astro-starter`, `Astro Starter` e `exemplo`.
 
 ## Recursos
 
@@ -87,7 +87,7 @@ Para conferir, busque no projeto por `seu-dominio`, `astro-cms-template`, `Templ
 
 **Requisito:** Node.js 22.23.4 ou superior.
 
-Após criar seu repositório a partir deste template e cloná-lo, crie um arquivo `.env` na raiz com a URL pública do site:
+Após criar seu repositório a partir deste starter (no GitHub, pelo botão **Use this template**) e cloná-lo, crie um arquivo `.env` na raiz com a URL pública do site:
 
 ```bash
 SITE_URL=https://seu-dominio.com.br
@@ -179,7 +179,7 @@ status: "Publicado"
 pubDate: "2026-01-01T00:00:00.000-03:00"
 updatedDate: "2026-01-02T00:00:00.000-03:00"
 coverImage: "@/assets/images/posts/capa.png"
-author: "Template"
+author: "Autor de exemplo"
 tags:
   - Astro
   - CMS
@@ -338,7 +338,7 @@ Algumas coleções disponíveis no Iconify:
 
 | Coleção               | Pacote                       | Prefixo         | Uso comum                                              |
 | --------------------- | ---------------------------- | --------------- | ------------------------------------------------------ |
-| Lucide                | `@iconify-json/lucide`       | `lucide:`       | Ícones de interface em traço; já incluída no template. |
+| Lucide                | `@iconify-json/lucide`       | `lucide:`       | Ícones de interface em traço; já incluída no starter.  |
 | Simple Icons          | `@iconify-json/simple-icons` | `simple-icons:` | Logos de marcas e serviços.                            |
 | Phosphor              | `@iconify-json/ph`           | `ph:`           | Ícones de interface com diferentes pesos e estilos.    |
 | Material Design Icons | `@iconify-json/mdi`          | `mdi:`          | Catálogo amplo de símbolos e ações.                    |
