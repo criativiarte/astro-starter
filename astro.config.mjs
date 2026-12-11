@@ -62,6 +62,13 @@ export default defineConfig({
       },
     },
   ],
+  // Gera várias larguras e o srcset das imagens, inclusive as do corpo dos posts.
+  // A capa e os cards mantêm as larguras definidas nos componentes.
+  image: {
+    layout: 'constrained',
+    // Larguras das imagens do corpo: o texto tem no máximo 768 px (1536 px em telas 2x).
+    breakpoints: [640, 1024, 1536],
+  },
   output: "static",
   session: false,
   compressHTML: true,
