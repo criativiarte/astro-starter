@@ -1,4 +1,4 @@
-# Astro Starter
+<h1><img src=".github/assets/cover.svg" alt="Astro Starter" width="100%"></h1>
 
 Starter Astro com Sveltia CMS, Tailwind e deploy no Cloudflare Workers. Posts, política de privacidade (LGPD), consentimento de cookies, WhatsApp e formulário de contato.
 
@@ -66,6 +66,7 @@ Depois de adaptar, rode `npm run check` e `npm run build`.
 | `favicon.png`, `og-image.png` e `post-placeholder.png` | As imagens.                                                |
 | `privacy-policy.json`                                  | Os dados do controlador, preenchidos pelo CMS.             |
 | `README.md`                                            | Reescreva para o projeto; este texto documenta o starter.  |
+| `.github/assets/cover.svg`                             | A capa do README; troque ou remova.                        |
 
 O domínio não é um placeholder: defina-o na variável `SITE_URL`, como descrito em [Identidade e domínio](#identidade-e-domínio).
 
@@ -420,6 +421,7 @@ src/
 public/
 ├── admin/config.yml   # Configuração do CMS
 └── favicon.png
+.github/assets/cover.svg # Capa do README
 AGENTS.md              # Instruções para agentes
 wrangler.jsonc         # Configuração do Worker na Cloudflare
 ```
