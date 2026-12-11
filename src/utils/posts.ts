@@ -7,7 +7,6 @@ export type Post = CollectionEntry<"posts">;
 export interface PostData {
   title: string;
   slug: string;
-  status: Post["data"]["status"];
   description: string;
   author?: string;
   tags: string[];
@@ -43,7 +42,6 @@ export function getPostData(post: Post): PostData {
   return {
     title: post.data.title,
     slug: getPostSlug(post),
-    status: post.data.status,
     description: post.data.description,
     author: post.data.author?.id,
     tags: post.data.tags.map((tag) => tag.id),

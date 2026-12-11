@@ -4,14 +4,10 @@ import type { HTMLAttributes } from "astro/types";
 type Props = HTMLAttributes<"a">;
 
 const { href, class: className, ...props } = Astro.props;
-const pathname = Astro.url.pathname.replace(import.meta.env.BASE_URL, "");
-const subpath = pathname.match(/[^\/]+/g);
-const normalizedHref =
-  typeof href === "string" ? href.replace(/\/+$/, "") || "/" : href;
-const normalizedPathname = pathname.replace(/\/+$/, "") || "/";
+const { pathname } = Astro.url;
+// A home só fica ativa nela mesma; os outros links, também nas páginas abaixo deles.
 const isActive =
-  normalizedHref === normalizedPathname ||
-  normalizedHref === "/" + (subpath?.[0] || "");
+  href === "/" ? pathname === "/" : pathname.startsWith(String(href));
 ---
 
 <a

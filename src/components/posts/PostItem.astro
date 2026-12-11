@@ -48,12 +48,8 @@ const { title, slug, pubDate, coverImage, tags } = getPostData(post);
         {title}
       </a>
     </h2>
-    {
-      pubDate && (
-        <p class="text-muted text-sm">
-          <FormattedDate date={pubDate} />
-        </p>
-      )
-    }
+    <p class="text-muted text-sm">
+      <FormattedDate date={pubDate} />
+    </p>
   </div>
 </article>

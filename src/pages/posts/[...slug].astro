@@ -24,7 +24,6 @@ const { Content } = await render(post);
   description={postData.description}
   image={postData.coverImage ?? placeholder}
   imageAlt={postData.title}
-  canonicalURL={`/posts/${postData.slug}/`}
   article={{
     publishedTime: postData.pubDate,
     modifiedTime: postData.updatedDate,
