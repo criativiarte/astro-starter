@@ -12,6 +12,8 @@ const { date } = Astro.props;
       year: "numeric",
       month: "long",
       day: "numeric",
+      // Fixo para não depender do fuso da máquina que faz o build.
+      timeZone: "America/Sao_Paulo",
     })
   }
 </time>

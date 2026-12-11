@@ -1,7 +1,7 @@
 ---
 status: Publicado
 title: Post de exemplo
-pubDate: 2026-01-01T00:00:00.000Z
+pubDate: 2026-01-01T00:00:00.000-03:00
 updatedDate: 2026-11-14T00:00:00-03:00
 description: Um exemplo dos campos de conteúdo, autoria e tags usados para publicar posts pelo CMS.
 coverImage: null

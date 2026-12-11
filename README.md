@@ -119,8 +119,8 @@ Os posts ficam em [`src/content/posts/`](src/content/posts/). Exemplo de frontma
 title: "Título do post"
 description: "Resumo usado no SEO e nas listagens."
 status: "Publicado"
-pubDate: "2026-01-01T00:00:00.000Z"
-updatedDate: "2026-01-02T00:00:00.000Z"
+pubDate: "2026-01-01T00:00:00.000-03:00"
+updatedDate: "2026-01-02T00:00:00.000-03:00"
 coverImage: "/src/assets/images/posts/capa.png"
 author: "Template"
 tags:
