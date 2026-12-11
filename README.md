@@ -81,7 +81,7 @@ Para conferir, busque no projeto por `seu-dominio`, `astro-starter`, `Astro Star
 - Formulário de contato com limite de envios, e-mail pela Cloudflare, Turnstile opcional e página de agradecimento.
 - Página 404 própria, no visual do site.
 - Metadados de SEO, Open Graph, cartão do Twitter/X e JSON-LD para artigos.
-- Fontes servidas pelo próprio site, ícones SVG e otimização de imagens de capa.
+- Fontes servidas pelo próprio site, ícones SVG e otimização das imagens de capa e do corpo dos posts.
 - Sitemap, `robots.txt`, `llms.txt` e versões Markdown gerados no build.
 - Publicação no Cloudflare Workers, automática a cada push pelo Workers Builds.
 
