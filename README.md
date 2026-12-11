@@ -3,12 +3,13 @@
 Template de site estático com Astro, Tailwind CSS e Sveltia CMS. Inclui posts, páginas por tag, SEO, fontes locais e publicação pelo GitHub.
 
 > [!IMPORTANT]
-> Antes de publicar, adapte domínio, identidade e metadados, imagens, telefone do WhatsApp, repositório do CMS e configurações de deploy ao projeto. Revise os conteúdos de exemplo e a política de privacidade; não mantenha os valores demonstrativos em produção sem revisão. Para organização, recomenda-se também personalizar o nome no `package.json`.
+> Antes de publicar, adapte domínio, identidade e metadados, imagens, telefone do WhatsApp, repositório do CMS e configurações de deploy ao projeto. Revise os conteúdos de exemplo e a política de privacidade; não mantenha os valores demonstrativos em produção sem revisão. Para organização, recomenda-se também personalizar o nome no `package.json`. Veja [Adaptar o template](#adaptar-o-template).
 
 O conteúdo dos posts fica em Markdown no repositório. As edições feitas no CMS geram commits; o workflow executa o build e publica os arquivos estáticos no servidor, após a configuração do deploy.
 
 ## Sumário
 
+- [Adaptar o template](#adaptar-o-template)
 - [Recursos](#recursos)
 - [Início rápido](#início-rápido)
 - [Configuração do site](#configuração-do-site)
@@ -17,6 +18,51 @@ O conteúdo dos posts fica em Markdown no repositório. As edições feitas no C
 - [Integrações](#integrações)
 - [Estrutura do projeto](#estrutura-do-projeto)
 - [Deploy](#deploy)
+
+## Adaptar o template
+
+Este repositório é um ponto de partida. Ao criar um projeto a partir dele, adapte o CMS ao conteúdo da demanda e substitua os placeholders antes de publicar.
+
+### Adapte as coleções do CMS
+
+As coleções **Posts**, **Tags** e **Autores** são exemplos de conteúdo editável. Ajuste-as ao que o site precisa:
+
+- **Mantenha e ajuste** as coleções que fazem sentido, renomeando rótulos e adicionando ou removendo campos conforme o conteúdo real.
+- **Crie** coleções ou singletons para o conteúdo específico da demanda, como serviços, projetos ou depoimentos.
+- **Remova** as coleções que o site não usa.
+
+Cada coleção tem partes em vários arquivos. Ao criar, alterar ou remover uma coleção, mantenha todas elas em sincronia:
+
+| Parte                 | Onde está                                                                |
+| --------------------- | ------------------------------------------------------------------------ |
+| Configuração do CMS   | Entrada em `collections` ou `singletons` no `public/admin/config.yml`.   |
+| Schema                | Coleção em `src/content.config.ts`.                                      |
+| Conteúdo              | Arquivos em `src/content/`.                                              |
+| Páginas e componentes | Rotas em `src/pages/` e componentes em `src/components/`, como `posts/`. |
+| Mídia                 | `media_folder` da coleção e sua pasta em `src/assets/images/`.           |
+| Navegação             | Links no `Header.astro` e no `Footer.astro`.                             |
+| Documentação          | Seções deste README.                                                     |
+
+Os singletons **WhatsApp** e **Política de Privacidade** e a coleção **Scripts** fazem parte da base do template e permanecem no projeto. Configure-os pelo CMS.
+
+Depois de adaptar, rode `npm run check` e `npm run build`.
+
+### Substitua os placeholders
+
+| Arquivo                                                | O que trocar                                               |
+| ------------------------------------------------------ | ---------------------------------------------------------- |
+| `package.json`                                         | `name`.                                                    |
+| `astro.config.mjs`                                     | `site`.                                                    |
+| `src/consts.ts`                                        | `SITE_TITLE`, `SITE_DESCRIPTION` e `SITE_IMAGE`.           |
+| `src/pages/posts/index.astro`                          | A descrição da listagem, se a coleção Posts for mantida.   |
+| `public/admin/config.yml`                              | `repo`, `branch` e `app_title`.                            |
+| `whatsapp.json`                                        | Telefone, mensagem e tooltip.                              |
+| `authors.json`, `post-de-exemplo.md` e `scripts.json`  | O autor "Template", o post e o script de exemplo.          |
+| `favicon.png`, `og-image.png` e `post-placeholder.png` | As imagens.                                                |
+| `privacy-policy.json`                                  | Os dados do controlador, preenchidos pelo CMS.             |
+| `README.md`                                            | Reescreva para o projeto; este texto documenta o template. |
+
+Para conferir, busque no projeto por `seu-dominio`, `Template`, `exemplo` e `ASTRO + CMS`.
 
 ## Recursos
 
@@ -316,6 +362,7 @@ src/
 │   ├── posts/         # Posts em Markdown
 │   ├── authors.json   # Autores
 │   ├── tags.json      # Tags
+│   ├── privacy-policy.json # Dados da política de privacidade
 │   ├── scripts.json   # Scripts de rastreamento
 │   └── whatsapp.json  # Configuração do WhatsApp
 ├── layouts/           # Estrutura compartilhada das páginas
@@ -327,6 +374,7 @@ src/
 public/
 ├── admin/config.yml   # Configuração do CMS
 └── favicon.png
+AGENTS.md              # Instruções para agentes
 ```
 
 ## Deploy
