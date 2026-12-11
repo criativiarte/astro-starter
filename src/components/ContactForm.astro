@@ -92,7 +92,7 @@ const control =
 <style>
   /* Com field-sizing, a mensagem cresce com o texto a partir de --min-rows linhas.
      O calc soma o padding (py-2) e a borda do campo à altura das linhas.
-     Sem suporte, vale a altura de rows e o campo rola. */
+     Sem suporte, vale a altura de rows: o campo rola e pode ser redimensionado na vertical. */
   textarea {
     min-height: calc(var(--min-rows) * 1lh + 1rem + 2px);
   }

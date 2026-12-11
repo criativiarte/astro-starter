@@ -268,13 +268,13 @@ A [home](src/pages/index.astro) exibe o componente [`ContactForm.astro`](src/com
 
 | Arquivo                                                  | Função                                                                 |
 | -------------------------------------------------------- | ---------------------------------------------------------------------- |
-| [`src/utils/contact.ts`](src/utils/contact.ts)           | Campos, limites, obrigatoriedade, máscara do telefone e altura mínima da mensagem, usados pela página, pela rota e pelo e-mail. |
+| [`src/utils/contact.ts`](src/utils/contact.ts)           | Campos, limites, obrigatoriedade, máscara do telefone e altura mínima da mensagem, usados pela página, pela rota e pelo e-mail; também o endereço da página de agradecimento (`contactSuccessPath`) e a chave e a ação do Turnstile. |
 | [`src/utils/contact-email.ts`](src/utils/contact-email.ts) | E-mail em HTML e texto, com as cores do tema e o nome de `SITE_TITLE`. |
 | [`src/cloudflare-env.d.ts`](src/cloudflare-env.d.ts)     | Tipos dos bindings do Worker usados pela rota.                         |
 
 A rota recusa envios de outras origens, corpos acima de 16 KB, campos inválidos e o campo oculto contra robôs. Depois, aplica o limite de 5 envios por minuto por IP, valida o token do Turnstile, incluindo domínio e ação, quando ele está ativo, e envia o e-mail com o endereço do visitante como resposta. Quando o visitante informa um telefone brasileiro, o e-mail inclui um botão para conversar pelo WhatsApp.
 
-No formulário, o telefone recebe a máscara `(11) 91234-5678`, com até 11 dígitos; números colados com `+55` perdem o DDI. A rota confere o mesmo formato. A mensagem começa com 4 linhas (`minRows`) e cresce com o texto, só com CSS (`field-sizing: content`); em navegadores sem suporte, o campo mantém as 4 linhas, rola e pode ser redimensionado na vertical.
+No formulário, o telefone recebe a máscara `(11) 91234-5678`, com até 11 dígitos e DDD de 11 a 99; números colados com `+55` perdem o DDI. A rota confere o mesmo formato. A mensagem começa com 4 linhas (`minRows`) e cresce com o texto, só com CSS (`field-sizing: content`); em navegadores sem suporte, o campo mantém as 4 linhas, rola e pode ser redimensionado na vertical.
 
 Para ativar o formulário:
 
