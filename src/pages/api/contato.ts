@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { env } from "cloudflare:workers";
-import { contactAction, contactFields, type ContactMessage } from "@/utils/contact";
+import { contactAction, contactFields, turnstileSiteKey, type ContactMessage } from "@/utils/contact";
 import { renderContactEmail } from "@/utils/contact-email";
 
 export const prerender = false;
@@ -34,7 +34,9 @@ async function readForm(request: Request) {
 
 /** Valida o token no Turnstile. Lança erro quando o problema é de configuração ou do serviço. */
 async function verifyTurnstile(token: string, remoteip: string | null, hostname: string) {
-  if (!env.TURNSTILE_SECRET_KEY) throw new Error("TURNSTILE_SECRET_KEY não configurada.");
+  if (!env.TURNSTILE_SECRET_KEY) {
+    throw new Error("PUBLIC_TURNSTILE_SITE_KEY definida sem o segredo TURNSTILE_SECRET_KEY: todos os envios vão falhar.");
+  }
   const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -80,7 +82,10 @@ export const POST: APIRoute = async ({ request, url }) => {
   }
 
   const token = form.get("cf-turnstile-response") ?? "";
-  if (!token || token.length > 2048) return respond(422, verificationFailed);
+  if (turnstileSiteKey && (!token || token.length > 2048)) return respond(422, verificationFailed);
+  if (!turnstileSiteKey && env.TURNSTILE_SECRET_KEY) {
+    console.warn("TURNSTILE_SECRET_KEY definida sem PUBLIC_TURNSTILE_SITE_KEY: o formulário está sem verificação.");
+  }
 
   const remoteIp = request.headers.get("CF-Connecting-IP");
   try {
@@ -88,7 +93,9 @@ export const POST: APIRoute = async ({ request, url }) => {
     if (!success) {
       return respond(429, "Muitas tentativas. Aguarde um minuto e tente novamente.", { "Retry-After": "60" });
     }
-    if (!(await verifyTurnstile(token, remoteIp, url.hostname))) return respond(422, verificationFailed);
+    if (turnstileSiteKey && !(await verifyTurnstile(token, remoteIp, url.hostname))) {
+      return respond(422, verificationFailed);
+    }
 
     await env.CONTACT_EMAIL.send(renderContactEmail(env.CONTACT_FROM, env.CONTACT_TO, message));
     return respond(200, "Mensagem enviada. Responderemos em breve.");

@@ -1,8 +1,6 @@
 ---
-import { contactAction, contactFields } from "@/utils/contact";
+import { contactAction, contactFields, turnstileSiteKey as siteKey } from "@/utils/contact";
 
-// Sem a chave do Turnstile, o formulário fica desativado.
-const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim();
 const control =
   "block mt-2 px-3 py-2 w-full bg-surface border border-line hover:border-line-hover rounded-md text-ink focus-visible:outline-offset-0 focus-visible:border-ink";
 ---
@@ -73,9 +71,10 @@ const control =
   const form = document.querySelector<HTMLFormElement>("[data-contact-form]");
   const submit = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
   const status = form?.querySelector<HTMLElement>("[data-contact-status]");
+  const turnstile = form?.querySelector(".cf-turnstile");
 
-  // Só habilita o envio quando o Turnstile está configurado.
-  if (form && submit && status && form.querySelector(".cf-turnstile")) {
+  // O envio depende de JavaScript, porque a rota responde em JSON.
+  if (form && submit && status) {
     submit.disabled = false;
 
     form.addEventListener("submit", async (event) => {
@@ -84,7 +83,7 @@ const control =
       for (const [key, value] of new FormData(form)) {
         if (typeof value === "string") body.append(key, value);
       }
-      if (!body.get("cf-turnstile-response")) {
+      if (turnstile && !body.get("cf-turnstile-response")) {
         status.textContent = "Conclua a verificação de segurança antes de enviar.";
         return;
       }
@@ -103,7 +102,7 @@ const control =
         submit.disabled = false;
         form.removeAttribute("aria-busy");
         // Cada token vale para um único envio.
-        (window as Window & { turnstile?: { reset(): void } }).turnstile?.reset();
+        if (turnstile) (window as Window & { turnstile?: { reset(): void } }).turnstile?.reset();
       }
     });
   }

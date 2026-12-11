@@ -74,7 +74,7 @@ Para conferir, busque no projeto por `seu-dominio`, `astro-cms-template`, `Templ
 - Posts com Content Collections, validação de campos, ordenação por data e páginas por tag.
 - Painel em `/admin/`, com autenticação por token do GitHub e edição de posts.
 - Componentes independentes de WhatsApp, preferências de cookies e controle de carregamento de scripts.
-- Formulário de contato com Turnstile, limite de envios e e-mail pela Cloudflare.
+- Formulário de contato com limite de envios, e-mail pela Cloudflare e Turnstile opcional.
 - Metadados de SEO, Open Graph, cartão do Twitter/X e JSON-LD para artigos.
 - Fontes servidas pelo próprio site, ícones SVG e otimização de imagens de capa.
 - Sitemap, `robots.txt`, `llms.txt` e versões Markdown gerados no build.
@@ -266,11 +266,11 @@ A [home](src/pages/index.astro) exibe o componente [`ContactForm.astro`](src/com
 | [`src/utils/contact-email.ts`](src/utils/contact-email.ts) | E-mail em HTML e texto, com as cores do tema e o nome de `SITE_TITLE`. |
 | [`src/cloudflare-env.d.ts`](src/cloudflare-env.d.ts)     | Tipos dos bindings do Worker usados pela rota.                         |
 
-A rota recusa envios de outras origens, corpos acima de 16 KB, campos inválidos e o campo oculto contra robôs. Depois, aplica o limite de 5 envios por minuto por IP, valida o token do Turnstile, incluindo domínio e ação, e envia o e-mail com o endereço do visitante como resposta. Telefones brasileiros incluem um botão para o WhatsApp.
+A rota recusa envios de outras origens, corpos acima de 16 KB, campos inválidos e o campo oculto contra robôs. Depois, aplica o limite de 5 envios por minuto por IP, valida o token do Turnstile, incluindo domínio e ação, quando ele está ativo, e envia o e-mail com o endereço do visitante como resposta. Telefones brasileiros incluem um botão para o WhatsApp.
 
 Para ativar o formulário:
 
-1. **Turnstile:** no painel da Cloudflare, crie um widget gerenciado e autorize os domínios do site. Defina a chave pública como `PUBLIC_TURNSTILE_SITE_KEY` nas variáveis de build e a chave secreta como o segredo `TURNSTILE_SECRET_KEY` do Worker, pelo painel ou com `npx wrangler secret put TURNSTILE_SECRET_KEY`. Sem as chaves, o formulário aparece desativado.
+1. **Turnstile (opcional, recomendado):** no painel da Cloudflare, crie um widget gerenciado e autorize os domínios do site. Defina a chave pública como `PUBLIC_TURNSTILE_SITE_KEY` nas variáveis de build e a chave secreta como o segredo `TURNSTILE_SECRET_KEY` do Worker, pelo painel ou com `npx wrangler secret put TURNSTILE_SECRET_KEY`. A chave pública ativa o Turnstile na página e na rota. Sem ela, o formulário funciona só com o campo oculto contra robôs e o limite de envios, o que barra robôs simples, mas não spam insistente.
 2. **E-mail:** configure o domínio remetente no serviço de e-mail da Cloudflare e, se a conta exigir, verifique o destinatário. Defina os endereços em `CONTACT_FROM` e `CONTACT_TO`, no [`wrangler.jsonc`](wrangler.jsonc).
 3. **Limite de envios:** troque o `namespace_id` do `wrangler.jsonc` por um número que nenhum outro Worker da conta use.
 4. **Privacidade:** cadastre o formulário em **Formulários**, no singleton **Política de Privacidade**.
@@ -428,7 +428,7 @@ Conecte o repositório ao Worker pelo [Workers Builds](https://developers.cloudf
 
 1. No painel da Cloudflare, importe o repositório do GitHub como um Worker, ou conecte-o nas configurações de build de um Worker existente.
 2. Use `npm run build` como comando de build e `npx wrangler deploy` como comando de deploy.
-3. Em **Build variables and secrets**, defina `SITE_URL` com a URL pública do site e `PUBLIC_TURNSTILE_SITE_KEY` com a chave pública do Turnstile.
+3. Em **Build variables and secrets**, defina `SITE_URL` com a URL pública do site e `PUBLIC_TURNSTILE_SITE_KEY` com a chave pública do Turnstile, se usar.
 4. Adicione o domínio do site nas configurações de domínios e rotas do Worker.
 
 ### Publicação manual
@@ -445,4 +445,4 @@ npm run build
 npm run preview
 ```
 
-Confirme o domínio, o repositório e a branch do CMS, as imagens padrão e o conteúdo da política de privacidade. Se o site usar o formulário de contato, confirme também as chaves do Turnstile, os endereços de e-mail e o `namespace_id`.
+Confirme o domínio, o repositório e a branch do CMS, as imagens padrão e o conteúdo da política de privacidade. Se o site usar o formulário de contato, confirme também as duas chaves do Turnstile, se usadas (`PUBLIC_TURNSTILE_SITE_KEY` nas variáveis de build e o segredo `TURNSTILE_SECRET_KEY` no Worker), os endereços de e-mail e o `namespace_id`.
