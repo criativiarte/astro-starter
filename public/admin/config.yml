@@ -18,8 +18,9 @@ app_title: "Painel | Título do Site"
 logo:
   src: /favicon.png
 
-media_folder: /src/assets/images/posts
-public_folder: /src/assets/images/posts
+# Biblioteca geral de mídia. Coleções com mídia própria definem sua pasta abaixo.
+media_folder: /src/assets/images
+public_folder: /src/assets/images
 
 slug:
   encoding: ascii
@@ -152,6 +153,8 @@ collections:
     label_singular: Post
     icon: article
     folder: src/content/posts
+    # Capas e imagens do corpo dos posts. O public_folder assume o mesmo caminho.
+    media_folder: /src/assets/images/posts
     slug:
       template: "{{slug}}"
       editable: [create]

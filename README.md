@@ -156,7 +156,7 @@ Os limites editoriais de título (100 caracteres) e descrição (160) habilitam 
 
 O CMS gera o nome do arquivo a partir do título na criação e permite ajustar o slug antes do primeiro salvamento. O Astro usa `post.id` na URL `/posts/<slug>/`: alterar o título preserva o endereço; renomear o arquivo altera a URL. As tags usam slugs gerados por `slugify` e têm arquivos em `/posts/tags/<tag>/`.
 
-As capas enviadas pelo CMS são salvas em `src/assets/images/posts/`. O schema converte o caminho gravado no frontmatter para um asset local, permitindo o processamento das imagens pelo Astro.
+As imagens enviadas nos posts, de capa ou do corpo, são salvas em `src/assets/images/posts/`. A biblioteca geral de mídia do CMS aponta para `src/assets/images/`. O schema converte o caminho gravado no frontmatter para um asset local, permitindo o processamento das imagens pelo Astro.
 
 O campo de capa usa [`choose_url: false`](https://sveltiacms.app/en/docs/fields/file), removendo a opção de escolher uma imagem por URL. Essa opção se aplica ao campo de imagem; o editor Markdown continua permitindo escrever URLs diretamente no conteúdo e não possui uma opção documentada equivalente para impedir isso.
 
@@ -307,7 +307,7 @@ Sitemap e arquivos para agentes são gerados no build; confira-os com `npm run b
 src/
 ├── assets/
 │   ├── images/
-│   │   ├── posts/      # Capas enviadas pelo CMS
+│   │   ├── posts/      # Imagens dos posts enviadas pelo CMS
 │   │   ├── og-image.png
 │   │   └── post-placeholder.png
 │   └── icons/         # SVGs próprios para astro-icon
