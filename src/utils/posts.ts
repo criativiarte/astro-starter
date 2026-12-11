@@ -1,4 +1,4 @@
-import { getCollection } from "astro:content";
+import { getCollection, getEntry } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 import slugify from "slugify";
 
@@ -7,13 +7,13 @@ export type Post = CollectionEntry<"posts">;
 export interface PostData {
   title: string;
   slug: string;
-  status: string;
+  status: Post["data"]["status"];
   description: string;
   author?: string;
   tags: string[];
   pubDate: Date;
   updatedDate?: Date;
-  coverImage?: Post["data"]["coverImage"] | null;
+  coverImage?: Post["data"]["coverImage"];
 }
 
 export interface TagArchive {
@@ -23,7 +23,7 @@ export interface TagArchive {
 }
 
 export function isPublishedPost(post: Post) {
-  return post.data.status.trim().toLowerCase() === "publicado";
+  return post.data.status === "Publicado";
 }
 
 function slugifyValue(value: string) {
@@ -45,8 +45,8 @@ export function getPostData(post: Post): PostData {
     slug: getPostSlug(post),
     status: post.data.status,
     description: post.data.description,
-    author: post.data.author,
-    tags: post.data.tags,
+    author: post.data.author?.id,
+    tags: post.data.tags.map((tag) => tag.id),
     pubDate: post.data.pubDate,
     updatedDate: post.data.updatedDate,
     coverImage: post.data.coverImage,
@@ -54,18 +54,40 @@ export function getPostData(post: Post): PostData {
 }
 
 export function sortPostsByDate(posts: Post[]) {
-  return [...posts].sort((a, b) => {
-    const aTime = getPostData(a).pubDate.getTime();
-    const bTime = getPostData(b).pubDate.getTime();
-
-    return bTime - aTime;
-  });
+  return [...posts].sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 }
 
-export async function getPublishedPosts() {
+// O Astro só registra referências inválidas no log; aqui elas interrompem o build.
+// Os rascunhos também são conferidos, porque o CMS só oferece nomes cadastrados.
+async function assertReferences(posts: Post[]) {
+  for (const post of posts) {
+    for (const reference of [post.data.author, ...post.data.tags]) {
+      if (reference && !(await getEntry(reference))) {
+        const file = reference.collection === "tags" ? "tags.json" : "authors.json";
+        throw new Error(
+          `O post "${post.id}" usa "${reference.id}", que não está cadastrado em src/content/${file}.`,
+        );
+      }
+    }
+  }
+}
+
+async function loadPublishedPosts() {
   const posts = await getCollection("posts");
+  await assertReferences(posts);
 
   return sortPostsByDate(posts.filter(isPublishedPost));
+}
+
+// Várias rotas pedem os posts; no build, a leitura e a conferência rodam uma vez.
+// No dev, cada pedido relê o conteúdo para refletir as edições.
+let publishedPosts: Promise<Post[]> | undefined;
+
+export function getPublishedPosts() {
+  if (import.meta.env.DEV) return loadPublishedPosts();
+
+  publishedPosts ??= loadPublishedPosts();
+  return publishedPosts;
 }
 
 export function getTagSlug(tag: string) {

@@ -189,8 +189,9 @@ tags:
 | `pubDate`               | Data obrigatória, preenchida pelo CMS na criação.                        |
 | `status`                | `Publicado` ou `Rascunho`; assume `Publicado` se ausente, vazio ou nulo. |
 | `updatedDate`           | Opcional e manual; não recebe atualização automática.                    |
-| `coverImage` e `author` | Opcionais.                                                               |
-| `tags`                  | Lista opcional; assume uma lista vazia quando não informada.             |
+| `coverImage`            | Opcional.                                                                |
+| `author`                | Opcional; precisa estar cadastrado em `authors.json`.                    |
+| `tags`                  | Lista opcional, vazia quando não informada; cada tag precisa estar cadastrada em `tags.json`. |
 
 O schema em [`src/content.config.ts`](src/content.config.ts) valida os dados. Rascunhos ficam fora das páginas públicas e das listagens.
 
@@ -202,7 +203,7 @@ As colunas de publicação e atualização usam a [transformação nativa de dat
 
 A [edição em lote](https://sveltiacms.app/en/docs/collections/entries/operations#bulk-editing-entries) está habilitada nas três coleções. Em Posts, permite alterar apenas título, status e autor; tags ficam no editor individual porque o Sveltia não permite editar campos com `multiple: true` em lote. Em Tags e Autores, permite editar os nomes. O botão de edição em lote aparece em telas grandes.
 
-Tags e Autores são [single-file collections](https://sveltiacms.app/en/docs/collections/entries/single-file), salvas em [`src/content/tags.json`](src/content/tags.json) e [`src/content/authors.json`](src/content/authors.json). Cada arquivo contém um array de objetos com o campo `name`; cada tag ou autor aparece como uma entrada individual no painel, com criação, edição e exclusão próprias. Cadastre os nomes nessas coleções para selecioná-los nos [campos de relação](https://sveltiacms.app/en/docs/fields/relation) do Post: um autor opcional e múltiplas tags opcionais. Os valores continuam sendo nomes no frontmatter. Ao renomear ou remover um nome cadastrado, revise os posts que o utilizam.
+Tags e Autores são [single-file collections](https://sveltiacms.app/en/docs/collections/entries/single-file), salvas em [`src/content/tags.json`](src/content/tags.json) e [`src/content/authors.json`](src/content/authors.json). Cada arquivo contém um array de objetos com o campo `name`; cada tag ou autor aparece como uma entrada individual no painel, com criação, edição e exclusão próprias. Cadastre os nomes nessas coleções para selecioná-los nos [campos de relação](https://sveltiacms.app/en/docs/fields/relation) do Post: um autor opcional e múltiplas tags opcionais. Os valores continuam sendo nomes no frontmatter. No Astro, as duas também são coleções, e os campos do post usam `reference()`: se um post citar um autor ou uma tag fora do cadastro, o build falha indicando o post e o valor. Ao renomear ou remover um nome cadastrado, revise os posts que o utilizam.
 
 Os limites editoriais de título (100 caracteres) e descrição (160) habilitam os contadores nativos e também são validados pelo Astro. Os demais campos não têm limites de caracteres artificiais.
 

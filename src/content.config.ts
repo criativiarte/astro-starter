@@ -1,4 +1,4 @@
-import { defineCollection } from "astro:content";
+import { defineCollection, reference } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { normalizeScriptSnippet } from "./utils/scripts";
@@ -32,12 +32,29 @@ const posts = defineCollection({
       pubDate: z.coerce.date(),
       updatedDate: z.preprocess(emptyToUndefined, z.coerce.date().optional()),
       coverImage: z.preprocess(repoAssetPathToRelative, image().optional()),
-      author: z.preprocess(emptyToUndefined, z.string().optional()),
+      author: z.preprocess(emptyToUndefined, reference("authors").optional()),
       tags: z.preprocess(
         (value) => (Array.isArray(value) ? value : []),
-        z.array(z.string()).default([]),
+        z.array(reference("tags")).default([]),
       ),
     }),
+});
+
+// Cadastros editados pelo CMS. O nome é o identificador usado nos posts.
+const namedList = (path: string) =>
+  file(path, {
+    parser: (text) =>
+      (JSON.parse(text) as { name: string }[]).map((item) => ({ ...item, id: item.name.trim() })),
+  });
+
+const tags = defineCollection({
+  loader: namedList("./src/content/tags.json"),
+  schema: z.object({ name: z.string().trim().min(1) }),
+});
+
+const authors = defineCollection({
+  loader: namedList("./src/content/authors.json"),
+  schema: z.object({ name: z.string().trim().min(1) }),
 });
 
 const optionalText = z.string().nullish().transform((value) => value ?? "");
@@ -113,6 +130,8 @@ const privacyPolicy = defineCollection({
 
 export const collections = {
   posts,
+  tags,
+  authors,
   whatsapp,
   scripts,
   privacyPolicy,
