@@ -226,7 +226,7 @@ As bibliotecas e integrações de build são configuradas em [`astro.config.mjs`
 
 ### Preferências de cookies
 
-[`CookieBanner.astro`](src/components/CookieBanner.astro) exibe um painel flutuante com ações de aceitar e recusar. Após a escolha, um botão permite reabrir as preferências. O layout só inclui o banner quando a página da política de privacidade é gerada e há scripts ativos, e passa o endereço da política pela prop `policyUrl`.
+[`CookieBanner.astro`](src/components/CookieBanner.astro) exibe um painel flutuante com ações de aceitar e recusar. Após a escolha, um botão permite reabrir as preferências. O layout inclui o banner sempre que a página da política de privacidade é gerada, mesmo sem scripts ativos, e passa o endereço dela pela prop `policyUrl`.
 
 O componente salva `accepted` ou `rejected` em `localStorage.cookieConsent` e emite `cookie-consent-change`, com o valor em `detail.consent`. O bloqueio dos rastreadores é feito por `ConsentScripts.astro`. O banner usa CSS próprio e SVG inline, sem depender de Tailwind ou astro-icon.
 

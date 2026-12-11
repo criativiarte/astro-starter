@@ -66,7 +66,8 @@ const requireConsent = policyUrl !== null;
       <slot />
     </main>
     <Footer {policyUrl} />
-    {requireConsent && scripts.length > 0 && <CookieBanner {policyUrl} />}
+    {/* Com a política publicada, o banner aparece mesmo sem scripts ativos. */}
+    {requireConsent && <CookieBanner {policyUrl} />}
     {enabled && <WhatsAppButton {...whatsapp} />}
     <ConsentScripts {requireConsent}>
       {scriptsAt("bodyEnd").map((code) => <Fragment set:html={code} />)}
