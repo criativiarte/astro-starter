@@ -52,7 +52,6 @@ Depois de adaptar, rode `npm run check` e `npm run build`.
 | Arquivo                                                | O que trocar                                               |
 | ------------------------------------------------------ | ---------------------------------------------------------- |
 | `package.json`                                         | `name`.                                                    |
-| `astro.config.mjs`                                     | `site`.                                                    |
 | `wrangler.jsonc`                                       | `name`, o nome do Worker na Cloudflare.                    |
 | `src/consts.ts`                                        | `SITE_TITLE`, `SITE_DESCRIPTION` e `SITE_IMAGE`.           |
 | `src/pages/posts/index.astro`                          | A descrição da listagem, se a coleção Posts for mantida.   |
@@ -63,7 +62,9 @@ Depois de adaptar, rode `npm run check` e `npm run build`.
 | `privacy-policy.json`                                  | Os dados do controlador, preenchidos pelo CMS.             |
 | `README.md`                                            | Reescreva para o projeto; este texto documenta o template. |
 
-Para conferir, busque no projeto por `seu-dominio`, `astro-cms-template`, `Template`, `exemplo` e `ASTRO + CMS`.
+O domínio não é um placeholder: defina-o na variável `SITE_URL`, como descrito em [Identidade e domínio](#identidade-e-domínio).
+
+Para conferir, busque no projeto por `astro-cms-template`, `Template`, `exemplo` e `ASTRO + CMS`.
 
 ## Recursos
 
@@ -80,7 +81,13 @@ Para conferir, busque no projeto por `seu-dominio`, `astro-cms-template`, `Templ
 
 **Requisito:** Node.js 22.23.4 ou superior.
 
-Após criar seu repositório a partir deste template e cloná-lo:
+Após criar seu repositório a partir deste template e cloná-lo, crie um arquivo `.env` na raiz com a URL pública do site:
+
+```bash
+SITE_URL=https://seu-dominio.com.br
+```
+
+Depois, instale as dependências e inicie o servidor:
 
 ```bash
 npm install
@@ -106,15 +113,11 @@ O TypeScript está mantido na série 6 para compatibilidade com a versão de `@a
 | Arquivo                                                            | O que configurar                                                                       |
 | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
 | [`src/consts.ts`](src/consts.ts)                                   | `SITE_TITLE`, `SITE_DESCRIPTION` e `SITE_IMAGE`.                                       |
-| [`astro.config.mjs`](astro.config.mjs)                             | `site`, com a URL pública usada em canonical, `robots.txt`, sitemap e `llms.txt`. |
+| Variável `SITE_URL`                                                | URL pública usada em canonical, `robots.txt`, sitemap e `llms.txt`.                    |
 | [`public/favicon.png`](public/favicon.png)                         | Ícone do site e logo usada pelo CMS.                                                   |
 | [`src/assets/images/og-image.png`](src/assets/images/og-image.png) | Imagem padrão de compartilhamento.                                                     |
 
-Em `astro.config.mjs`, substitua o domínio de exemplo:
-
-```js
-site: "https://seu-dominio.com",
-```
+O [`astro.config.mjs`](astro.config.mjs) lê `SITE_URL` do `.env` local ou das variáveis do ambiente de build, como as do Workers Builds. Não há valor padrão: sem a variável, `dev`, `check` e `build` falham com uma mensagem indicando onde defini-la.
 
 ### Repositório do CMS
 
@@ -390,11 +393,12 @@ Conecte o repositório ao Worker pelo [Workers Builds](https://developers.cloudf
 
 1. No painel da Cloudflare, importe o repositório do GitHub como um Worker, ou conecte-o nas configurações de build de um Worker existente.
 2. Use `npm run build` como comando de build e `npx wrangler deploy` como comando de deploy.
-3. Adicione o domínio do site nas configurações de domínios e rotas do Worker.
+3. Em **Build variables and secrets**, defina `SITE_URL` com a URL pública do site.
+4. Adicione o domínio do site nas configurações de domínios e rotas do Worker.
 
 ### Publicação manual
 
-Autentique o Wrangler com `npx wrangler login` e rode `npm run deploy`.
+Autentique o Wrangler com `npx wrangler login` e rode `npm run deploy`. O build usa o `SITE_URL` do `.env` local.
 
 ### Antes de publicar
 

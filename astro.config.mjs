@@ -4,12 +4,18 @@ import { defineConfig, fontProviders } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import llms from 'astro-llms-md';
 import icon from 'astro-icon';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { SITE_DESCRIPTION, SITE_TITLE } from './src/consts';
 
+// Lê o .env local, se existir. Variáveis do ambiente de build, como as da Cloudflare, têm prioridade.
+if (existsSync('.env')) process.loadEnvFile();
+const { SITE_URL } = process.env;
+if (!SITE_URL) {
+  throw new Error('Defina SITE_URL com a URL pública do site, no .env ou no ambiente de build.');
+}
+
 export default defineConfig({
-  // Troque pela URL pública do site antes do deploy.
-  site: "https://seu-dominio.com",
+  site: SITE_URL,
   adapter: cloudflare({ imageService: 'compile', prerenderEnvironment: 'node' }),
   fonts: [
     {
