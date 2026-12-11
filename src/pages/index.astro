@@ -1,6 +1,7 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import Container from "@/components/layout/Container.astro";
+import ContactForm from "@/components/ContactForm.astro";
 import { Icon } from "astro-icon/components";
 ---
 
@@ -56,6 +57,14 @@ import { Icon } from "astro-icon/components";
           As alterações ficam no GitHub e entram no site após o build e deploy.
         </p>
       </article>
+    </section>
+
+    <section id="contato" class="space-y-6 mt-16 max-w-reading">
+      <h2 class="heading-2">Contato</h2>
+      <p class="text-body text-lg">
+        Envie uma mensagem pelo formulário e responderemos pelo e-mail informado.
+      </p>
+      <ContactForm />
     </section>
   </Container>
 </Layout>

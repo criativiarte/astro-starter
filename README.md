@@ -45,6 +45,8 @@ Cada coleção tem partes em vários arquivos. Ao criar, alterar ou remover uma 
 
 Os singletons **WhatsApp** e **Política de Privacidade** e a coleção **Scripts** fazem parte da base do template e permanecem no projeto. Configure-os pelo CMS.
 
+O [formulário de contato](#formulário-de-contato) é opcional: se o projeto não usar, remova-o por completo.
+
 Depois de adaptar, rode `npm run check` e `npm run build`.
 
 ### Substitua os placeholders
@@ -52,7 +54,7 @@ Depois de adaptar, rode `npm run check` e `npm run build`.
 | Arquivo                                                | O que trocar                                               |
 | ------------------------------------------------------ | ---------------------------------------------------------- |
 | `package.json`                                         | `name`.                                                    |
-| `wrangler.jsonc`                                       | `name`, o nome do Worker na Cloudflare.                    |
+| `wrangler.jsonc`                                       | `name`, `CONTACT_FROM`, `CONTACT_TO` e `namespace_id`.     |
 | `src/consts.ts`                                        | `SITE_TITLE`, `SITE_DESCRIPTION` e `SITE_IMAGE`.           |
 | `src/pages/posts/index.astro`                          | A descrição da listagem, se a coleção Posts for mantida.   |
 | `public/admin/config.yml`                              | `repo`, `branch` e `app_title`.                            |
@@ -64,7 +66,7 @@ Depois de adaptar, rode `npm run check` e `npm run build`.
 
 O domínio não é um placeholder: defina-o na variável `SITE_URL`, como descrito em [Identidade e domínio](#identidade-e-domínio).
 
-Para conferir, busque no projeto por `astro-cms-template`, `Template`, `exemplo` e `ASTRO + CMS`.
+Para conferir, busque no projeto por `seu-dominio`, `astro-cms-template`, `Template`, `exemplo` e `ASTRO + CMS`.
 
 ## Recursos
 
@@ -72,6 +74,7 @@ Para conferir, busque no projeto por `astro-cms-template`, `Template`, `exemplo`
 - Posts com Content Collections, validação de campos, ordenação por data e páginas por tag.
 - Painel em `/admin/`, com autenticação por token do GitHub e edição de posts.
 - Componentes independentes de WhatsApp, preferências de cookies e controle de carregamento de scripts.
+- Formulário de contato com Turnstile, limite de envios e e-mail pela Cloudflare.
 - Metadados de SEO, Open Graph, cartão do Twitter/X e JSON-LD para artigos.
 - Fontes servidas pelo próprio site, ícones SVG e otimização de imagens de capa.
 - Sitemap, `robots.txt`, `llms.txt` e versões Markdown gerados no build.
@@ -253,6 +256,36 @@ Somente `phone` é obrigatório, com DDI e DDD. `message` preenche a mensagem in
 
 No layout compartilhado, configure o botão pelo singleton **WhatsApp** no CMS, salvo em [`src/content/whatsapp.json`](src/content/whatsapp.json). O Astro valida o arquivo no build. Substitua o telefone de exemplo pelo número real de atendimento.
 
+### Formulário de contato
+
+A [home](src/pages/index.astro) exibe o componente [`ContactForm.astro`](src/components/ContactForm.astro) na seção `#contato`. Ele envia para a rota [`/api/contato`](src/pages/api/contato.ts), a única executada no Worker; o restante do site continua estático. O componente pode ser usado em qualquer página.
+
+| Arquivo                                                  | Função                                                                 |
+| -------------------------------------------------------- | ---------------------------------------------------------------------- |
+| [`src/utils/contact.ts`](src/utils/contact.ts)           | Campos, limites e obrigatoriedade, usados pela página, pela rota e pelo e-mail. |
+| [`src/utils/contact-email.ts`](src/utils/contact-email.ts) | E-mail em HTML e texto, com as cores do tema e o nome de `SITE_TITLE`. |
+| [`src/cloudflare-env.d.ts`](src/cloudflare-env.d.ts)     | Tipos dos bindings do Worker usados pela rota.                         |
+
+A rota recusa envios de outras origens, corpos acima de 16 KB, campos inválidos e o campo oculto contra robôs. Depois, aplica o limite de 5 envios por minuto por IP, valida o token do Turnstile, incluindo domínio e ação, e envia o e-mail com o endereço do visitante como resposta. Telefones brasileiros incluem um botão para o WhatsApp.
+
+Para ativar o formulário:
+
+1. **Turnstile:** no painel da Cloudflare, crie um widget gerenciado e autorize os domínios do site. Defina a chave pública como `PUBLIC_TURNSTILE_SITE_KEY` nas variáveis de build e a chave secreta como o segredo `TURNSTILE_SECRET_KEY` do Worker, pelo painel ou com `npx wrangler secret put TURNSTILE_SECRET_KEY`. Sem as chaves, o formulário aparece desativado.
+2. **E-mail:** configure o domínio remetente no serviço de e-mail da Cloudflare e, se a conta exigir, verifique o destinatário. Defina os endereços em `CONTACT_FROM` e `CONTACT_TO`, no [`wrangler.jsonc`](wrangler.jsonc).
+3. **Limite de envios:** troque o `namespace_id` do `wrangler.jsonc` por um número que nenhum outro Worker da conta use.
+4. **Privacidade:** cadastre o formulário em **Formulários**, no singleton **Política de Privacidade**.
+
+Para testar localmente, rode `npm run build` e `npx wrangler dev`, com as [chaves de teste do Turnstile](https://developers.cloudflare.com/turnstile/troubleshooting/testing/): a pública no `.env` e a secreta em um arquivo `.dev.vars`, ignorado pelo Git. Com chaves de teste, a rota dispensa a conferência de domínio e ação. O Wrangler não envia o e-mail: ele grava o conteúdo em `.wrangler/tmp/` e mostra o caminho no terminal.
+
+Se o projeto não usar o formulário, remova:
+
+- `ContactForm.astro`, `src/pages/api/`, `src/utils/contact.ts`, `src/utils/contact-email.ts` e `src/cloudflare-env.d.ts`;
+- a seção `#contato` da home;
+- `vars`, `send_email` e `ratelimits` do `wrangler.jsonc`;
+- esta seção e as menções ao formulário neste README.
+
+Sem a rota, o Wrangler publica só os arquivos estáticos.
+
 ### Estilos e fontes
 
 O Tailwind CSS v4 usa `@tailwindcss/vite`. Os tokens ficam no `@theme` de [`src/styles/global.css`](src/styles/global.css), junto dos estilos globais e classes compartilhadas, como `button` e `heading-1`. A formatação dos posts fica em [`src/styles/post.css`](src/styles/post.css).
@@ -362,7 +395,7 @@ src/
 │   │   ├── og-image.png
 │   │   └── post-placeholder.png
 │   └── icons/         # SVGs próprios para astro-icon
-├── components/        # Layout, posts, SEO, WhatsApp e consentimento
+├── components/        # Layout, posts, SEO, WhatsApp, consentimento e contato
 ├── content/
 │   ├── posts/         # Posts em Markdown
 │   ├── authors.json   # Autores
@@ -372,8 +405,10 @@ src/
 │   └── whatsapp.json  # Configuração do WhatsApp
 ├── layouts/           # Estrutura compartilhada das páginas
 ├── pages/             # Home, admin, posts, privacidade e robots.txt
+│   └── api/contato.ts # Rota do formulário, executada no Worker
 ├── styles/            # Tailwind e estilos dos posts
-├── utils/             # Consulta, organização e validação do conteúdo
+├── utils/             # Conteúdo, formulário de contato e e-mail
+├── cloudflare-env.d.ts # Tipos dos bindings do Worker
 ├── consts.ts          # Identidade e metadados padrão
 └── content.config.ts  # Schema das coleções
 public/
@@ -385,7 +420,7 @@ wrangler.jsonc         # Configuração do Worker na Cloudflare
 
 ## Deploy
 
-O site é publicado no Cloudflare Workers pelo adapter `@astrojs/cloudflare`. As páginas são pré-renderizadas em `dist/client/` e servidas como arquivos estáticos, sem executar código no servidor. A configuração do Worker fica em [`wrangler.jsonc`](wrangler.jsonc); o `name` define o nome do Worker na conta.
+O site é publicado no Cloudflare Workers pelo adapter `@astrojs/cloudflare`. As páginas são pré-renderizadas em `dist/client/` e servidas como arquivos estáticos; só a rota do [formulário de contato](#formulário-de-contato) executa no Worker. A configuração do Worker fica em [`wrangler.jsonc`](wrangler.jsonc); o `name` define o nome do Worker na conta.
 
 ### Publicação automática
 
@@ -393,7 +428,7 @@ Conecte o repositório ao Worker pelo [Workers Builds](https://developers.cloudf
 
 1. No painel da Cloudflare, importe o repositório do GitHub como um Worker, ou conecte-o nas configurações de build de um Worker existente.
 2. Use `npm run build` como comando de build e `npx wrangler deploy` como comando de deploy.
-3. Em **Build variables and secrets**, defina `SITE_URL` com a URL pública do site.
+3. Em **Build variables and secrets**, defina `SITE_URL` com a URL pública do site e `PUBLIC_TURNSTILE_SITE_KEY` com a chave pública do Turnstile.
 4. Adicione o domínio do site nas configurações de domínios e rotas do Worker.
 
 ### Publicação manual
@@ -410,4 +445,4 @@ npm run build
 npm run preview
 ```
 
-Confirme o domínio, o repositório e a branch do CMS, as imagens padrão e o conteúdo da política de privacidade.
+Confirme o domínio, o repositório e a branch do CMS, as imagens padrão e o conteúdo da política de privacidade. Se o site usar o formulário de contato, confirme também as chaves do Turnstile, os endereços de e-mail e o `namespace_id`.

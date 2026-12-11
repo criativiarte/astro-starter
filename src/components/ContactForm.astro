@@ -1,0 +1,110 @@
+---
+import { contactAction, contactFields } from "@/utils/contact";
+
+// Sem a chave do Turnstile, o formulário fica desativado.
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim();
+const control =
+  "block mt-2 px-3 py-2 w-full bg-surface border border-line hover:border-line-hover rounded-md text-ink focus-visible:outline-offset-0 focus-visible:border-ink";
+---
+
+<form
+  data-contact-form
+  method="post"
+  action="/api/contato"
+  class="space-y-5 bg-surface p-6 border border-line rounded-lg"
+>
+  {contactFields.map((field) => (
+    <label class="block font-medium text-ink">
+      {field.label}
+      {field.required ? <span class="text-muted" aria-hidden="true"> *</span> : <span class="font-normal text-muted text-sm"> (opcional)</span>}
+      {"multiline" in field ? (
+        <textarea
+          name={field.name}
+          required={field.required}
+          maxlength={field.maxLength}
+          rows="6"
+          class={control}
+        />
+      ) : (
+        <input
+          name={field.name}
+          type={"type" in field ? field.type : "text"}
+          autocomplete={field.autocomplete}
+          required={field.required}
+          maxlength={field.maxLength}
+          class={control}
+        />
+      )}
+    </label>
+  ))}
+
+  <!-- Campo oculto para robôs; a rota recusa o envio quando ele é preenchido. -->
+  <div hidden aria-hidden="true">
+    <label>Deixe em branco <input name="website" tabindex="-1" autocomplete="off" /></label>
+  </div>
+
+  {siteKey && (
+    <div
+      class="cf-turnstile"
+      data-sitekey={siteKey}
+      data-action={contactAction}
+      data-theme="light"
+      data-language="pt-br"
+      data-appearance="interaction-only"
+    />
+  )}
+
+  <button class="button button-primary" type="submit" disabled>
+    Enviar mensagem
+  </button>
+  <p data-contact-status role="status" aria-live="polite" class="text-body">
+    {!siteKey && "O formulário está indisponível no momento."}
+  </p>
+  <noscript>
+    <p class="text-body">Ative o JavaScript para enviar o formulário.</p>
+  </noscript>
+</form>
+
+{siteKey && (
+  <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer></script>
+)}
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-contact-form]");
+  const submit = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const status = form?.querySelector<HTMLElement>("[data-contact-status]");
+
+  // Só habilita o envio quando o Turnstile está configurado.
+  if (form && submit && status && form.querySelector(".cf-turnstile")) {
+    submit.disabled = false;
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const body = new URLSearchParams();
+      for (const [key, value] of new FormData(form)) {
+        if (typeof value === "string") body.append(key, value);
+      }
+      if (!body.get("cf-turnstile-response")) {
+        status.textContent = "Conclua a verificação de segurança antes de enviar.";
+        return;
+      }
+
+      submit.disabled = true;
+      form.setAttribute("aria-busy", "true");
+      status.textContent = "Enviando mensagem…";
+      try {
+        const response = await fetch(form.action, { method: "POST", body });
+        const result = (await response.json()) as { message: string };
+        status.textContent = result.message;
+        if (response.ok) form.reset();
+      } catch {
+        status.textContent = "Não foi possível enviar agora. Tente novamente mais tarde.";
+      } finally {
+        submit.disabled = false;
+        form.removeAttribute("aria-busy");
+        // Cada token vale para um único envio.
+        (window as Window & { turnstile?: { reset(): void } }).turnstile?.reset();
+      }
+    });
+  }
+</script>
