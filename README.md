@@ -51,6 +51,16 @@ O [formulário de contato](#formulário-de-contato) é opcional: se o projeto n�
 
 Depois de adaptar, rode `npm run check` e `npm run build`.
 
+### Adapte as páginas e o visual
+
+A home, o visual e as páginas do starter são exemplos. Refaça-os conforme a identidade e o conteúdo do projeto:
+
+- **Home:** refaça [`index.astro`](src/pages/index.astro); a estrutura atual só apresenta o starter.
+- **Visual:** troque cores e fontes no `@theme` de [`global.css`](src/styles/global.css) e adapte header, footer, botões e cards.
+- **Posts:** adapte a listagem, as tags e a página do post ao novo visual, ou remova-as junto com a coleção.
+- **404 e obrigado:** mantenha as páginas e ajuste textos e visual. A de obrigado sai junto com o formulário.
+- **Novas páginas:** crie as que o projeto precisar, com `Layout` e `Container`.
+
 ### Substitua os placeholders
 
 | Arquivo                                                | O que trocar                                               |
