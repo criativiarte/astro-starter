@@ -377,7 +377,7 @@ O adapter gera descrição, canonical, Open Graph e cartão do Twitter/X. A pág
 | Recurso             | Implementação                                           | Saída                                                      |
 | ------------------- | ------------------------------------------------------- | ---------------------------------------------------------- |
 | Sitemap             | `@astrojs/sitemap`                                      | `/sitemap-index.xml` e mapas referenciados.                |
-| Robots              | Endpoint em [`robots.txt.ts`](src/pages/robots.txt.ts)  | `/robots.txt`, com referência automática ao sitemap.       |
+| Robots              | Endpoint em [`robots.txt.ts`](src/pages/robots.txt.ts)  | `/robots.txt`, com referência ao sitemap e sem `/api/`.     |
 | Índice para agentes | `astro-llms-md`                                         | `/llms.txt`, `/llms-full.txt` e versões `.md` das páginas. |
 
 O `llms.txt` agrupa os links pelo primeiro segmento da URL e aponta para os arquivos Markdown. Os títulos vêm dos headings, com fallback para `<title>`; as descrições vêm de `meta[name="description"]`. O conteúdo de `<main>` é convertido com a limpeza padrão da biblioteca. Use `data-llms-ignore` para omitir trechos específicos.
