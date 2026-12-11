@@ -69,7 +69,7 @@ singletons:
       - name: showOnLoad
         label: Exibir tooltip ao carregar
         widget: boolean
-        default: true
+        default: false
         hint: "Desative para mostrar o tooltip apenas no hover ou foco."
 
 collections:
