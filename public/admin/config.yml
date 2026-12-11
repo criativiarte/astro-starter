@@ -85,7 +85,14 @@ singletons:
         widget: string
         required: false
         hint: "Deixe vazio para ocultar."
-      - { name: contactEmail, label: E-mail de privacidade, widget: string }
+      - name: contactEmail
+        label: E-mail de privacidade
+        widget: string
+        pattern:
+          [
+            '^[^\s@]+@[^\s@]+\.[^\s@]+$',
+            "Informe um e-mail válido, como contato@empresa.com.br.",
+          ]
       - name: hostingProvider
         label: Provedor de hospedagem
         widget: string

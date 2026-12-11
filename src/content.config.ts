@@ -108,7 +108,10 @@ const privacyPolicy = defineCollection({
     controllerName: policyText,
     controllerRegistration: optionalText,
     controllerAddress: optionalText,
-    contactEmail: policyText,
+    // Vazio enquanto a política não é publicada; preenchido, vira o link mailto: da página.
+    contactEmail: policyText.pipe(
+      z.union([z.literal(""), z.email("Informe um e-mail válido, como contato@empresa.com.br.")]),
+    ),
     hostingProvider: policyText,
     lastUpdated: z.union([z.iso.date(), z.literal("")]).nullish().transform((value) => value ?? ""),
     forms: z.array(z.object({

@@ -140,7 +140,7 @@ Nesse mesmo arquivo, `app_title` define o título do painel e `logo` define sua 
 
 ### Política de privacidade
 
-No CMS, abra o singleton **Política de Privacidade** para editar os dados do controlador, o contato, o provedor de hospedagem (opcional) e a data de revisão. A configuração é salva em [`src/content/privacy-policy.json`](src/content/privacy-policy.json). A página e seus links são gerados quando o nome do controlador, o contato e a data de revisão estiverem preenchidos. O título, a descrição para SEO e o texto das seções gerais ficam em [`src/pages/[privacyPage].astro`](src/pages/%5BprivacyPage%5D.astro).
+No CMS, abra o singleton **Política de Privacidade** para editar os dados do controlador, o contato, o provedor de hospedagem (opcional) e a data de revisão. A configuração é salva em [`src/content/privacy-policy.json`](src/content/privacy-policy.json). A página e seus links são gerados quando o nome do controlador, o contato e a data de revisão estiverem preenchidos. O e-mail de privacidade é validado no CMS e no build, porque vira o link de contato da página. O título, a descrição para SEO e o texto das seções gerais ficam em [`src/pages/[privacyPage].astro`](src/pages/%5BprivacyPage%5D.astro).
 
 Em **Formulários**, cadastre um item por tipo de tratamento. Cada item exige nome, dados coletados, finalidade, base legal, destinatários e retenção. Formulários que seguem as mesmas regras podem compartilhar um item. A lista começa vazia e, nesse caso, a seção fica oculta na política. Em **Serviços de rastreamento**, declare os serviços usados no site. A lista controla apenas o que aparece na política. Os scripts são gerenciados separadamente em [Integrações](#integrações).
 
