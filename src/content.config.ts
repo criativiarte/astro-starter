@@ -19,7 +19,7 @@ const repoAssetPathToRelative = (value: unknown) => {
 const posts = defineCollection({
   loader: glob({
     base: "./src/content/posts",
-    pattern: "**/*.{md,mdx}",
+    pattern: "**/*.md",
   }),
   schema: ({ image }) =>
     z.object({
