@@ -15,32 +15,39 @@ const { post, activeTag } = Astro.props;
 const { title, slug, pubDate, coverImage, tags } = getPostData(post);
 ---
 
-<article class="bg-surface border border-line rounded-lg overflow-hidden">
+<!-- O link do título cobre o card inteiro; as tags ficam acima dele. -->
+<article
+  class="group relative bg-surface border border-line rounded-lg overflow-hidden has-[.post-link:focus-visible]:outline-2 has-[.post-link:focus-visible]:outline-ink has-[.post-link:focus-visible]:outline-offset-3"
+>
   <div class="relative border-line border-b overflow-hidden">
-    <a href={`/posts/${slug}/`} data-astro-prefetch="hover" class="block focus-visible:-outline-offset-3">
-      <Image
-        width={670}
-        widths={[320, 480, 670]}
-        sizes="(min-width: 1138px) 502px, (min-width: 768px) calc((90vw - 20px) / 2), 90vw"
-        src={coverImage ?? placeholder}
-        alt={title}
-        decoding="async"
-        loading="lazy"
-        format="webp"
-        class="w-full h-full object-center object-cover aspect-video"
-      />
-    </a>
+    <Image
+      width={670}
+      widths={[320, 480, 670]}
+      sizes="(min-width: 1138px) 502px, (min-width: 768px) calc((90vw - 20px) / 2), 90vw"
+      src={coverImage ?? placeholder}
+      alt=""
+      decoding="async"
+      loading="lazy"
+      format="webp"
+      class="w-full h-full object-center object-cover aspect-video"
+    />
     <Tags
-        tags={tags}
-        class="top-0 right-0 z-10 absolute justify-end m-4"
-        activeTag={activeTag}
-      />
+      tags={tags}
+      class="top-0 right-0 z-10 absolute justify-end m-4"
+      activeTag={activeTag}
+    />
   </div>
 
   <div class="space-y-1 p-5">
-    <a href={`/posts/${slug}/`} data-astro-prefetch="hover" class="block">
-      <h2 class="hover:text-body heading-3">{title}</h2>
-    </a>
+    <h2 class="group-hover:text-body heading-3">
+      <a
+        href={`/posts/${slug}/`}
+        data-astro-prefetch="hover"
+        class="post-link after:absolute after:inset-0 focus-visible:outline-none"
+      >
+        {title}
+      </a>
+    </h2>
     {
       pubDate && (
         <p class="text-muted text-sm">
