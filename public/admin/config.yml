@@ -72,6 +72,86 @@ singletons:
         default: false
         hint: "Desative para mostrar o tooltip apenas no hover ou foco."
 
+  - name: privacyPolicy
+    label: Política de Privacidade
+    icon: policy
+    file: src/content/privacy-policy.json
+    editor:
+      preview: false
+    fields:
+      - { name: controllerName, label: Nome ou razão social, widget: string }
+      - name: controllerRegistration
+        label: CNPJ
+        widget: string
+        required: false
+        hint: "Deixe vazio se não se aplicar."
+      - name: controllerAddress
+        label: Endereço físico
+        widget: string
+        required: false
+        hint: "Deixe vazio para ocultar."
+      - { name: contactEmail, label: E-mail de privacidade, widget: string }
+      - name: hostingProvider
+        label: Provedor de hospedagem
+        widget: string
+        required: false
+        hint: "Empresa que hospeda o site. Deixe vazio para não citar o provedor."
+      - name: lastUpdated
+        label: Última atualização
+        widget: datetime
+        type: date
+        format: "YYYY-MM-DD"
+
+      - name: forms
+        label: Formulários
+        label_singular: Formulário
+        widget: list
+        required: false
+        summary: "{{name}}"
+        hint: "Cadastre um item por tipo de tratamento. Formulários que seguem as mesmas regras podem compartilhar um item. Se o site não tiver formulário, deixe a lista vazia."
+        fields:
+          - {
+              name: name,
+              label: Nome,
+              widget: string,
+              hint: "Exemplos de nome incluem Contato e Newsletter.",
+            }
+          - { name: data, label: Dados coletados, widget: text }
+          - { name: purpose, label: Finalidade, widget: text }
+          - { name: legalBasis, label: Base legal, widget: text }
+          - {
+              name: recipients,
+              label: Destinatários e finalidade do compartilhamento,
+              widget: text,
+            }
+          - {
+              name: retention,
+              label: Prazo ou critério de retenção,
+              widget: text,
+            }
+
+      - name: trackingServices
+        label: Serviços de rastreamento
+        label_singular: Serviço
+        widget: list
+        required: false
+        collapsed: true
+        summary: "{{name}} · {{enabled | ternary('Ativo', 'Inativo')}}"
+        hint: "Marque apenas os serviços que o site usa. Os serviços marcados aparecem na política. A instalação dos scripts é feita separadamente."
+        fields:
+          - { name: name, label: Nome, widget: string }
+          - {
+              name: enabled,
+              label: "O site usa este serviço?",
+              widget: boolean,
+            }
+          - { name: purpose, label: Finalidade, widget: text }
+          - name: privacyUrl
+            label: URL da política do fornecedor
+            widget: string
+            pattern:
+              ['^https?://[^\s]+$', "Informe uma URL com http:// ou https://."]
+
 collections:
   - name: posts
     label: Posts
@@ -250,6 +330,7 @@ collections:
         label: Ativo
         widget: boolean
         default: false
+        hint: "Enquanto a política de privacidade estiver incompleta, scripts ativos carregam sem aguardar o aceite de cookies."
 
       - name: position
         label: Posição

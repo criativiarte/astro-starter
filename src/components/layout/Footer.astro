@@ -1,5 +1,11 @@
 ---
 import Container from "@/components/layout/Container.astro";
+
+interface Props {
+  policyUrl?: string | null;
+}
+
+const { policyUrl } = Astro.props;
 const today = new Date();
 ---
 
@@ -8,10 +14,12 @@ const today = new Date();
     class="flex sm:flex-row flex-col sm:justify-between sm:items-center gap-4 py-6 text-muted text-sm"
   >
     <span>&copy; {today.getFullYear()} ASTRO + CMS.</span>
-    <nav aria-label="Links do rodapé" class="flex flex-wrap gap-x-6 gap-y-2">
-      <a class="inline-flex min-h-11 items-center hover:text-ink" href="/politica-de-privacidade/">
-        Política de Privacidade
-      </a>
-    </nav>
+    {policyUrl && (
+      <nav aria-label="Links do rodapé" class="flex flex-wrap gap-x-6 gap-y-2">
+        <a class="inline-flex min-h-11 items-center hover:text-ink" href={policyUrl}>
+          Política de Privacidade
+        </a>
+      </nav>
+    )}
   </Container>
 </footer>

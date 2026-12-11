@@ -1,12 +1,13 @@
 ---
 export interface Props {
   enabled?: boolean;
+  requireConsent?: boolean;
 }
 
-const { enabled = true } = Astro.props;
+const { enabled = true, requireConsent = true } = Astro.props;
 ---
 
-{enabled && <template data-consent-scripts><slot /></template>}
+{enabled && (requireConsent ? <template data-consent-scripts><slot /></template> : <slot />)}
 
 <script>
   const scripts = Array.from(

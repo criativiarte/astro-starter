@@ -1,9 +1,9 @@
 ---
 export interface Props {
-  policyUrl?: string;
+  policyUrl?: string | null;
 }
 
-const { policyUrl = "/politica-de-privacidade/" } = Astro.props;
+const { policyUrl } = Astro.props;
 ---
 
 <cookie-banner>
@@ -36,12 +36,11 @@ const { policyUrl = "/politica-de-privacidade/" } = Astro.props;
       Você escolhe se permite cookies opcionais para análise de visitas e
       publicidade. Recusar não impede o acesso ao conteúdo do site.
     </p>
-    <a
-      class="cookie-banner__policy"
-      href={policyUrl}
-    >
-      Leia a política de privacidade
-    </a>
+    {policyUrl && (
+      <a class="cookie-banner__policy" href={policyUrl}>
+        Leia a política de privacidade
+      </a>
+    )}
     <div class="cookie-banner__actions">
       <button
         type="button"

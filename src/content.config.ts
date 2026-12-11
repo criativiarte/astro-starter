@@ -80,8 +80,40 @@ const scripts = defineCollection({
   }),
 });
 
+const policyText = optionalText.transform((value) => value.trim());
+
+const privacyPolicy = defineCollection({
+  loader: glob({
+    base: "./src/content",
+    pattern: "privacy-policy.json",
+  }),
+  schema: z.object({
+    controllerName: policyText,
+    controllerRegistration: optionalText,
+    controllerAddress: optionalText,
+    contactEmail: policyText,
+    hostingProvider: policyText,
+    lastUpdated: z.union([z.iso.date(), z.literal("")]).nullish().transform((value) => value ?? ""),
+    forms: z.array(z.object({
+      name: policyText,
+      data: policyText,
+      purpose: policyText,
+      legalBasis: policyText,
+      recipients: policyText,
+      retention: policyText,
+    })).nullish().transform((forms) => forms ?? []),
+    trackingServices: z.array(z.object({
+      name: z.string().trim().min(1),
+      enabled: z.boolean(),
+      purpose: z.string().trim().min(1),
+      privacyUrl: z.url({ protocol: /^https?$/ }),
+    })).nullish().transform((services) => services ?? []),
+  }),
+});
+
 export const collections = {
   posts,
   whatsapp,
   scripts,
+  privacyPolicy,
 };

@@ -20,10 +20,10 @@ O conteúdo dos posts fica em Markdown no repositório. As edições feitas no C
 
 ## Recursos
 
-- Home e política de privacidade editadas diretamente em Astro.
+- Home editada em Astro e dados da política de privacidade configuráveis pelo CMS.
 - Posts com Content Collections, validação de campos, ordenação por data e páginas por tag.
 - Painel em `/admin/`, com autenticação por token do GitHub e edição de posts.
-- Componentes independentes de WhatsApp e cookies, com carregamento de scripts após o consentimento.
+- Componentes independentes de WhatsApp, preferências de cookies e controle de carregamento de scripts.
 - Metadados de SEO, Open Graph, cartão do Twitter/X e JSON-LD para artigos.
 - Fontes servidas pelo próprio site, ícones SVG e otimização de imagens de capa.
 - Sitemap, `robots.txt`, `llms.txt` e versões Markdown gerados no build.
@@ -88,9 +88,9 @@ Nesse mesmo arquivo, `app_title` define o título do painel e `logo` define sua 
 
 ### Política de privacidade
 
-Edite [`src/pages/politica-de-privacidade.astro`](src/pages/politica-de-privacidade.astro) antes de publicar: preencha o controlador, o contato e a data de revisão, e adapte as declarações ao tratamento real dos dados.
+No CMS, abra o singleton **Política de Privacidade** para editar os dados do controlador, o contato, o provedor de hospedagem (opcional) e a data de revisão. A configuração é salva em [`src/content/privacy-policy.json`](src/content/privacy-policy.json). A página e seus links são gerados quando o nome do controlador, o contato e a data de revisão estiverem preenchidos. O título, a descrição para SEO e o texto das seções gerais ficam em [`src/pages/[privacyPage].astro`](src/pages/%5BprivacyPage%5D.astro).
 
-O modelo contempla Analytics, Google Ads, Meta Pixel e fontes. Os rastreadores precisam ser cadastrados; o banner e o controle de consentimento estão descritos em [Integrações](#integrações).
+Em **Formulários**, cadastre um item por tipo de tratamento. Cada item exige nome, dados coletados, finalidade, base legal, destinatários e retenção. Formulários que seguem as mesmas regras podem compartilhar um item. A lista começa vazia e, nesse caso, a seção fica oculta na política. Em **Serviços de rastreamento**, declare os serviços usados no site. A lista controla apenas o que aparece na política. Os scripts são gerenciados separadamente em [Integrações](#integrações).
 
 ## Acesso ao CMS
 
@@ -168,7 +168,7 @@ As bibliotecas e integrações de build são configuradas em [`astro.config.mjs`
 
 ### Preferências de cookies
 
-[`CookieBanner.astro`](src/components/CookieBanner.astro) exibe um painel flutuante com ações de aceitar e recusar. Após a escolha, um botão permite reabrir as preferências. A prop `policyUrl` define o link da política e assume `/politica-de-privacidade/` quando omitida.
+[`CookieBanner.astro`](src/components/CookieBanner.astro) exibe um painel flutuante com ações de aceitar e recusar. Após a escolha, um botão permite reabrir as preferências. O layout só inclui o banner quando a página da política de privacidade é gerada e há scripts ativos, e passa o endereço da política pela prop `policyUrl`.
 
 O componente salva `accepted` ou `rejected` em `localStorage.cookieConsent` e emite `cookie-consent-change`, com o valor em `detail.consent`. O bloqueio dos rastreadores é feito por `ConsentScripts.astro`. O banner usa CSS próprio e SVG inline, sem depender de Tailwind ou astro-icon.
 
@@ -178,7 +178,7 @@ Configure os rastreadores pela coleção de arquivo único **Scripts**, em [`src
 
 O CMS valida os snippets antes de salvar, e o Astro repete a validação no build. São aceitos apenas scripts, comentários e espaços; remova trechos `<noscript>`, imagens e outros elementos. Essa validação verifica a estrutura HTML, não a sintaxe nem o funcionamento do JavaScript.
 
-[`ConsentScripts.astro`](src/components/ConsentScripts.astro) libera os scripts após o aceite, uma vez por página. Scripts clássicos seguem a ordem do bloco; módulos inline são assíncronos. Ao retirar o consentimento, a página recarrega com os scripts bloqueados, sem apagar cookies existentes nem desfazer dados já enviados.
+Com a política de privacidade publicada, [`ConsentScripts.astro`](src/components/ConsentScripts.astro) libera os scripts após o aceite, uma vez por página. Scripts clássicos seguem a ordem do bloco. Módulos inline são assíncronos. Ao retirar o consentimento, a página recarrega com os scripts bloqueados, sem apagar cookies existentes nem desfazer dados já enviados. Enquanto a política estiver incompleta, o layout passa `requireConsent={false}` e os scripts ativos são incluídos diretamente no HTML, mesmo que haja uma preferência salva.
 
 No CMS, cole as tags sem `is:inline`. Ao inserir scripts diretamente nos blocos `ConsentScripts` do layout, use `is:inline` em cada tag; `enabled={false}` desativa o bloco.
 

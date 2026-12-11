@@ -9,6 +9,10 @@ import Header from "@/components/layout/Header.astro";
 import WhatsAppButton from "@/components/WhatsAppButton.astro";
 import CookieBanner from "@/components/CookieBanner.astro";
 import ConsentScripts from "@/components/ConsentScripts.astro";
+import {
+  getPublishablePrivacyPolicy,
+  privacyPolicySlug,
+} from "@/utils/privacy-policy";
 
 export type Props = HeadProps;
 
@@ -32,6 +36,10 @@ if (!scriptsEntry) {
 }
 
 const scripts = scriptsEntry.data.items.filter((item) => item.enabled);
+const policyUrl = (await getPublishablePrivacyPolicy())
+  ? `/${privacyPolicySlug}/`
+  : null;
+const requireConsent = policyUrl !== null;
 ---
 
 <!doctype html>
@@ -40,27 +48,31 @@ const scripts = scriptsEntry.data.items.filter((item) => item.enabled);
     <Head {...props} />
     <Font cssVariable="--font-atkinson" preload />
     <Font cssVariable="--font-jetbrains-mono" />
-    <ConsentScripts>
-      {scripts.filter((item) => item.position === "head").map((item) => (
-        <Fragment set:html={item.code} />
-      ))}
-      <!-- Adicione aqui dentro os scripts de rastreamento do head com is:inline; só carregam após aceitar cookies. -->
+    <ConsentScripts {requireConsent}>
+      {scripts
+        .filter((item) => item.position === "head")
+        .map((item) => (
+          <Fragment set:html={item.code} />
+        ))}
+      <!-- Adicione aqui os scripts do head com is:inline. -->
     </ConsentScripts>
     <slot name="head" />
   </head>
   <body class="flex flex-col bg-canvas min-h-dvh text-ink antialiased">
-    <ConsentScripts>
-      {scripts.filter((item) => item.position === "body").map((item) => (
-        <Fragment set:html={item.code} />
-      ))}
-      <!-- Adicione aqui dentro os scripts de rastreamento do body com is:inline; só carregam após aceitar cookies. -->
+    <ConsentScripts {requireConsent}>
+      {scripts
+        .filter((item) => item.position === "body")
+        .map((item) => (
+          <Fragment set:html={item.code} />
+        ))}
+      <!-- Adicione aqui os scripts do body com is:inline. -->
     </ConsentScripts>
     <Header />
     <main class="flex-1">
       <slot />
     </main>
-    <Footer />
-    <CookieBanner />
+    <Footer {policyUrl} />
+    {requireConsent && scripts.length > 0 && <CookieBanner {policyUrl} />}
     {enabled && <WhatsAppButton {...whatsapp} />}
   </body>
 </html>
