@@ -3,20 +3,59 @@ import Layout from "@/layouts/Layout.astro";
 import Container from "@/components/layout/Container.astro";
 import ContactForm from "@/components/ContactForm.astro";
 import { Icon } from "astro-icon/components";
+
+const features = [
+  {
+    icon: "lucide:pencil-line",
+    title: "Conteúdo pelo CMS",
+    description:
+      "Posts, autores, tags, WhatsApp, scripts e política de privacidade editados no painel, com as alterações salvas no GitHub.",
+  },
+  {
+    icon: "lucide:cloud-upload",
+    title: "Publicação automática",
+    description:
+      "Cada commit gera o build e publica o site no Cloudflare Workers, com as páginas servidas como arquivos estáticos.",
+  },
+  {
+    icon: "lucide:mail",
+    title: "Formulário de contato",
+    description:
+      "Mensagens enviadas por e-mail, com verificação do Turnstile e limite de envios por visitante.",
+  },
+  {
+    icon: "lucide:shield-check",
+    title: "Privacidade e cookies",
+    description:
+      "Política de privacidade gerada a partir dos dados do CMS e scripts de rastreamento liberados só após o aceite.",
+  },
+  {
+    icon: "lucide:search",
+    title: "SEO e agentes",
+    description:
+      "Metadados, Open Graph, sitemap, robots.txt e llms.txt gerados no build.",
+  },
+  {
+    icon: "lucide:palette",
+    title: "Fácil de adaptar",
+    description:
+      "Componentes pequenos e tokens do Tailwind para trocar o visual e a estrutura de cada projeto.",
+  },
+];
 ---
 
 <Layout>
   <Container class="py-16 md:py-20">
     <section class="space-y-6 max-w-reading">
       <p class="font-semibold text-muted text-sm uppercase tracking-wide">
-        Astro + CMS
+        Template
       </p>
       <h1 class="heading-1">
         Um template simples para publicar conteúdo com Astro.
       </h1>
       <p class="text-body text-lg md:text-xl">
         Uma base para sites pequenos, com posts gerenciados pelo Sveltia CMS
-        e contato pelo WhatsApp.
+        e contato pelo WhatsApp e por formulário.
       </p>
       <div class="flex sm:flex-row flex-col gap-3">
         <a class="gap-2 button button-primary" href="/posts/">
@@ -35,28 +74,16 @@ import { Icon } from "astro-icon/components";
       </div>
     </section>
 
-    <section class="gap-4 grid md:grid-cols-3 mt-16">
-      <article class="bg-surface p-5 border border-line rounded-lg">
-        <h2 class="heading-3">Estrutura pequena</h2>
-        <p class="mt-3 text-body">
-          Páginas, componentes e conteúdo organizados para adaptar o template
-          às necessidades de cada projeto.
-        </p>
-      </article>
-      <article class="bg-surface p-5 border border-line rounded-lg">
-        <h2 class="heading-3">Tailwind direto</h2>
-        <p class="mt-3 text-body">
-          Classes utilitárias simples para que você consiga trocar o visual
-          rapidamente.
-        </p>
-      </article>
-      <article class="bg-surface p-5 border border-line rounded-lg">
-        <h2 class="heading-3">Conteúdo pelo CMS</h2>
-        <p class="mt-3 text-body">
-          Gerencie posts, autores, tags e o botão do WhatsApp pelo painel.
-          As alterações ficam no GitHub e entram no site após o build e deploy.
-        </p>
-      </article>
+    <section class="gap-4 grid sm:grid-cols-2 lg:grid-cols-3 mt-16">
+      {features.map(({ icon, title, description }) => (
+        <article class="bg-surface p-5 border border-line rounded-lg">
+          <h2 class="flex items-start gap-4 heading-3">
+            <Icon name={icon} size={24} class="shrink-0" aria-hidden="true" />
+            {title}
+          </h2>
+          <p class="mt-3 text-body">{description}</p>
+        </article>
+      ))}
     </section>
 
     <section id="contato" class="space-y-6 mt-16 max-w-reading">
