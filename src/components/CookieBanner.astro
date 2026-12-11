@@ -15,7 +15,18 @@ const { policyUrl = "/politica-de-privacidade/" } = Astro.props;
     hidden
   >
     <div class="cookie-banner__heading">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
         <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
         <path d="m9 12l2 2l4-4" />
       </svg>
@@ -32,10 +43,18 @@ const { policyUrl = "/politica-de-privacidade/" } = Astro.props;
       Leia a política de privacidade
     </a>
     <div class="cookie-banner__actions">
-      <button type="button" class="cookie-banner__button" data-consent="rejected">
+      <button
+        type="button"
+        class="cookie-banner__button"
+        data-consent="rejected"
+      >
         Recusar
       </button>
-      <button type="button" class="cookie-banner__button cookie-banner__button--primary" data-consent="accepted">
+      <button
+        type="button"
+        class="cookie-banner__button cookie-banner__button--primary"
+        data-consent="accepted"
+      >
         Aceitar
       </button>
     </div>
@@ -49,7 +68,18 @@ const { policyUrl = "/politica-de-privacidade/" } = Astro.props;
     data-settings
     hidden
   >
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
       <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
       <path d="m9 12l2 2l4-4" />
     </svg>
@@ -60,7 +90,8 @@ const { policyUrl = "/politica-de-privacidade/" } = Astro.props;
   class CookieBanner extends HTMLElement {
     connectedCallback() {
       const panel = this.querySelector<HTMLElement>("[data-panel]")!;
-      const settings = this.querySelector<HTMLButtonElement>("[data-settings]")!;
+      const settings =
+        this.querySelector<HTMLButtonElement>("[data-settings]")!;
       let consent: string | null = null;
 
       try {
@@ -73,7 +104,9 @@ const { policyUrl = "/politica-de-privacidade/" } = Astro.props;
         panel.hidden = !open;
         settings.hidden = open;
         if (moveFocus) {
-          (open ? panel.querySelector("button") : settings)?.focus({ preventScroll: true });
+          (open ? panel.querySelector("button") : settings)?.focus({
+            preventScroll: true,
+          });
         }
       };
 
@@ -83,7 +116,9 @@ const { policyUrl = "/politica-de-privacidade/" } = Astro.props;
         if (event.key === "Escape") setOpen(false, true);
       };
       panel.onclick = (event) => {
-        const button = (event.target as Element).closest<HTMLButtonElement>("button[data-consent]");
+        const button = (event.target as Element).closest<HTMLButtonElement>(
+          "button[data-consent]",
+        );
         if (!button) return;
 
         const consent = button.dataset.consent!;
@@ -93,10 +128,12 @@ const { policyUrl = "/politica-de-privacidade/" } = Astro.props;
           // Sem armazenamento, a escolha vale apenas para a página atual.
         }
 
-        this.dispatchEvent(new CustomEvent("cookie-consent-change", {
-          detail: { consent },
-          bubbles: true,
-        }));
+        this.dispatchEvent(
+          new CustomEvent("cookie-consent-change", {
+            detail: { consent },
+            bubbles: true,
+          }),
+        );
         setOpen(false, true);
       };
     }
@@ -135,8 +172,17 @@ const { policyUrl = "/politica-de-privacidade/" } = Astro.props;
     border-radius: var(--radius-lg, 0.75rem);
     background: var(--color-surface, #fff);
     box-shadow: var(--shadow-panel, 0 4px 16px rgb(0 0 0 / 4%));
-    width: min(24rem, calc(100vw - 2.5rem - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
-    max-height: calc(100dvh - 2.5rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    width: min(
+      24rem,
+      calc(
+        100vw - 2.5rem - env(safe-area-inset-left, 0px) -
+          env(safe-area-inset-right, 0px)
+      )
+    );
+    max-height: calc(
+      100dvh - 2.5rem - env(safe-area-inset-top, 0px) -
+        env(safe-area-inset-bottom, 0px)
+    );
     overflow-y: auto;
   }
 
@@ -148,7 +194,9 @@ const { policyUrl = "/politica-de-privacidade/" } = Astro.props;
     color: var(--color-ink, oklch(14.1% 0.005 285.823));
     font: inherit;
     cursor: pointer;
-    transition: background-color 160ms ease, border-color 160ms ease;
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease;
   }
 
   .cookie-banner__settings {
@@ -173,7 +221,10 @@ const { policyUrl = "/politica-de-privacidade/" } = Astro.props;
     left: calc(100% + 0.75rem);
     top: 50%;
     width: max-content;
-    max-width: calc(100vw - 7rem - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+    max-width: calc(
+      100vw - 7rem - env(safe-area-inset-left, 0px) -
+        env(safe-area-inset-right, 0px)
+    );
     padding: 0.5rem 0.75rem;
     border-radius: var(--radius-lg, 0.75rem);
     background: var(--color-surface, #fff);
@@ -183,7 +234,9 @@ const { policyUrl = "/politica-de-privacidade/" } = Astro.props;
     visibility: hidden;
     transform: translateY(-50%);
     pointer-events: none;
-    transition: opacity 200ms ease, visibility 200ms ease;
+    transition:
+      opacity 200ms ease,
+      visibility 200ms ease;
   }
 
   .cookie-banner__settings:focus-visible::after {

@@ -17,14 +17,18 @@ const props = Astro.props;
 const whatsappEntry = await getEntry("whatsapp", "whatsapp");
 
 if (!whatsappEntry) {
-  throw new Error("Configuração do WhatsApp não encontrada em src/content/whatsapp.json.");
+  throw new Error(
+    "Configuração do WhatsApp não encontrada em src/content/whatsapp.json.",
+  );
 }
 
 const { enabled, ...whatsapp } = whatsappEntry.data;
 const scriptsEntry = await getEntry("scripts", "scripts");
 
 if (!scriptsEntry) {
-  throw new Error("Configuração de scripts não encontrada em src/content/scripts.json.");
+  throw new Error(
+    "Configuração de scripts não encontrada em src/content/scripts.json.",
+  );
 }
 
 const scripts = scriptsEntry.data.items.filter((item) => item.enabled);
@@ -44,7 +48,7 @@ const scripts = scriptsEntry.data.items.filter((item) => item.enabled);
     </ConsentScripts>
     <slot name="head" />
   </head>
-  <body class="flex min-h-dvh flex-col bg-canvas text-ink antialiased">
+  <body class="flex flex-col bg-canvas min-h-dvh text-ink antialiased">
     <ConsentScripts>
       {scripts.filter((item) => item.position === "body").map((item) => (
         <Fragment set:html={item.code} />

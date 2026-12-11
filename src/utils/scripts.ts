@@ -1,6 +1,6 @@
 import { parseFragment, serialize } from "parse5";
 
-/** Aceita apenas scripts, comentários e espaços, sem HTML fora do bloco inativo. */
+/** Aceita apenas scripts, comentários e espaços. */
 export function normalizeScriptSnippet(code: string): string {
   const errors: string[] = [];
   const fragment = parseFragment(code, {

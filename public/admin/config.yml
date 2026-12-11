@@ -47,7 +47,11 @@ singletons:
         label: Telefone
         widget: string
         required: true
-        pattern: ['^[1-9][0-9]{7,14}$', "Informe de 8 a 15 dígitos, com DDI e DDD, sem espaços ou símbolos."]
+        pattern:
+          [
+            "^[1-9][0-9]{7,14}$",
+            "Informe de 8 a 15 dígitos, com DDI e DDD, sem espaços ou símbolos.",
+          ]
         hint: "Use apenas dígitos e substitua pelo telefone real de atendimento (DDI 55 + DDD 11 + numero). ex: 5511912345678"
 
       - name: message
@@ -260,7 +264,11 @@ collections:
         label: Código
         widget: code
         required: true
-        pattern: ['^\s*<[\s\S]+>\s*$', "Cole o snippet completo com tags <script>, não apenas JavaScript ou texto solto."]
+        pattern:
+          [
+            '^\s*<[\s\S]+>\s*$',
+            "Cole o snippet completo com tags <script>, não apenas JavaScript ou texto solto.",
+          ]
         default_language: html
         allow_language_selection: false
         output_code_only: true
