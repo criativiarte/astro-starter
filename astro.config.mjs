@@ -1,3 +1,4 @@
+import cloudflare from '@astrojs/cloudflare';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
@@ -9,6 +10,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from './src/consts';
 export default defineConfig({
   // Troque pela URL pública do site antes do deploy.
   site: "https://seu-dominio.com",
+  adapter: cloudflare({ imageService: 'compile', prerenderEnvironment: 'node' }),
   fonts: [
     {
       provider: fontProviders.google(),
@@ -33,7 +35,7 @@ export default defineConfig({
       // Exclui qualquer página marcada com noindex no HTML gerado.
       filter: (page) =>
         !/<meta[^>]+name="robots"[^>]+noindex/i.test(
-          readFileSync(`dist${new URL(page).pathname}index.html`, 'utf8'),
+          readFileSync(`dist/client${new URL(page).pathname}index.html`, 'utf8'),
         ),
     }),
     llms({
@@ -44,9 +46,10 @@ export default defineConfig({
     {
       name: 'llms-utf8',
       hooks: {
-        'astro:build:done': () => {
+        'astro:build:done': ({ dir }) => {
           // Identifica o UTF-8 ao abrir os arquivos de texto no navegador.
-          for (const file of ['dist/llms.txt', 'dist/llms-full.txt']) {
+          for (const name of ['llms.txt', 'llms-full.txt']) {
+            const file = new URL(name, dir);
             writeFileSync(file, '\uFEFF' + readFileSync(file, 'utf8'));
           }
         },
@@ -54,6 +57,7 @@ export default defineConfig({
     },
   ],
   output: "static",
+  session: false,
   compressHTML: true,
   prefetch: {
     prefetchAll: false,

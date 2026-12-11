@@ -1,11 +1,11 @@
 # Astro + CMS Template
 
-Template de site estático com Astro, Tailwind CSS e Sveltia CMS. Inclui posts, páginas por tag, SEO, fontes locais e publicação pelo GitHub.
+Template de site estático com Astro, Tailwind CSS e Sveltia CMS. Inclui posts, páginas por tag, SEO, fontes locais e publicação na Cloudflare.
 
 > [!IMPORTANT]
 > Antes de publicar, adapte domínio, identidade e metadados, imagens, telefone do WhatsApp, repositório do CMS e configurações de deploy ao projeto. Revise os conteúdos de exemplo e a política de privacidade; não mantenha os valores demonstrativos em produção sem revisão. Para organização, recomenda-se também personalizar o nome no `package.json`. Veja [Adaptar o template](#adaptar-o-template).
 
-O conteúdo dos posts fica em Markdown no repositório. As edições feitas no CMS geram commits; o workflow executa o build e publica os arquivos estáticos no servidor, após a configuração do deploy.
+O conteúdo dos posts fica em Markdown no repositório. As edições feitas no CMS geram commits; a cada push, o Workers Builds da Cloudflare executa o build e publica o site, após a configuração do deploy.
 
 ## Sumário
 
@@ -53,6 +53,7 @@ Depois de adaptar, rode `npm run check` e `npm run build`.
 | ------------------------------------------------------ | ---------------------------------------------------------- |
 | `package.json`                                         | `name`.                                                    |
 | `astro.config.mjs`                                     | `site`.                                                    |
+| `wrangler.jsonc`                                       | `name`, o nome do Worker na Cloudflare.                    |
 | `src/consts.ts`                                        | `SITE_TITLE`, `SITE_DESCRIPTION` e `SITE_IMAGE`.           |
 | `src/pages/posts/index.astro`                          | A descrição da listagem, se a coleção Posts for mantida.   |
 | `public/admin/config.yml`                              | `repo`, `branch` e `app_title`.                            |
@@ -62,7 +63,7 @@ Depois de adaptar, rode `npm run check` e `npm run build`.
 | `privacy-policy.json`                                  | Os dados do controlador, preenchidos pelo CMS.             |
 | `README.md`                                            | Reescreva para o projeto; este texto documenta o template. |
 
-Para conferir, busque no projeto por `seu-dominio`, `Template`, `exemplo` e `ASTRO + CMS`.
+Para conferir, busque no projeto por `seu-dominio`, `astro-cms-template`, `Template`, `exemplo` e `ASTRO + CMS`.
 
 ## Recursos
 
@@ -73,7 +74,7 @@ Para conferir, busque no projeto por `seu-dominio`, `Template`, `exemplo` e `AST
 - Metadados de SEO, Open Graph, cartão do Twitter/X e JSON-LD para artigos.
 - Fontes servidas pelo próprio site, ícones SVG e otimização de imagens de capa.
 - Sitemap, `robots.txt`, `llms.txt` e versões Markdown gerados no build.
-- Workflow de publicação por SSH/SCP.
+- Publicação no Cloudflare Workers, automática a cada push pelo Workers Builds.
 
 ## Início rápido
 
@@ -88,12 +89,13 @@ npm run dev
 
 Acesse o site em `http://localhost:4321` e o painel em `http://localhost:4321/admin/`.
 
-| Comando           | Função                                       |
-| ----------------- | -------------------------------------------- |
-| `npm run dev`     | Inicia o servidor de desenvolvimento.        |
-| `npm run check`   | Verifica os arquivos Astro e os tipos.       |
-| `npm run build`   | Gera o site estático em `dist/`.             |
-| `npm run preview` | Serve o último build para conferência local. |
+| Comando           | Função                                                       |
+| ----------------- | ------------------------------------------------------------ |
+| `npm run dev`     | Inicia o servidor de desenvolvimento.                        |
+| `npm run check`   | Verifica os arquivos Astro e os tipos.                       |
+| `npm run build`   | Gera o site em `dist/`, com as páginas em `dist/client/`.    |
+| `npm run preview` | Serve o último build no runtime local da Cloudflare.         |
+| `npm run deploy`  | Gera o build e publica pelo Wrangler. Veja [Deploy](#deploy). |
 
 O TypeScript está mantido na série 6 para compatibilidade com a versão de `@astrojs/check` usada no projeto. O ambiente de build precisa instalar também as `devDependencies`.
 
@@ -375,26 +377,28 @@ public/
 ├── admin/config.yml   # Configuração do CMS
 └── favicon.png
 AGENTS.md              # Instruções para agentes
+wrangler.jsonc         # Configuração do Worker na Cloudflare
 ```
 
 ## Deploy
 
-O build produz arquivos estáticos em `dist/`, que podem ser servidos por uma hospedagem estática.
+O site é publicado no Cloudflare Workers pelo adapter `@astrojs/cloudflare`. As páginas são pré-renderizadas em `dist/client/` e servidas como arquivos estáticos, sem executar código no servidor. A configuração do Worker fica em [`wrangler.jsonc`](wrangler.jsonc); o `name` define o nome do Worker na conta.
 
-O workflow [`astro-ssg.yml`](.github/workflows/astro-ssg.yml) gera o build e publica por SSH/SCP em uma aplicação HTML da Configr. Executa em pushes para `main` ou manualmente pelo GitHub Actions.
+### Publicação automática
 
-Configure os seguintes **repository secrets** no GitHub, em **Settings → Secrets and variables → Actions**:
+Conecte o repositório ao Worker pelo [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/). Assim, cada push na branch configurada, incluindo os commits feitos pelo CMS, gera o build e publica o site.
 
-| Secret               | Valor                                                                 |
-| -------------------- | --------------------------------------------------------------------- |
-| `SERVER_HOST`        | IP ou hostname do servidor, sem usuário, protocolo ou porta.           |
-| `SERVER_USER`        | Usuário SSH da aplicação com permissão para publicar.                 |
-| `SERVER_SSH_KEY`     | Chave privada completa, sem passphrase, da chave pública autorizada no servidor. |
-| `SERVER_KNOWN_HOSTS` | Entradas completas das chaves do servidor, verificadas com a hospedagem e correspondentes a `SERVER_HOST`. |
+1. No painel da Cloudflare, importe o repositório do GitHub como um Worker, ou conecte-o nas configurações de build de um Worker existente.
+2. Use `npm run build` como comando de build e `npx wrangler deploy` como comando de deploy.
+3. Adicione o domínio do site nas configurações de domínios e rotas do Worker.
 
-Consulte as instruções completas de configuração na [documentação do workflow](https://github.com/criativiarte/workflows/blob/main/astro/astro-ssg.md).
+### Publicação manual
 
-Antes de publicar, execute localmente:
+Autentique o Wrangler com `npx wrangler login` e rode `npm run deploy`.
+
+### Antes de publicar
+
+Execute localmente:
 
 ```bash
 npm run check

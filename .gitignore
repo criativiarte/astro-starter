@@ -1,5 +1,8 @@
 # build output
 dist/
+.wrangler/
+.dev.vars
+.dev.vars.*
 # generated types
 .astro/
 
