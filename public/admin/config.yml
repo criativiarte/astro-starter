@@ -12,15 +12,11 @@ backend:
     uploadMedia: "chore(cms): adiciona mídia {{path}}"
     deleteMedia: "chore(cms): remove mídia {{path}}"
 
-# Troque pela URL pública do site antes do deploy:
-site_url: "https://seu-dominio.com"
-
 # Título do CMS no login e na aba do navegador após o carregamento. Troque pelo título do site antes do deploy:
 app_title: "Painel | Título do Site"
 
 logo:
   src: /favicon.png
-  show_in_header: true
 
 media_folder: /src/assets/images/posts
 public_folder: /src/assets/images/posts
@@ -28,7 +24,6 @@ public_folder: /src/assets/images/posts
 slug:
   encoding: ascii
   clean_accents: true
-  sanitize_replacement: "-"
 
 singletons:
   - name: whatsapp
@@ -46,7 +41,6 @@ singletons:
       - name: phone
         label: Telefone
         widget: string
-        required: true
         pattern:
           [
             "^[1-9][0-9]{7,14}$",
@@ -158,14 +152,9 @@ collections:
     label_singular: Post
     icon: article
     folder: src/content/posts
-    create: true
-    delete: true
     slug:
       template: "{{slug}}"
       editable: [create]
-    extension: md
-    format: frontmatter
-    summary: "{{title}}"
     preview_path: "posts/{{slug}}/"
     # Relações múltiplas (tags) não são compatíveis com a edição em lote.
     bulk_edit:
@@ -196,7 +185,6 @@ collections:
       - label: Título
         name: title
         widget: string
-        required: true
         maxlength: 100
         pattern: ['.*\S.*', "Informe um título para o post."]
         hint: "Título do post, com até 100 caracteres."
@@ -204,7 +192,6 @@ collections:
       - label: Descrição
         name: description
         widget: text
-        required: true
         maxlength: 160
         pattern: ['[\s\S]*\S[\s\S]*', "Informe uma descrição para o post."]
         hint: "Resumo para as listagens e a descrição de SEO, com até 160 caracteres."
@@ -223,8 +210,6 @@ collections:
         required: false
         collection: authors
         value_field: name
-        display_fields: [name]
-        search_fields: [name]
 
       - label: Tags
         name: tags
@@ -234,8 +219,6 @@ collections:
         collection: tags
         multiple: true
         value_field: name
-        display_fields: [name]
-        search_fields: [name]
 
       - label: Status
         name: status
@@ -249,7 +232,6 @@ collections:
       - label: Data de Publicação
         name: pubDate
         widget: datetime
-        required: true
         default: "{{now}}"
         date_format: "YYYY-MM-DD"
         time_format: "HH:mm"
@@ -266,7 +248,6 @@ collections:
       - label: Corpo do texto
         name: body
         widget: markdown
-        required: true
 
   - name: tags
     label: Tags
@@ -277,7 +258,6 @@ collections:
     identifier_field: name
     create: true
     delete: true
-    summary: "{{name}}"
     editor:
       preview: false
     fields:
@@ -295,7 +275,6 @@ collections:
     identifier_field: name
     create: true
     delete: true
-    summary: "{{name}}"
     editor:
       preview: false
     fields:
@@ -316,7 +295,6 @@ collections:
     delete: true
     bulk_edit:
       fields: [name, enabled, position]
-    summary: "{{name}}"
     table_columns: [name, enabled, position]
     editor:
       preview: false
@@ -329,7 +307,6 @@ collections:
       - name: enabled
         label: Ativo
         widget: boolean
-        default: false
         hint: "Enquanto a política de privacidade estiver incompleta, scripts ativos carregam sem aguardar o aceite de cookies."
 
       - name: position
@@ -345,7 +322,6 @@ collections:
       - name: code
         label: Código
         widget: code
-        required: true
         pattern:
           [
             '^\s*<[\s\S]+>\s*$',

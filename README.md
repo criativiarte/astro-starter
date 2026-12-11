@@ -78,11 +78,9 @@ backend:
   auth_methods: [token]
   repo: "usuario-ou-org/nome-do-repositorio"
   branch: "main"
-
-site_url: "https://seu-dominio.com"
 ```
 
-`repo` deve apontar para o repositório do site, e `branch` para a branch que recebe as edições. `site_url` precisa ser uma URL absoluta; durante o desenvolvimento, pode usar `http://localhost:4321`.
+`repo` deve apontar para o repositório do site, e `branch` para a branch que recebe as edições.
 
 Nesse mesmo arquivo, `app_title` define o título do painel e `logo` define sua imagem. Essas opções são públicas e não devem conter credenciais.
 
