@@ -15,12 +15,9 @@ const font = "'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', Arial, sans
 const escapeHtml = (value: string) =>
   value.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
 
-/** Link do WhatsApp para telefones brasileiros, com ou sem o DDI 55. */
-function whatsappLink(phone: string) {
-  const digits = phone.replace(/\D/g, "");
-  const number = /^[1-9]\d{9,10}$/.test(digits) ? `55${digits}` : digits;
-  return /^55[1-9]\d{9,10}$/.test(number) ? `https://wa.me/${number}` : undefined;
-}
+/** Link do WhatsApp; a rota já validou o telefone no formato "(11) 91234-5678". */
+const whatsappLink = (phone: string) =>
+  phone ? `https://wa.me/55${phone.replace(/\D/g, "")}` : undefined;
 
 export function renderContactEmail(from: string, to: string, message: ContactMessage) {
   const fields = contactFields.filter(({ name }) => message[name]);

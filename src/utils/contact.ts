@@ -2,8 +2,11 @@
 export const contactFields = [
   { name: "nome", label: "Nome", autocomplete: "name", maxLength: 120, required: true },
   { name: "email", label: "E-mail", type: "email", autocomplete: "email", maxLength: 254, required: true },
-  { name: "telefone", label: "Telefone", type: "tel", autocomplete: "tel", maxLength: 30, required: false },
-  { name: "mensagem", label: "Mensagem", multiline: true, maxLength: 1500, required: true },
+  // A máscara "phone" formata o número como "(11) 91234-5678", com até 11 dígitos.
+  // O example aparece no aviso de número incompleto.
+  { name: "telefone", label: "Telefone", type: "tel", autocomplete: "tel", mask: "phone", example: "(11) 91234-5678", pattern: String.raw`\([1-9]\d\) \d{4,5}-\d{4}`, maxLength: 15, required: false },
+  // O campo começa com minRows linhas e cresce com o texto.
+  { name: "mensagem", label: "Mensagem", multiline: true, minRows: 4, maxLength: 1500, required: true },
 ] as const;
 
 export type ContactMessage = Record<(typeof contactFields)[number]["name"], string>;

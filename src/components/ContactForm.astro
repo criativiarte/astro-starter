@@ -1,5 +1,9 @@
 ---
-import { contactAction, contactFields, turnstileSiteKey as siteKey } from "@/utils/contact";
+import {
+  contactAction,
+  contactFields,
+  turnstileSiteKey as siteKey,
+} from "@/utils/contact";
 
 const control =
   "block mt-2 px-3 py-2 w-full bg-surface border border-line hover:border-line-hover rounded-md text-ink focus-visible:outline-offset-0 focus-visible:border-ink";
@@ -14,22 +18,37 @@ const control =
   {contactFields.map((field) => (
     <label class="block font-medium text-ink">
       {field.label}
-      {field.required ? <span class="text-muted" aria-hidden="true"> *</span> : <span class="font-normal text-muted text-sm"> (opcional)</span>}
+      {field.required ? (
+        <span class="text-muted" aria-hidden="true">
+          {" "}
+          *
+        </span>
+      ) : (
+        <span class="font-normal text-muted text-sm"> (opcional)</span>
+      )}
       {"multiline" in field ? (
         <textarea
           name={field.name}
           required={field.required}
           maxlength={field.maxLength}
-          rows="6"
-          class={control}
+          rows={field.minRows}
+          class={`${control} resize-none not-supports-[field-sizing:content]:resize-y field-sizing-content`}
+          style={`--min-rows: ${field.minRows}`}
         />
       ) : (
         <input
           name={field.name}
           type={"type" in field ? field.type : "text"}
           autocomplete={field.autocomplete}
+          pattern={"pattern" in field ? field.pattern : undefined}
+          title={
+            "example" in field
+              ? `Informe DDD e número, como ${field.example}.`
+              : undefined
+          }
           required={field.required}
           maxlength={field.maxLength}
+          data-mask={"mask" in field ? field.mask : undefined}
           class={control}
         />
       )}
@@ -38,7 +57,9 @@ const control =
 
   {/* Campo oculto para robôs; a rota recusa o envio quando ele é preenchido. */}
   <div hidden aria-hidden="true">
-    <label>Deixe em branco <input name="website" tabindex="-1" autocomplete="off" /></label>
+    <label>
+      Deixe em branco <input name="website" tabindex="-1" autocomplete="off" />
+    </label>
   </div>
 
   {siteKey && (
@@ -56,22 +77,93 @@ const control =
     <button class="shrink-0 button button-primary" type="submit" disabled>
       Enviar mensagem
     </button>
-    <p data-contact-status role="status" aria-live="polite" class="text-body"></p>
+    <p
+      data-contact-status
+      role="status"
+      aria-live="polite"
+      class="text-body"
+    ></p>
     <noscript>
       <p class="text-body">Ative o JavaScript para enviar o formulário.</p>
     </noscript>
   </div>
 </form>
 
+<style>
+  /* Com field-sizing, a mensagem cresce com o texto a partir de --min-rows linhas.
+     O calc soma o padding (py-2) e a borda do campo à altura das linhas.
+     Sem suporte, vale a altura de rows e o campo rola. */
+  textarea {
+    min-height: calc(var(--min-rows) * 1lh + 1rem + 2px);
+  }
+</style>
+
 {siteKey && (
-  <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer></script>
+  <script
+    is:inline
+    src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+    defer
+  ></script>
 )}
 
 <script>
   const form = document.querySelector<HTMLFormElement>("[data-contact-form]");
-  const submit = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const submit = form?.querySelector<HTMLButtonElement>(
+    'button[type="submit"]',
+  );
   const status = form?.querySelector<HTMLElement>("[data-contact-status]");
   const turnstile = form?.querySelector(".cf-turnstile");
+
+  /** Formata até 11 dígitos como (11) 1234-5678 ou (11) 91234-5678. */
+  const formatPhone = (digits: string) => {
+    const split = digits.length === 11 ? 7 : 6;
+    return (
+      (digits && `(${digits.slice(0, 2)}`) +
+      (digits.length > 2 ? `) ${digits.slice(2, split)}` : "") +
+      (digits.length > 6 ? `-${digits.slice(split)}` : "")
+    );
+  };
+
+  for (const input of form?.querySelectorAll<HTMLInputElement>(
+    'input[data-mask="phone"]',
+  ) ?? []) {
+    // A máscara controla o limite; o maxlength cortaria números colados com DDI.
+    input.removeAttribute("maxlength");
+    let previous = "";
+
+    input.addEventListener("input", (event) => {
+      const { inputType } = event as InputEvent;
+      const caret = input.selectionStart ?? input.value.length;
+      let digits = input.value.replace(/\D/g, "");
+      let before = input.value.slice(0, caret).replace(/\D/g, "").length;
+
+      // Apagar um parêntese, espaço ou hífen apaga o dígito vizinho:
+      // o anterior com Backspace (-1) ou o seguinte com Delete (0).
+      const step = { deleteContentBackward: -1, deleteContentForward: 0 }[
+        inputType
+      ];
+      if (digits === previous && step !== undefined && before + step >= 0) {
+        before += step;
+        digits = digits.slice(0, before) + digits.slice(before + 1);
+      }
+      // Números colados com o DDI do Brasil, como +55 11 91234-5678.
+      if (inputType === "insertFromPaste" && /^55\d{10}/.test(digits)) {
+        digits = digits.slice(2);
+        before = Math.max(0, before - 2);
+      }
+      previous = digits = digits.slice(0, 11);
+
+      input.value = formatPhone(digits);
+      // Devolve o cursor para depois do mesmo dígito em que estava.
+      const caretDigits = Math.min(before, digits.length);
+      const position = input.value.match(
+        new RegExp(`^(?:\\D*\\d){${caretDigits}}`),
+      )![0].length;
+      input.setSelectionRange(position, position);
+      // O title traz o aviso com o exemplo de número.
+      input.setCustomValidity(digits && digits.length < 10 ? input.title : "");
+    });
+  }
 
   // O envio depende de JavaScript, porque a rota responde em JSON.
   if (form && submit && status) {
@@ -84,7 +176,8 @@ const control =
         if (typeof value === "string") body.append(key, value);
       }
       if (turnstile && !body.get("cf-turnstile-response")) {
-        status.textContent = "Conclua a verificação de segurança antes de enviar.";
+        status.textContent =
+          "Conclua a verificação de segurança antes de enviar.";
         return;
       }
 
@@ -97,12 +190,16 @@ const control =
         status.textContent = result.message;
         if (response.ok) form.reset();
       } catch {
-        status.textContent = "Não foi possível enviar agora. Tente novamente mais tarde.";
+        status.textContent =
+          "Não foi possível enviar agora. Tente novamente mais tarde.";
       } finally {
         submit.disabled = false;
         form.removeAttribute("aria-busy");
         // Cada token vale para um único envio.
-        if (turnstile) (window as Window & { turnstile?: { reset(): void } }).turnstile?.reset();
+        if (turnstile)
+          (
+            window as Window & { turnstile?: { reset(): void } }
+          ).turnstile?.reset();
       }
     });
   }

@@ -75,10 +75,13 @@ export const POST: APIRoute = async ({ request, url }) => {
     contactFields.map(({ name }) => [name, form.get(name)?.trim() ?? ""]),
   ) as ContactMessage;
   const invalid = contactFields.some(
-    ({ name, required, maxLength }) => (required && !message[name]) || message[name].length > maxLength,
+    (field) =>
+      (field.required && !message[field.name]) ||
+      message[field.name].length > field.maxLength ||
+      ("pattern" in field && message[field.name] && !new RegExp(`^(?:${field.pattern})$`).test(message[field.name])),
   );
   if (invalid || !emailPattern.test(message.email)) {
-    return respond(422, "Confira os campos obrigatórios e tente novamente.");
+    return respond(422, "Confira os campos preenchidos e tente novamente.");
   }
 
   const token = form.get("cf-turnstile-response") ?? "";
