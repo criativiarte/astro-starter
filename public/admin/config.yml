@@ -339,7 +339,8 @@ collections:
         default: head
         options:
           - { label: Head, value: head }
-          - { label: Início do body, value: body }
+          - { label: Início do body, value: bodyStart }
+          - { label: Fim do body, value: bodyEnd }
 
       - name: code
         label: Código

@@ -66,7 +66,7 @@ const scripts = defineCollection({
       z.array(z.object({
         name: z.string().trim().min(1, "Informe um nome para o script."),
         enabled: z.boolean(),
-        position: z.enum(["head", "body"]),
+        position: z.enum(["head", "bodyStart", "bodyEnd"]),
         code: z.string().trim().transform((value, context) => {
           try {
             return normalizeScriptSnippet(value);

@@ -174,7 +174,7 @@ O componente salva `accepted` ou `rejected` em `localStorage.cookieConsent` e em
 
 ### Scripts de rastreamento
 
-Configure os rastreadores pela coleção de arquivo único **Scripts**, em [`src/content/scripts.json`](src/content/scripts.json). Cada entrada possui nome, ativação, posição (`head` ou início do `body`) e código completo com tags `<script>`. Novas entradas vêm desativadas; arraste os itens para definir a ordem dentro de cada posição. A tabela mostra Nome, Ativo e Posição, também disponíveis na edição em lote.
+Configure os rastreadores pela coleção de arquivo único **Scripts**, em [`src/content/scripts.json`](src/content/scripts.json). Cada entrada possui nome, ativação, posição (`head`, início ou fim do `body`) e código completo com tags `<script>`. Novas entradas vêm desativadas; arraste os itens para definir a ordem dentro de cada posição. A tabela mostra Nome, Ativo e Posição, também disponíveis na edição em lote.
 
 O CMS valida os snippets antes de salvar, e o Astro repete a validação no build. São aceitos apenas scripts, comentários e espaços; remova trechos `<noscript>`, imagens e outros elementos. Essa validação verifica a estrutura HTML, não a sintaxe nem o funcionamento do JavaScript.
 
