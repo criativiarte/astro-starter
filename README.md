@@ -43,6 +43,8 @@ Cada coleção tem partes em vários arquivos. Ao criar, alterar ou remover uma 
 | Navegação             | Links no `Header.astro` e no `Footer.astro`.                             |
 | Documentação          | Seções deste README.                                                     |
 
+Os campos de imagem do CMS gravam caminhos com o alias `@/`, como `@/assets/images/foto.png`. No schema, use `image()` nesses campos para o Astro resolver e otimizar a imagem; lido como texto e usado direto em `<img src>`, o caminho não funciona.
+
 Os singletons **WhatsApp** e **Política de Privacidade** e a coleção **Scripts** fazem parte da base do template e permanecem no projeto. Configure-os pelo CMS.
 
 O [formulário de contato](#formulário-de-contato) é opcional: se o projeto não usar, remova-o por completo.
@@ -175,7 +177,7 @@ description: "Resumo usado no SEO e nas listagens."
 status: "Publicado"
 pubDate: "2026-01-01T00:00:00.000-03:00"
 updatedDate: "2026-01-02T00:00:00.000-03:00"
-coverImage: "/src/assets/images/posts/capa.png"
+coverImage: "@/assets/images/posts/capa.png"
 author: "Template"
 tags:
   - Astro
@@ -211,7 +213,7 @@ Os limites editoriais de título (100 caracteres) e descrição (160) habilitam 
 
 O CMS gera o nome do arquivo a partir do título na criação e permite ajustar o slug antes do primeiro salvamento. O Astro usa `post.id` na URL `/posts/<slug>/`: alterar o título preserva o endereço; renomear o arquivo altera a URL. As tags usam slugs gerados por `slugify` e têm arquivos em `/posts/tags/<tag>/`.
 
-As imagens enviadas nos posts, de capa ou do corpo, são salvas em `src/assets/images/posts/`. A biblioteca geral de mídia do CMS aponta para `src/assets/images/`. O schema converte o caminho gravado no frontmatter para um asset local, permitindo o processamento das imagens pelo Astro.
+As imagens enviadas nos posts, de capa ou do corpo, são salvas em `src/assets/images/posts/`. A biblioteca geral de mídia do CMS aponta para `src/assets/images/`. O CMS grava os caminhos com o alias `@/` do `tsconfig.json`, por exemplo `@/assets/images/posts/capa.png`, que o Astro resolve na capa e no corpo, otimizando as imagens. Na capa, caminhos antigos com `/src/assets/` são convertidos pelo schema; no corpo, use `@/`. Imagens escritas em HTML (`<img>`) dentro do Markdown não são processadas; por isso, o campo do corpo usa `captioned_images: false`, já que, com legenda, o Sveltia grava a imagem em HTML.
 
 O campo de capa usa [`choose_url: false`](https://sveltiacms.app/en/docs/fields/file), removendo a opção de escolher uma imagem por URL. Essa opção se aplica ao campo de imagem; o editor Markdown continua permitindo escrever URLs diretamente no conteúdo e não possui uma opção documentada equivalente para impedir isso.
 

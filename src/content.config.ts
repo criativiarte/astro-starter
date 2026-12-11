@@ -6,14 +6,15 @@ import { normalizeScriptSnippet } from "./utils/scripts";
 const emptyToUndefined = (value: unknown) =>
   value === "" || value === null ? undefined : value;
 
-const repoAssetPathToRelative = (value: unknown) => {
+// O CMS grava as imagens com o alias @/. Caminhos antigos com /src/assets/ são convertidos.
+const repoAssetPathToAlias = (value: unknown) => {
   const normalizedValue = emptyToUndefined(value);
 
   if (typeof normalizedValue !== "string") {
     return normalizedValue;
   }
 
-  return normalizedValue.replace(/^\/?src\/assets\//, "../../assets/");
+  return normalizedValue.replace(/^\/?src\/assets\//, "@/assets/");
 };
 
 const posts = defineCollection({
@@ -31,7 +32,7 @@ const posts = defineCollection({
       ),
       pubDate: z.coerce.date(),
       updatedDate: z.preprocess(emptyToUndefined, z.coerce.date().optional()),
-      coverImage: z.preprocess(repoAssetPathToRelative, image().optional()),
+      coverImage: z.preprocess(repoAssetPathToAlias, image().optional()),
       author: z.preprocess(emptyToUndefined, reference("authors").optional()),
       tags: z.preprocess(
         (value) => (Array.isArray(value) ? value : []),

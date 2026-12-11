@@ -20,7 +20,8 @@ logo:
 
 # Biblioteca geral de mídia. Coleções com mídia própria definem sua pasta abaixo.
 media_folder: /src/assets/images
-public_folder: /src/assets/images
+# Caminho gravado no conteúdo: o alias @/ aponta para src/, e o Astro processa a imagem.
+public_folder: "@/assets/images"
 
 slug:
   encoding: ascii
@@ -160,8 +161,9 @@ collections:
     label_singular: Post
     icon: article
     folder: src/content/posts
-    # Capas e imagens do corpo dos posts. O public_folder assume o mesmo caminho.
+    # Capas e imagens do corpo dos posts, gravadas com o alias @/ para o Astro otimizá-las.
     media_folder: /src/assets/images/posts
+    public_folder: "@/assets/images/posts"
     slug:
       template: "{{slug}}"
       editable: [create]
@@ -258,6 +260,8 @@ collections:
       - label: Corpo do texto
         name: body
         widget: markdown
+        # Com legenda, a imagem é gravada em HTML, que o Astro não otimiza.
+        captioned_images: false
 
   - name: tags
     label: Tags
