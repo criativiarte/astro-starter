@@ -52,15 +52,15 @@ const control =
     />
   )}
 
-  <button class="button button-primary" type="submit" disabled>
-    Enviar mensagem
-  </button>
-  <p data-contact-status role="status" aria-live="polite" class="text-body">
-    {!siteKey && "O formulário está indisponível no momento."}
-  </p>
-  <noscript>
-    <p class="text-body">Ative o JavaScript para enviar o formulário.</p>
-  </noscript>
+  <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+    <button class="shrink-0 button button-primary" type="submit" disabled>
+      Enviar mensagem
+    </button>
+    <p data-contact-status role="status" aria-live="polite" class="text-body"></p>
+    <noscript>
+      <p class="text-body">Ative o JavaScript para enviar o formulário.</p>
+    </noscript>
+  </div>
 </form>
 
 {siteKey && (
