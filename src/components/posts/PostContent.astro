@@ -74,7 +74,7 @@ const {
   </Container>
 </article>
 
-<script is:inline>
+<script>
   const copyIcon = `
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true">
       <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
@@ -98,8 +98,6 @@ const {
     const codeBlocks = contentRoot.querySelectorAll("pre");
 
     codeBlocks.forEach((pre) => {
-      if (pre.querySelector(".md-copy-button")) return;
-
       const code = pre.querySelector("code");
       const textToCopy = code?.textContent?.trimEnd();
 
@@ -132,5 +130,4 @@ const {
   }
 
   setupMarkdownCopyButtons();
-  document.addEventListener("astro:page-load", setupMarkdownCopyButtons);
 </script>

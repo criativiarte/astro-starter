@@ -14,22 +14,26 @@ const activeTagSlug = activeTag ? getTagSlug(activeTag) : null;
 {
   tags.length > 0 && (
     <div class:list={["flex flex-wrap gap-2", className]}>
-      {tags.map((tag) => (
-        <a
-          href={getTagPath(tag)}
-          rel="tag"
-          data-astro-prefetch="tap"
-          aria-current={activeTagSlug === getTagSlug(tag) ? "page" : undefined}
-          class:list={[
-            "inline-flex min-h-8 items-center rounded-full border px-3 py-1 text-sm font-medium transition-colors duration-160 motion-reduce:transition-none",
-            activeTagSlug === getTagSlug(tag)
-              ? "border-ink bg-ink text-inverse hover:bg-action-hover"
-              : "border-line bg-surface text-ink hover:bg-subtle hover:border-line-hover",
-          ]}
-        >
-          {tag}
-        </a>
-      ))}
+      {tags.map((tag) => {
+        const isActive = activeTagSlug === getTagSlug(tag);
+
+        return (
+          <a
+            href={getTagPath(tag)}
+            rel="tag"
+            data-astro-prefetch="tap"
+            aria-current={isActive ? "page" : undefined}
+            class:list={[
+              "inline-flex min-h-8 items-center rounded-full border px-3 py-1 text-sm font-medium transition-colors duration-160 motion-reduce:transition-none",
+              isActive
+                ? "border-ink bg-ink text-inverse hover:bg-action-hover"
+                : "border-line bg-surface text-ink hover:bg-subtle hover:border-line-hover",
+            ]}
+          >
+            {tag}
+          </a>
+        );
+      })}
     </div>
   )
 }
