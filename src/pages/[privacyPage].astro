@@ -2,6 +2,7 @@
 import Layout from "@/layouts/Layout.astro";
 import Container from "@/components/layout/Container.astro";
 import { getPublishablePrivacyPolicy, privacyPolicySlug } from "@/utils/privacy-policy";
+import { turnstileSiteKey } from "@/utils/contact";
 
 const title = "Política de Privacidade";
 const description =
@@ -18,6 +19,7 @@ const activeTrackingServices = policy.trackingServices.filter(
   (service) => service.enabled,
 );
 const hasTracking = activeTrackingServices.length > 0;
+const usesTurnstile = Boolean(turnstileSiteKey);
 const contactHref = `mailto:${policy.contactEmail}`;
 
 // Títulos, numeração e sumário acompanham as seções exibidas.
@@ -300,6 +302,17 @@ const lastUpdatedLabel = new Intl.DateTimeFormat("pt-BR", {
             As fontes do site são servidas pela própria hospedagem; seu
             carregamento não exige conexão do navegador com o Google Fonts.
           </p>
+          {usesTurnstile && (
+            <p>
+              As páginas com formulário de contato carregam o
+              <strong>Cloudflare Turnstile</strong>, serviço de segurança que
+              verifica se o envio é feito por uma pessoa. Para isso, ele coleta
+              dados técnicos do navegador e da conexão, como endereço IP e
+              características do dispositivo. Por ser necessário à segurança do
+              formulário, é carregado sem depender do painel de cookies. Consulte
+              a <a href="https://www.cloudflare.com/privacypolicy/">política de privacidade da Cloudflare</a>.
+            </p>
+          )}
         </section>
 
         <section aria-labelledby="compartilhamento">
@@ -318,6 +331,13 @@ const lastUpdatedLabel = new Intl.DateTimeFormat("pt-BR", {
               infraestrutura que mantém os registros técnicos de acesso.
             </p>
           )}
+          {usesTurnstile && (
+            <p>
+              A verificação de segurança do formulário de contato é prestada pela
+              <strong>Cloudflare</strong>, por meio do Turnstile, que recebe os
+              dados técnicos necessários para distinguir pessoas de robôs.
+            </p>
+          )}
           <p>
             O acesso de fornecedores deve se limitar às finalidades contratadas
             e estar sujeito a obrigações de confidencialidade, segurança e
@@ -326,8 +346,8 @@ const lastUpdatedLabel = new Intl.DateTimeFormat("pt-BR", {
             responsabilidade.
           </p>
           <p>
-            Alguns serviços, incluindo o WhatsApp e os provedores de análise ou
-            publicidade quando utilizados, podem envolver armazenamento ou
+            Alguns serviços, incluindo o WhatsApp, a Cloudflare e os provedores
+            de análise ou publicidade quando utilizados, podem envolver armazenamento ou
             acesso a dados no exterior. Transferências internacionais sob nossa
             responsabilidade deverão observar os mecanismos admitidos pela LGPD
             e pela regulamentação da ANPD, como decisões de adequação ou

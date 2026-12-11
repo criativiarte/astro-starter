@@ -281,6 +281,7 @@ Se o projeto não usar o formulário, remova:
 
 - `ContactForm.astro`, `src/pages/api/`, `src/utils/contact.ts`, `src/utils/contact-email.ts` e `src/cloudflare-env.d.ts`;
 - a seção `#contato` da home;
+- em [`[privacyPage].astro`](src/pages/[privacyPage].astro), o import de `turnstileSiteKey` e os parágrafos sobre o Turnstile, exibidos com `usesTurnstile`;
 - `vars`, `send_email` e `ratelimits` do `wrangler.jsonc`;
 - esta seção e as menções ao formulário neste README.
 
