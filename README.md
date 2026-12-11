@@ -66,7 +66,7 @@ Depois de adaptar, rode `npm run check` e `npm run build`.
 
 O domínio não é um placeholder: defina-o na variável `SITE_URL`, como descrito em [Identidade e domínio](#identidade-e-domínio).
 
-Para conferir, busque no projeto por `seu-dominio`, `astro-cms-template`, `Template`, `exemplo` e `ASTRO + CMS`.
+Para conferir, busque no projeto por `seu-dominio`, `astro-cms-template`, `Template` e `exemplo`.
 
 ## Recursos
 
