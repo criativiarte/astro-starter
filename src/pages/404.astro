@@ -1,0 +1,29 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Container from "@/components/layout/Container.astro";
+import { Icon } from "astro-icon/components";
+---
+
+<Layout
+  title="Página não encontrada"
+  description="O endereço acessado não existe ou foi alterado."
+  canonicalURL={false}
+  noindex
+>
+  <Container class="flex flex-1 justify-center items-center py-16">
+    <section class="space-y-6 mx-auto max-w-reading text-center">
+      <p class="font-semibold text-muted text-sm uppercase tracking-wide">
+        Erro 404
+      </p>
+      <h1 class="heading-1">Página não encontrada</h1>
+      <p class="text-body text-lg">
+        O endereço acessado não existe ou foi alterado. Confira o link ou volte
+        para a página inicial.
+      </p>
+      <a class="button button-primary" href="/">
+        <Icon name="lucide:arrow-left" size={20} aria-hidden="true" />
+        Voltar para o início
+      </a>
+    </section>
+  </Container>
+</Layout>

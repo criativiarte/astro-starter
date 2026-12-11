@@ -78,7 +78,8 @@ Para conferir, busque no projeto por `seu-dominio`, `astro-starter`, `Astro Star
 - Posts com Content Collections, validação de campos, ordenação por data e páginas por tag.
 - Painel em `/admin/`, com autenticação por token do GitHub e edição de posts.
 - Componentes independentes de WhatsApp, preferências de cookies e controle de carregamento de scripts.
-- Formulário de contato com limite de envios, e-mail pela Cloudflare e Turnstile opcional.
+- Formulário de contato com limite de envios, e-mail pela Cloudflare, Turnstile opcional e página de agradecimento.
+- Página 404 própria, no visual do site.
 - Metadados de SEO, Open Graph, cartão do Twitter/X e JSON-LD para artigos.
 - Fontes servidas pelo próprio site, ícones SVG e otimização de imagens de capa.
 - Sitemap, `robots.txt`, `llms.txt` e versões Markdown gerados no build.
@@ -263,7 +264,7 @@ No layout compartilhado, configure o botão pelo singleton **WhatsApp** no CMS, 
 
 ### Formulário de contato
 
-A [home](src/pages/index.astro) exibe o componente [`ContactForm.astro`](src/components/ContactForm.astro) na seção `#contato`. Ele envia para a rota [`/api/contato`](src/pages/api/contato.ts), a única executada no Worker; o restante do site continua estático. O componente pode ser usado em qualquer página.
+A [home](src/pages/index.astro) exibe o componente [`ContactForm.astro`](src/components/ContactForm.astro) na seção `#contato`. Ele envia para a rota [`/api/contato`](src/pages/api/contato.ts), a única executada no Worker; o restante do site continua estático. Após um envio bem-sucedido, o visitante é levado para a página de agradecimento [`/obrigado/`](src/pages/obrigado.astro), marcada com `noindex`. O endereço fica em `contactSuccessPath`, no `contact.ts`, usado pelo formulário e pelo `exclude` de `llms()`; ao renomear a página, atualize a constante. O componente pode ser usado em qualquer página.
 
 | Arquivo                                                  | Função                                                                 |
 | -------------------------------------------------------- | ---------------------------------------------------------------------- |
@@ -286,10 +287,11 @@ Para testar localmente, rode `npm run build` e `npx wrangler dev`, com as [chave
 
 Se o projeto não usar o formulário, remova:
 
-- `ContactForm.astro`, `src/pages/api/`, `src/utils/contact.ts`, `src/utils/contact-email.ts` e `src/cloudflare-env.d.ts`;
+- `ContactForm.astro`, `src/pages/api/`, `src/pages/obrigado.astro`, `src/utils/contact.ts`, `src/utils/contact-email.ts` e `src/cloudflare-env.d.ts`;
 - a seção `#contato` e o card "Formulário de contato" da home;
 - a linha `Disallow: /api/` de [`robots.txt.ts`](src/pages/robots.txt.ts);
 - em [`[privacyPage].astro`](src/pages/%5BprivacyPage%5D.astro), o import de `turnstileSiteKey` e os parágrafos sobre o Turnstile, exibidos com `usesTurnstile`;
+- o import de `contactSuccessPath` e seu uso na opção `exclude` de `llms()`, no `astro.config.mjs`;
 - `vars`, `send_email` e `ratelimits` do `wrangler.jsonc`;
 - esta seção e as menções ao formulário neste README.
 
@@ -392,7 +394,7 @@ O `llms.txt` agrupa os links pelo primeiro segmento da URL e aponta para os arqu
 Sitemap e arquivos para agentes são gerados no build; confira-os com `npm run build` seguido de `npm run preview`. Um hook adiciona BOM UTF-8 aos dois arquivos `llms*.txt`, preservando os acentos quando o servidor não informa o charset.
 
 > [!NOTE]
-> O `/admin/` e qualquer página marcada com `noindex` ficam automaticamente fora do sitemap. Nos arquivos para agentes (`llms.txt`), o `/admin/` também já está excluído; para omitir outras páginas deles, adicione-as na opção `exclude` de `llms()` em `astro.config.mjs`.
+> O `/admin/`, a página 404 e qualquer página marcada com `noindex`, como `/obrigado/`, ficam automaticamente fora do sitemap. Nos arquivos para agentes (`llms.txt`), `/admin/`, 404 e `/obrigado/` também já estão excluídos; para omitir outras páginas deles, adicione-as na opção `exclude` de `llms()` em `astro.config.mjs`.
 
 ## Estrutura do projeto
 
@@ -413,7 +415,7 @@ src/
 │   ├── scripts.json   # Scripts de rastreamento
 │   └── whatsapp.json  # Configuração do WhatsApp
 ├── layouts/           # Estrutura compartilhada das páginas
-├── pages/             # Home, admin, posts, privacidade e robots.txt
+├── pages/             # Home, admin, posts, privacidade, obrigado, 404 e robots.txt
 │   └── api/contato.ts # Rota do formulário, executada no Worker
 ├── styles/            # Tailwind e estilos dos posts
 ├── utils/             # Conteúdo, formulário de contato e e-mail

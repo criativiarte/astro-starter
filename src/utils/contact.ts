@@ -14,5 +14,8 @@ export type ContactMessage = Record<(typeof contactFields)[number]["name"], stri
 /** Ação do Turnstile conferida pela rota, para que tokens de outros widgets não sejam aceitos. */
 export const contactAction = "contact";
 
+/** Página exibida após um envio bem-sucedido. Ao renomear src/pages/obrigado.astro, atualize aqui. */
+export const contactSuccessPath = "/obrigado/";
+
 /** Com a chave pública do Turnstile, a página mostra o widget e a rota exige o token. */
 export const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim();

@@ -1,0 +1,31 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Container from "@/components/layout/Container.astro";
+import { Icon } from "astro-icon/components";
+---
+
+<Layout
+  title="Mensagem enviada"
+  description="Recebemos sua mensagem pelo formulário de contato."
+  noindex
+>
+  <Container class="flex flex-1 justify-center items-center py-16">
+    <section class="space-y-6 mx-auto max-w-reading text-center">
+      <Icon
+        name="lucide:circle-check"
+        size={48}
+        class="mx-auto text-ink"
+        aria-hidden="true"
+      />
+      <h1 class="heading-1">Mensagem enviada</h1>
+      <p class="text-body text-lg">
+        Obrigado pelo contato. Recebemos sua mensagem e responderemos pelo
+        e-mail informado.
+      </p>
+      <a class="button button-primary" href="/">
+        <Icon name="lucide:arrow-left" size={20} aria-hidden="true" />
+        Voltar para o início
+      </a>
+    </section>
+  </Container>
+</Layout>

@@ -6,6 +6,7 @@ import llms from 'astro-llms-md';
 import icon from 'astro-icon';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { SITE_DESCRIPTION, SITE_TITLE } from './src/consts';
+import { contactSuccessPath } from './src/utils/contact';
 
 // Lê o .env local, se existir. Variáveis do ambiente de build, como as da Cloudflare, têm prioridade.
 if (existsSync('.env')) process.loadEnvFile();
@@ -47,7 +48,7 @@ export default defineConfig({
     llms({
       name: SITE_TITLE,
       description: SITE_DESCRIPTION,
-      exclude: ['500', '500.html', 'admin'],
+      exclude: ['404', '404.html', '500', '500.html', 'admin', contactSuccessPath.replaceAll('/', '')],
     }),
     {
       name: 'llms-utf8',
