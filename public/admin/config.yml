@@ -23,6 +23,14 @@ media_folder: /src/assets/images
 # Caminho gravado no conteúdo: o alias @/ aponta para src/, e o Astro processa a imagem.
 public_folder: "@/assets/images"
 
+# Renomeia os arquivos enviados com as regras de slug abaixo: "Foto da Equipe.png" vira
+# "foto-da-equipe.png". Sem espaços e acentos, o caminho funciona no Markdown.
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+
+# Também valem para os nomes dos arquivos enviados.
 slug:
   encoding: ascii
   clean_accents: true
