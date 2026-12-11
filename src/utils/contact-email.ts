@@ -10,7 +10,7 @@ const color = {
   muted: "#71717a",
   line: "#e4e4e7",
 };
-const font = "'Atkinson Hyperlegible', Arial, sans-serif";
+const font = "'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', Arial, sans-serif";
 
 const escapeHtml = (value: string) =>
   value.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);

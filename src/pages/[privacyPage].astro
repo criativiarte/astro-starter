@@ -72,7 +72,7 @@ const lastUpdatedLabel = new Intl.DateTimeFormat("pt-BR", {
         aria-labelledby="sumario"
         class="mt-10 p-6 border border-line rounded-lg"
       >
-        <h2 id="sumario" class="font-semibold text-ink">Sumário</h2>
+        <h2 id="sumario" class="font-bold text-ink">Sumário</h2>
         <ol class="space-y-2 mt-4 pl-6 list-decimal">
           {sections.map((section) => (
             <li>
@@ -511,11 +511,11 @@ const lastUpdatedLabel = new Intl.DateTimeFormat("pt-BR", {
   }
 
   .policy-content h2 {
-    @apply mb-4 font-semibold text-ink text-2xl md:text-3xl leading-tight tracking-normal scroll-mt-8;
+    @apply mb-4 font-bold text-ink text-2xl md:text-3xl leading-tight tracking-normal scroll-mt-8;
   }
 
   .policy-content h3 {
-    @apply mt-6 font-semibold text-ink text-xl leading-tight;
+    @apply mt-6 font-bold text-ink text-xl leading-tight;
   }
 
   .policy-content p + p {

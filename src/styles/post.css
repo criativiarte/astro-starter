@@ -5,7 +5,7 @@
 }
 
 .post-content :is(h2, h3, h4, h5, h6) {
-  @apply mt-10 font-semibold leading-tight tracking-normal text-ink;
+  @apply mt-10 font-bold leading-tight tracking-normal text-ink;
 }
 
 .post-content h2 {
@@ -64,7 +64,7 @@
   @apply border-b border-line px-4 py-3 text-left align-top;
 }
 
-.post-content th {
+.post-content :is(th, strong, b) {
   @apply font-semibold text-ink;
 }
 

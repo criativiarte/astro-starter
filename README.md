@@ -295,12 +295,12 @@ WhatsApp e cookies usam os tokens com fallbacks próprios para continuarem indep
 
 As fontes usam a API nativa do Astro com `fontProviders.google()`. Os arquivos são obtidos durante a preparação do site, armazenados em cache e servidos pela própria hospedagem.
 
-| Fonte                 | Uso             | Pesos     | Variável CSS            |
-| --------------------- | --------------- | --------- | ----------------------- |
-| Atkinson Hyperlegible | Texto e títulos | 400 e 700 | `--font-atkinson`       |
-| JetBrains Mono        | Código          | 400 e 700 | `--font-jetbrains-mono` |
+| Fonte                      | Uso             | Pesos              | Variável CSS            |
+| -------------------------- | --------------- | ------------------ | ----------------------- |
+| Atkinson Hyperlegible Next | Texto e títulos | 400, 500, 600, 700 | `--font-atkinson`       |
+| JetBrains Mono             | Código          | 400 e 700          | `--font-jetbrains-mono` |
 
-[`Layout.astro`](src/layouts/Layout.astro) inclui os componentes `<Font />` de `astro:assets`, com preload apenas da Atkinson. O bloco `@theme inline` do CSS associa as variáveis a `font-sans` e `font-mono`.
+[`Layout.astro`](src/layouts/Layout.astro) inclui os componentes `<Font />` de `astro:assets`, com preload apenas da Atkinson. Ela é uma fonte variável: um único arquivo cobre os quatro pesos. O bloco `@theme inline` do CSS associa as variáveis a `font-sans` e `font-mono`.
 
 Para trocar uma fonte, ajuste sua família e pesos no config. Se renomear a variável, atualize também o `<Font />` e o CSS. A primeira execução sem cache precisa acessar o provedor.
 

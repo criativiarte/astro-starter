@@ -20,9 +20,9 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: 'Atkinson Hyperlegible',
+      name: 'Atkinson Hyperlegible Next',
       cssVariable: '--font-atkinson',
-      weights: [400, 700],
+      weights: [400, 500, 600, 700],
       styles: ['normal'],
       fallbacks: ['ui-sans-serif', 'system-ui', 'sans-serif'],
     },
